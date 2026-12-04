@@ -20,11 +20,20 @@ This file lists the commands that produce each committed table and figure, in ru
 - `configs/protocol.yaml` SHA-256: `478d707752c08956be885895ba3bf9c2619d8f6f58863167cc1e95f73e1e7706`. Stored in each selection record as `protocol_sha256`.
 - Source hash, `code_hash()` over `src/diabetes/**/*.py` and `configs/models/*.yaml`: `6f6b7f6305101323c4dadb0fc48eb80c1a2b76f3dd7f85fc8d0cba67d12bcf03`. Stored as `code_sha256`. This matches commit `4ffc24e` (tag `pre-reset`).
 - `protocol_hash` in `results/manifest.json` is `dceef9304f97`. It is an internal config hash, not a file hash.
-- `docs/protocol.md` SHA-256 at freeze time: `381117e87e4d3062137e5262551710f2181e1ead86d0c97d862aee85e34b264b`. The file changed in commit `a819401` (protocol §12, item 1). The official run does not check this hash.
+- `docs/protocol.md` SHA-256: `381117e87e4d3062137e5262551710f2181e1ead86d0c97d862aee85e34b264b`. This is the frozen v1.3 file. It was restored to these bytes on 2026-12-04, so the working tree matches `90df63b`. Closure of protocol §12 item 1 is recorded in `docs/DECISIONS.md`. The official run does not check this hash.
 
 ## Known blocker for step 4
 
-The current source tree does not match the frozen code hash. `code_hash()` on `HEAD` gives `50efb6b42eaf6fe9…`. The only change under `src/` since `4ffc24e` is `src/diabetes/reporting/endpoints.py`, where the comparator record path moved from `results/selection/` to `results/tables/`, in commit `360a4aa`. The frozen-refit guard in `src/diabetes/experiments/runner.py` compares `code_sha256` with the current hash and stops before any test row is read. Step 4 will therefore stop with "source changed since the freeze" until this is resolved. The options are to restore the path in `endpoints.py`, or to re-freeze (which rewrites `results/selection/`). Neither has been done.
+The current source tree does not match the frozen code hash. `code_hash()` on `HEAD` gives `50efb6b42eaf6fe9…`. The only change under `src/` since `4ffc24e` is `src/diabetes/reporting/endpoints.py`, where the comparator record path moved from `results/selection/` to `results/tables/`, in commit `360a4aa`. The frozen-refit guard in `src/diabetes/experiments/runner.py` compares `code_sha256` with the current hash and stops before any test row is read. Step 4 will therefore stop with "source changed since the freeze" on `HEAD`.
+
+The official run used code_sha256 6f6b7f63, which corresponds to git tag pre-reset (4ffc24e). Commit 360a4aa moved the comparator JSON output path in src/diabetes/reporting/endpoints.py, which changes code_hash() but no number reported in this paper. To re-execute under the frozen guard, recreate that hashed state in a worktree:
+
+```bash
+git worktree add /tmp/refit HEAD
+cd /tmp/refit && git checkout pre-reset -- src configs/models
+```
+
+`results/selection/` is the pre-registration record and must not be rewritten.
 
 ## Steps
 
