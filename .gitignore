@@ -14,4 +14,5 @@ results/**
 !results/selection_used/**
 !results/endpoints.json
 !results/REPRODUCE.md
+references/
 catboost_info/
