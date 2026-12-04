@@ -1,0 +1,17 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Half-sample control. A calibrator (isotonic per cell) fitted on half of the validation rows and scored on that same half. Means over 15 outer folds.}
+\label{tab:half}
+\begin{tabular}{lrrr}
+\toprule
+Model & AUROC raw (same half) & Gain at half size & ECE at half size \\
+\midrule
+CatBoost & 0.81778 & 0.01374 & 0.00104 \\
+LightGBM & 0.81743 & 0.01369 & 0.00100 \\
+XGBoost & 0.81754 & 0.01390 & 0.00106 \\
+Logistic reg. & 0.80748 & 0.01532 & 0.00111 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize Source: \texttt{results/tables/calibration\_half.csv}.
+\end{table}

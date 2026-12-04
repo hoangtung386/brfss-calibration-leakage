@@ -1,0 +1,30 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Calibration inflation: AUROC of each calibration state when the calibrator is scored on the rows it was fitted to (in), on validation rows after two-way cross-fitting (cf), and on the held-out fold (test). Means over 15 outer folds.}
+\label{tab:calibration}
+\begin{tabular}{llrrrrrr}
+\toprule
+Model & State & AUROC in & AUROC cf & AUROC test & in $-$ raw & cf $-$ raw & in $-$ cf \\
+\midrule
+CatBoost & isotonic\_cell & 0.82991 & 0.81133 & 0.81210 & +0.01275 & $-$0.00583 & +0.01857 \\
+CatBoost & isotonic\_global & 0.81823 & 0.81584 & 0.81641 & +0.00106 & $-$0.00132 & +0.00239 \\
+CatBoost & raw & 0.81716 & 0.81716 & 0.81676 & 0 & 0 & 0 \\
+\addlinespace
+LightGBM & isotonic\_cell & 0.82952 & 0.81080 & 0.81170 & +0.01265 & $-$0.00607 & +0.01872 \\
+LightGBM & isotonic\_global & 0.81791 & 0.81557 & 0.81595 & +0.00104 & $-$0.00131 & +0.00235 \\
+LightGBM & raw & 0.81687 & 0.81687 & 0.81635 & 0 & 0 & 0 \\
+\addlinespace
+XGBoost & isotonic\_cell & 0.82968 & 0.81091 & 0.81190 & +0.01273 & $-$0.00605 & +0.01877 \\
+XGBoost & isotonic\_global & 0.81801 & 0.81549 & 0.81613 & +0.00105 & $-$0.00147 & +0.00252 \\
+XGBoost & raw & 0.81696 & 0.81696 & 0.81650 & 0 & 0 & 0 \\
+\addlinespace
+Logistic reg. & isotonic\_cell & 0.82116 & 0.80114 & 0.80372 & +0.01436 & $-$0.00566 & +0.02002 \\
+Logistic reg. & isotonic\_global & 0.80792 & 0.80525 & 0.80659 & +0.00112 & $-$0.00155 & +0.00267 \\
+Logistic reg. & raw & 0.80680 & 0.80680 & 0.80693 & 0 & 0 & 0 \\
+\addlinespace
+ORDCAL & raw & 0.81368 & 0.81368 & 0.81347 & 0 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize Source: \texttt{results/tables/paper\_calibration\_states.csv} (summary of \texttt{calibration\_inflation.csv}).
+\end{table}

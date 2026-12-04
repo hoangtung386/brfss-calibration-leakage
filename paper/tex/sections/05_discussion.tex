@@ -1,0 +1,13 @@
+\section{Discussion}
+
+\textbf{Two evaluation choices, one ranking.} Exact deduplication moves AUROC by 0.014, and the in-sample calibration step moves it by about 0.013 to 0.014. Both are larger than the spread of the five models on held-out data (0.8037 to 0.8135). A benchmark that ignores either choice would rank the models on a basis that does not hold on new rows.
+
+\textbf{Calibrating on the fitting rows.} A calibrator scored on the rows it was fitted to looks nearly perfect. Here its in-sample ECE is about 0.001, and on held-out folds it is about 0.008. The selection rule in this protocol chose the calibration state with the in-sample GECE, so it selected the state that looked best on the rows it was fitted to. On held-out data, that state was the worst of the three for the tree models (Section~\ref{sec:b2}). Anyone who picks a calibrator on the data they also tune on should expect this.
+
+The same artifact reaches the endpoint: the rule that inflated the calibration score in Section~\ref{sec:inflation} also selected the E2 comparator, and that choice is what makes E2 pass.
+
+\textbf{Post-hoc calibration and the training penalty.} The penalty in ORDCAL does not act in this run (Limitation 2). The comparison here therefore tests a model without a working penalty against post-hoc calibration of other models. ORDCAL's held-out GECE of 0.0064 is below the selected isotonic\_cell state of every baseline, but above the raw and isotonic\_global states of the tree models (Section~\ref{sec:b2}). The data do not show whether a training-time calibration penalty that works would beat post-hoc calibration. A fair test needs a calibration state chosen without in-sample calibration metrics.
+
+\textbf{Subgroup estimability.} Calibration slopes can be estimated for the five age bands at the pooled out-of-fold level, but not within a single fold. The slope for the youngest band differs by model (0.34 to 1.01) and by seed. A report should give slopes and counts for each subgroup, not only a worst-group ECE, and should mark groups too small to judge.
+
+\textbf{Recommendations.} (a) Remove exact duplicates before any split, and report how much they change the metric. (b) Do not describe a calibrator's in-sample metrics as held-out performance. (c) Choose the calibration state on cross-fitted or inner held-out validation, and report all states on the test folds. (d) Report subgroup slopes with counts, and mark the groups too small to judge.

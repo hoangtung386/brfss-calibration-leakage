@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Calibration slope by age band for each model's selected state. A slope of 1 is ideal. Pooled out-of-fold rows, mean over three seeds.}
+\label{tab:subgroups}
+\begin{tabular}{lrrrrr}
+\toprule
+Age & CatBoost & LightGBM & XGBoost & Logistic reg. & ORDCAL \\
+\midrule
+18-34 & 0.363 & 0.343 & 0.379 & 0.396 & 1.007 \\
+35-44 & 0.700 & 0.718 & 0.714 & 0.690 & 1.041 \\
+45-59 & 0.755 & 0.757 & 0.752 & 0.761 & 1.032 \\
+60-69 & 0.786 & 0.778 & 0.779 & 0.797 & 1.030 \\
+70+ & 0.726 & 0.724 & 0.721 & 0.712 & 0.957 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize Source: \texttt{results/tables/paper\_subgroups.csv} (selected states).
+\end{table}

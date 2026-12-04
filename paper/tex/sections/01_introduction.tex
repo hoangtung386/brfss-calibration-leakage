@@ -1,0 +1,16 @@
+\section{Introduction}
+
+Risk models for type 2 diabetes are often compared on AUROC differences of a few thousandths. In this benchmark, five models (logistic regression, LightGBM, XGBoost, CatBoost, and ORDCAL, an additive network) differ on held-out AUROC by 0.001 to 0.002 once each is evaluated under the same protocol. We ask whether two evaluation choices that look harmless move the reported numbers by more than that spread.
+
+The first choice is duplicate handling. The CDC Diabetes Health Indicators file, derived from BRFSS, contains identical feature vectors with identical labels. A split made before removing them lets the model see test rows it was trained on. The second choice is the calibration step. A post-hoc calibrator fitted on validation rows and then scored on those same rows reports a calibration that held-out rows do not share.
+
+We measure both on one dataset, under a protocol that fixed each model configuration before any test row was read. The main findings are:
+
+\begin{enumerate}
+  \item Exact deduplication changes AUROC by 0.014 (0.0137 to 0.0152). Splitting by feature signature instead of at random changes it by less than 0.001.
+  \item Scoring a calibrator on the rows it was fitted to raises AUROC by about 0.013 over the raw score, and makes the calibration look nearly perfect: in-sample ECE is about 0.001, while held-out ECE is about 0.008.
+  \item Under this protocol, ORDCAL moves from last on validation to first on held-out test AUROC, Brier score and sensitivity at 80\%.
+  \item Subgroup calibration slopes for ages 18 to 34 are about 0.34 to 0.40 for the four baselines and about 1.0 for ORDCAL.
+\end{enumerate}
+
+We do not claim that any model beats the state of the art. We do not claim that the calibration penalty in ORDCAL works (Section~\ref{sec:limitations}).

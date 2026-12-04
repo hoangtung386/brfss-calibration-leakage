@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Ranking by validation AUROC, with held-out results. Baseline validation AUROC is in-sample for the calibrator. Sorted by validation AUROC.}
+\label{tab:ranking}
+\begin{tabular}{llrrrr}
+\toprule
+Model & State & AUROC validation & AUROC test & Brier test & Sens@80 test \\
+\midrule
+CatBoost & isotonic\_cell & 0.82991 & 0.81210 & 0.10661 & 0.78121 \\
+XGBoost & isotonic\_cell & 0.82968 & 0.81190 & 0.10666 & 0.78051 \\
+LightGBM & isotonic\_cell & 0.82952 & 0.81170 & 0.10666 & 0.78093 \\
+Logistic reg. & isotonic\_cell & 0.82116 & 0.80372 & 0.10853 & 0.78405 \\
+ORDCAL & raw & 0.81368 & 0.81347 & 0.10607 & 0.79980 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize Sources: \texttt{results/tables/paper\_ranking.csv} (AUROC, Brier and Sens@80 means over 15 folds).
+\end{table}

@@ -1,0 +1,7 @@
+\section{Conclusion}
+
+In this BRFSS-derived dataset, exact duplicates and in-sample calibration each inflate AUROC by about 0.014, which is more than the spread among the five models on held-out data. Under the registered protocol, ORDCAL ranks first on held-out AUROC (by 0.0014, about half a fold-to-fold SD), Brier score and Sens@80. It passes the non-inferiority endpoint E1 in all three seeds. Its pass on E2 does not survive inspection. The registered comparator was chosen on in-sample GECE. In seeds 3 and 4 that comparator's isotonic\_cell state has the highest held-out GECE of its model's three states; in seed 5 the comparator is logistic regression, and its isotonic\_cell state is below its raw and isotonic\_global states. Against the lowest held-out state of any baseline model in the same seed, ORDCAL would not pass in any seed. The penalty that gives ORDCAL its name does not act in this run. The subgroup analysis shows that baseline calibration slopes fall to 0.34 to 0.40 for ages 18 to 34, while ORDCAL's slope is 1.01 in that band.
+
+\section*{Data and code availability}
+
+The data are the CDC Diabetes Health Indicators file distributed by the UCI Machine Learning Repository (dataset 891) \citep{UCI2017}. The label definition follows \texttt{dataset/variables.csv} (row 3). The code, the frozen configuration records, and the result tables are available from the corresponding author on reasonable request. Reproduction steps are in \texttt{results/REPRODUCE.md}.

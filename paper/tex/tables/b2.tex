@@ -1,0 +1,30 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Endpoint B2: held-out GECE of every calibration state, with ORDCAL raw. Pooled out-of-fold test predictions, mean over three seeds.}
+\label{tab:b2}
+\begin{tabular}{llrr}
+\toprule
+Model & State & GECE (mean of 3 seeds) & ECE overall (mean) \\
+\midrule
+CatBoost & isotonic\_cell (selected) & 0.01276 & 0.00750 \\
+CatBoost & isotonic\_global & 0.00419 & 0.00130 \\
+CatBoost & raw & 0.00424 & 0.00197 \\
+\addlinespace
+LightGBM & isotonic\_cell (selected) & 0.01222 & 0.00732 \\
+LightGBM & isotonic\_global & 0.00382 & 0.00123 \\
+LightGBM & raw & 0.00483 & 0.00222 \\
+\addlinespace
+XGBoost & isotonic\_cell (selected) & 0.01168 & 0.00719 \\
+XGBoost & isotonic\_global & 0.00429 & 0.00157 \\
+XGBoost & raw & 0.00421 & 0.00160 \\
+\addlinespace
+Logistic reg. & isotonic\_cell (selected) & 0.01208 & 0.00716 \\
+Logistic reg. & isotonic\_global & 0.02131 & 0.00128 \\
+Logistic reg. & raw & 0.02481 & 0.01178 \\
+\addlinespace
+ORDCAL & raw (selected) & 0.00641 & 0.00355 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize Source: \texttt{results/tables/paper\_b2\_states.csv}. The selected state is taken from \texttt{results/selection\_used/}.
+\end{table}

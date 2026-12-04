@@ -38,7 +38,7 @@ The data are the CDC Diabetes Health Indicators file distributed by the UCI Mach
 
 **Code availability**
 
-[[CODE AVAILABILITY: pending the authors' decision. Code is not published. Reproduction steps are in results/REPRODUCE.md.]]
+The code, the frozen configuration records, and the result tables are available from the corresponding author on reasonable request. Reproduction steps are in results/REPRODUCE.md.
 
 ---
 

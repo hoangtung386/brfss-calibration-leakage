@@ -1,0 +1,17 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Exact deduplication and split rule, AUROC of one LightGBM model (seed 0, first outer fold).}
+\label{tab:leakage}
+\begin{tabular}{llrr}
+\toprule
+Dedup & Split & Test rows & AUROC \\
+\midrule
+none & random & 50,736 & 0.82945 \\
+none & signature & 50,737 & 0.82861 \\
+exact & random & 45,895 & 0.81429 \\
+exact & signature & 45,895 & 0.81488 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize Source: \texttt{results/tables/leakage\_audit.csv}.
+\end{table}

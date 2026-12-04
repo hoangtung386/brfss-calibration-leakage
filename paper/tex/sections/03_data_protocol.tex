@@ -1,0 +1,47 @@
+\section{Data and protocol}
+
+Source: \texttt{docs/protocol.md} v1.3 (sections cited). Values: \texttt{configs/protocol.yaml}.
+
+\subsection{Data}
+
+The CDC Diabetes Health Indicators file (\texttt{dataset/original.csv}, UCI dataset 891) has 253,680 rows \citep{UCI2017}. We drop the row identifier and keep 21 features and the binary label \texttt{Diabetes\_binary}. The label is 1 for diabetes or prediabetes and 0 for no diabetes, as stated in the codebook (\texttt{dataset/variables.csv}, row 3) and in the UCI dataset record (\texttt{dataset/metadata.json}). The file has no missing values. The UCI record's data link points to the BRFSS annual file; we cite the DOI and do not claim a specific survey year.
+
+We remove exact duplicates over all 21 features and the label before any split. This leaves 229,474 rows with 35,097 positives (15.3\%), and removes 24,206 rows (protocol \S2; checked by the \texttt{expected} values in \texttt{configs/protocol.yaml}). 1,566 feature signatures carry conflicting labels across 5,218 rows. These rows are kept and stay in the same fold (protocol \S2).
+
+Subgroups are defined from the coded columns in \texttt{configs/groups.yaml}: age (five bands, 18--34 to 70 and over), income (low, middle, high), education (no college, some college, college graduate), and sex.
+
+\subsection{Splits}
+
+The outer split is \texttt{StratifiedGroupKFold} with five shuffled folds. The group is the 21-feature signature. Three seeds (3, 4, 5) give 15 outer fits. Inside each outer training set, a group-aware 20\% validation set is used for tuning, calibrator fitting and early stopping (protocol \S3). Seed 0 was read by an earlier smoke run and is not used (protocol \S3, v1.1).
+
+\subsection{Models}
+
+\begin{itemize}
+  \item Logistic regression: $C$ chosen from $\{0.01, 0.1, 1, 10\}$ by validation log-loss (protocol \S5.1).
+  \item LightGBM, XGBoost and CatBoost: random search over 30 configurations per fold and seed, with the search spaces in protocol \S5.2.
+  \item ORDCAL: an additive network. Ordinal variables (GenHlth, Age, Education, Income) use thermometer encoding. Each feature has a small MLP. Four pairwise interaction terms are fixed in advance: (Age, GenHlth), (Age, Income), (Education, Income), (BMI, Age). Training minimizes binary cross-entropy plus $\lambda$ times a bias-corrected smooth ECE over income $\times$ education $\times$ age cells (protocol \S4.1). $\lambda$ is chosen from $\{0, 0.1, 1\}$. Early stopping uses validation log-loss with patience 10, up to 200 epochs.
+\end{itemize}
+
+\subsection{Calibration states and selection}
+
+Each baseline has three states: raw scores; isotonic regression fitted on all validation rows (\texttt{isotonic\_global}); and isotonic regression per cell (\texttt{isotonic\_cell}). A cell is income $\times$ education $\times$ age. A cell with fewer than 500 validation rows falls back to income $\times$ education, and then to the global fit (protocol \S6.2). ORDCAL has no post-hoc calibrator and is reported raw (protocol \S6.1).
+
+The selection rule uses validation metrics only (protocol \S5.3). Step 1 keeps configurations whose AUROC is within 0.005 of the best. Step 2 picks the one with the lowest validation GECE, with ties within 0.001 broken by log-loss. The same rule picks the calibration state for each baseline. For the baselines, the calibrator is fitted on the same validation rows that are scored for GECE. Section~\ref{sec:inflation} measures how much this inflates the scores.
+
+\subsection{Frozen refit and test access}
+
+Configurations were selected in a validation-only sweep and written to \texttt{results/selection/} (75 records, with protocol and code hashes). The official run did not search again. It refitted each frozen configuration, checked the hashes against the protocol and code, and then read the test fold once (protocol \S5.4; \texttt{results/selection\_used/}). Test rows were not used for any choice.
+
+\subsection{Metrics and endpoints}
+
+\begin{itemize}
+  \item ECE uses 10 equal-width bins (protocol \S7.1). GECE is the worst ECE over the income, education and age groups that have at least 200 positives and 200 negatives (protocol \S7.3; the 200/200 minimum is the one suggested by \citet{VanCalster2016} and cited in \citet{VanCalster2019}). Equal-width bins carry more bias than equal-mass bins \citep{Roelofs2020}. All 13 subgroup levels meet this rule on the pooled out-of-fold rows. Group ECE is not reported within a single test fold.
+  \item Also reported: AUROC, Brier score, calibration slope and intercept, and observed/expected ratio.
+  \item Sensitivity at 80\% and 90\% uses thresholds set on inner-validation predictions (protocol \S7.1). These results are secondary.
+  \item Endpoints (protocol \S7.2). E2 (primary): GECE of ORDCAL minus GECE of the best baseline, with a 95\% person-level bootstrap (2,000 resamples). E1 (non-inferiority on AUROC against LightGBM, margin $-$0.005). E3 (net benefit at thresholds of 10\% to 20\%, reported only). B1 is the leakage audit. B2 compares the three states of each baseline on held-out GECE with ORDCAL raw. B3 lists which subgroups are estimable (protocol \S7.2.1).
+  \item The E2 comparator is the baseline with the lowest mean validation GECE over the folds, chosen separately for each seed (\texttt{results/tables/comparator\_s*.json}).
+\end{itemize}
+
+\subsection{Leakage audit and calibration controls}
+
+The leakage audit fits one LightGBM model (300 trees, default parameters, seed 0) on the first outer fold, for each of four settings: dedup none or exact, and split random or by signature (\texttt{scripts/run\_leakage\_audit.py}). The calibration inflation analysis refits each frozen configuration once and scores each calibration state three ways: in-sample on all validation rows; two-way cross-fit, fitting on half of validation and scoring the other half; and on the held-out fold (\texttt{scripts/calibration\_inflation.py}). A half-sample control fits on half of validation and scores that same half (\texttt{scripts/calibration\_half.py}).
