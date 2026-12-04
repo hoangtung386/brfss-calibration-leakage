@@ -1,6 +1,6 @@
 # Duplicate and calibration artifacts exceed model differences in a BRFSS diabetes risk benchmark
 
-Draft v0.3, 2026-12-04. Every number cites its source file in `results/`. Related work is the only open placeholder.
+Draft v0.4, 2026-12-05. Every number cites its source file in `results/`.
 
 ---
 
