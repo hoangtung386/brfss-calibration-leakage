@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "Duplicate and calibration artifacts exceed model differences in a BRFSS diabetes risk benchmark"
+authors:
+  - given-names: "Tung H. V."
+    family-names: "Le"
+    affiliation: "Hanoi University of Science and Technology, Hanoi, Vietnam"
+    email: "Tung.LVH239E@sis.hust.edu.vn"
+year: 2026
+license: MIT
