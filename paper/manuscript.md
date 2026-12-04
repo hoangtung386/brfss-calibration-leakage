@@ -27,7 +27,11 @@ We do not claim that any model beats the state of the art. We do not claim that 
 
 ## 2. Related work
 
-[PENDING: references not yet verified. Cover, in order: (a) leakage from duplicate records in tabular prediction; (b) optimism from fitting and scoring a recalibration step on the same data; (c) subgroup calibration and minimum sample sizes for ECE. Van Calster et al. (2019) is the source of the 200-positive, 200-negative rule that protocol §7.3 cites. Verify the full citation before use.]
+Leakage is a documented failure mode in machine-learning research. Kapoor and Narayanan reviewed published studies, found leakage in 17 fields, and proposed a taxonomy of eight leakage types (arXiv:2207.07048, https://doi.org/10.48550/arXiv.2207.07048). This paper examines two leakage routes in one tabular benchmark: duplicate records before splitting, and a calibrator fitted on the rows it is then scored on.
+
+Binned expected calibration error (ECE) is itself a biased estimator. Its bias depends on the size of the evaluation set and on the number of bins, and equal-mass bins have lower bias than equal-width bins (Roelofs et al., 2022, arXiv:2012.08668, https://doi.org/10.48550/arXiv.2012.08668). Subgroup ECE values in this paper should be read with that bias in mind.
+
+Diabetes risk prediction on BRFSS survey data is an established task. Xie et al. (2019) fitted eight models on the 2014 BRFSS and reported AUC from 0.718 to 0.795 (Prev Chronic Dis 2019;16:190109, https://doi.org/10.5888/pcd16.190109). The benchmark dataset used here is the UCI CDC Diabetes Health Indicators release (https://doi.org/10.24432/C53919).
 
 ---
 
