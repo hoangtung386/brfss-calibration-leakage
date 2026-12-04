@@ -5,7 +5,8 @@ Every number in paper/manuscript.md comes from one of these outputs:
   paper_ranking.csv             test and in-sample validation AUROC per model
   paper_subgroups.csv           slope, intercept, ECE per group (seed mean)
   paper_endpoints.csv           E1, E2, E3 per seed (from endpoints.json)
-  paper_b2_states.csv           endpoint B2: OOF GECE per model and state
+  paper_b2_states.csv           endpoint B2: OOF GECE, mean over seeds
+  paper_b2_states_by_seed.csv   endpoint B2 per seed
 """
 
 import argparse
@@ -88,8 +89,8 @@ def subgroups(tables) -> pd.DataFrame:
     return out.round(5)
 
 
-def b2_states(predictions_dir) -> pd.DataFrame:
-    """Endpoint B2: out-of-fold GECE of every state, mean over seeds.
+def b2_states(predictions_dir):
+    """Endpoint B2: out-of-fold GECE of every model and state, per seed.
 
     Uses the test predictions of each frozen refit. Rows are scored once per
     seed (229,474 rows), so GECE is computed on the pooled out-of-fold rows.
@@ -113,7 +114,12 @@ def b2_states(predictions_dir) -> pd.DataFrame:
                     "ece_overall": ece(y, p, 10),
                 }
             )
-    per_seed = pd.DataFrame(rows)
+    per_seed = pd.DataFrame(rows).round(5)
+    return per_seed, summarise_b2(per_seed)
+
+
+def summarise_b2(per_seed: pd.DataFrame) -> pd.DataFrame:
+    """Mean and SD over seeds of the per-seed GECE and overall ECE."""
     out = (
         per_seed.groupby(["model", "state"])
         .agg(
@@ -149,12 +155,14 @@ def main() -> None:
     argparse.ArgumentParser(description=__doc__).parse_args()
     results = ROOT / "results"
     tables = results / "tables"
+    b2_by_seed, b2_summary = b2_states(results / "predictions")
     outputs = {
         "paper_calibration_states.csv": calibration_states(tables),
         "paper_ranking.csv": ranking(tables),
         "paper_subgroups.csv": subgroups(tables),
         "paper_endpoints.csv": endpoints(results),
-        "paper_b2_states.csv": b2_states(results / "predictions"),
+        "paper_b2_states.csv": b2_summary,
+        "paper_b2_states_by_seed.csv": b2_by_seed,
     }
     for name, df in outputs.items():
         write_table(df, tables / name)
