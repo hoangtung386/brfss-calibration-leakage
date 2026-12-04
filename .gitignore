@@ -16,3 +16,10 @@ results/**
 !results/REPRODUCE.md
 references/
 catboost_info/
+
+# Local distribution bundles (not in the repository)
+dist/
+*.zip
+
+# Unused raw data, removed from tracking
+dataset/_unused/
