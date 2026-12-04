@@ -51,7 +51,7 @@ def choose_comparator(
         "validation_gece_mean": scores[best],
         "all": scores,
     }
-    write_json(record, out_dir / "selection" / f"comparator_s{seed}.json")
+    write_json(record, out_dir / "tables" / f"comparator_s{seed}.json")
     return record
 
 

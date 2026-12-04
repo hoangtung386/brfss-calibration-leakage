@@ -63,33 +63,29 @@ Nếu không cài gói, đặt `PYTHONPATH=src` trước khi chạy.
 
 ## Chạy
 
-Chạy từ thư mục gốc của repo.
+Chạy từ thư mục gốc của repo, đúng thứ tự này. Không có đường tắt.
 
 ```bash
-# Ghi chỉ số fold cho từng seed
+# 1. Ghi chỉ số fold cho từng seed
 python scripts/make_splits.py
 
-# Đo thời gian và độ nhiễu của hạng phạt, chỉ trên validation (protocol mục 11)
-python scripts/run_prototype.py
-
-# Bước 1: sweep validation, KHÔNG đọc test (mỗi model/seed/fold một lần)
+# 2. Sweep validation, KHÔNG đọc test (30 ứng viên mỗi fold)
 python scripts/run_validation_search.py --models ordcal --seed 3 --fold 0
 
-# Bước 2: đóng băng cấu hình đã chọn, kèm hash protocol và code
+# 3. Đóng băng cấu hình đã chọn, kèm hash protocol và code
 python scripts/freeze_selection.py
 
-# Bước 3: official run — refit đúng cấu hình đã đóng băng, đọc test một lần
+# 4. Official run: refit đúng cấu hình đã đóng băng, đọc test một lần
 python scripts/run_grid.py
 
-# Ablation ORDCAL: noPen, noOrd, noInt (dùng cấu hình đã chọn, không tune lại)
-python scripts/run_ablation.py
-
-# Audit rò rỉ: dedup none/exact, chia ngẫu nhiên/theo nhóm
+# 5. Audit rò rỉ: dedup none/exact, chia ngẫu nhiên/theo nhóm
 python scripts/run_leakage_audit.py
 
-# Bảng, hình, endpoint E1, E2, E3
+# 6. Bảng, hình, endpoint E1, E2, E3
 python scripts/build_report.py
 ```
+
+Bước 4 dừng ngay nếu `code_sha256` hoặc `protocol_sha256` không khớp hồ sơ đóng băng, trước khi đọc bất kỳ dòng test nào. `scripts/_archive/` chứa prototype và ablation: lịch sử, không thuộc pipeline của paper.
 
 Kết quả nằm trong `results/`:
 

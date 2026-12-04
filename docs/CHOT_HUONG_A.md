@@ -43,6 +43,31 @@ Danh sách đích, theo thứ tự nộp:
 
 Kiểm lại quartile và chính sách hybrid tại thời điểm nộp — hai thứ này đổi theo năm. Nếu một tạp chí chuyển sang full-OA thì bỏ khỏi danh sách, không trả tiền.
 
+## 0.5 Trạng thái sau reset 2026-12-04 và lịch trình
+
+Đội agent cũ đã dừng. Một người điều phối duy nhất. Quyết định: **giữ kết quả đã có, không làm lại từ đầu** — vì chúng tái lập được và đã có hash, còn viết lại chỉ tạo ra đúng những con số đó.
+
+Đã xong:
+
+- Git lần đầu, commit `4ffc24e`, tag `pre-reset`.
+- `results/_archive_v12/` giữ toàn bộ artifact cũ (181 MB), không xoá.
+- `results/selection/` = 75 hồ sơ đóng băng, đủ hash, protocol hash `478d7077`.
+- Frozen refit: `fit_frozen` trong `fold.py`, guard hash trong `runner.py`, `run_grid.py --mode`.
+- 73 test xanh, ruff sạch. Docs còn 3 file, `docs/_archive/` cho phần lịch sử.
+
+Lịch trình, mỗi mốc kiểm được bằng một lệnh:
+
+| Mốc | Việc | Xong khi |
+|---|---|---|
+| D0 chiều 04/12 | Official run xong; verify `selection/` không đổi; sửa `choose_comparator` ghi ra `tables/`; `build_report.py` | 75 hồ sơ `selection_used/`, 15 predictions, `endpoints.json` |
+| D0 tối 04/12 | `run_leakage_audit.py` chạy lại bằng code hiện tại | bảng 4 điều kiện, đúng số cũ |
+| D1 05/12 | Mở rộng audit sang ECE/GECE/slope theo nhóm (claim mới: "leakage tạo công bằng giả") | bảng B1 đủ 4 chỉ số × 4 điều kiện |
+| D1 05/12 | Hình: reliability, decision curve, leakage bar | 3 hình lưu ở `results/figures/` |
+| D2–D4 06–08/12 | Viết paper: Abstract → Results → Discussion | bản nháp đủ mục, mọi số lấy từ `results/tables/` |
+| D5 09/12 | Rà soát, format, nộp | submission ID |
+
+Nếu D1 cho kết quả "leakage không ảnh hưởng calibration/fairness", paper vẫn sống nhưng hạ xuống Q4: nộp thẳng `Informatics for Health and Social Care`, không thử từ trên.
+
 ---
 
 ## TL;DR cho agent (đọc 7 dòng này trước)
@@ -52,7 +77,7 @@ Kiểm lại quartile và chính sách hybrid tại thời điểm nộp — hai
 3. **Không sửa `src/`, `scripts/`, `configs/` khi sweep ORDCAL đang chạy.** Mỗi fold là một process Python mới, nên sửa giữa chừng làm các fold chạy bằng các phiên bản code khác nhau.
 4. **Không tune lại** khi chạy official: refit đúng cấu hình đã freeze, không chạy lại 30 ứng viên.
 5. **Không đổi selection rule** cho phân tích chính. Chỉ báo cáo sensitivity analysis.
-6. **Không xóa** `results/diagnosis/`, `results/prototype/`, `results/validation_only_v11_backup/` — đó là bằng chứng cho phần "đã thử và sửa".
+6. **Không xóa** `results/_archive_v12/` (chứa `diagnosis/`, `prototype/`, `validation_only_v11_backup/`) — đó là bằng chứng cho phần "đã thử và sửa".
 7. **Không mở rộng dataset, không đụng APC.** Một dataset, nộp bản subscription của tạp chí hybrid. Chi tiết mục 0.
 
 ---
@@ -331,14 +356,14 @@ Thêm metadata vào mỗi `summary_s{seed}_f{fold}.json`:
 |---|---|---|
 | `references/markdown/2025-majcherek-...-copy.md` | bản trùng | **Xóa** |
 | `dataset/features.csv`, `dataset/targets.csv` | không code nào đọc; bản dẫn xuất của `original.csv` | **Chuyển** vào `dataset/_unused/` (hoặc xóa sau khi xác nhận `original.csv` là nguồn duy nhất) |
-| `results/validation_only/DONE.flag`, `DONE_ALL.flag` | flag của sweep cũ, gây hiểu nhầm | **Xóa** |
-| `results/validation_only_v11_backup/` | artifact v1.1, 183 file | **Chuyển** vào `results/_archive/v1.1/` |
-| `results/diagnosis/v12_lr1e-4_partial/`, `v12_lr3e-4_lam10_partial/` | bằng chứng cho §12 protocol | **GIỮ** |
-| `results/prototype/fold0_seed0.json` | bằng chứng ngân sách §11 | **GIỮ** |
-| `scripts/run_prototype.py`, `src/diabetes/experiments/prototype.py` | đường prototype lịch sử, không nằm trong pipeline paper | **GIỮ**, thêm docstring "historical, not part of the paper pipeline" |
-| `docs/thiet_ke_mo_hinh.md` | thiết kế TabPFN cũ, đã bị thay thế | **GIỮ** làm lịch sử, banner OBSOLETE ở đầu |
-| `docs/ke_hoach_refactor.md` | kế hoạch lịch sử, số test đã sai | **GIỮ**, banner HISTORICAL |
-| `docs/huong_nghien_cuu.md` | bối cảnh, có câu trạng thái đã sai | **Sửa câu trạng thái**, banner BACKGROUND |
+| `results/validation_only/DONE.flag`, `DONE_ALL.flag` | flag của sweep cũ, gây hiểu nhầm | **Xóa** (đã làm 2026-12-04) |
+| `results/validation_only_v11_backup/` | artifact v1.1, 183 file | **Chuyển** vào `results/_archive_v12/` (đã làm) |
+| `results/diagnosis/v12_lr1e-4_partial/`, `v12_lr3e-4_lam10_partial/` | bằng chứng cho §12 protocol | **GIỮ** (nay ở `results/_archive_v12/`) |
+| `results/prototype/fold0_seed0.json` | bằng chứng ngân sách §11 | **GIỮ** (nay ở `results/_archive_v12/`) |
+| `scripts/run_prototype.py`, `src/diabetes/experiments/prototype.py` | đường prototype lịch sử, không nằm trong pipeline paper | **Chuyển** script vào `scripts/_archive/`; module giữ nguyên |
+| `docs/thiet_ke_mo_hinh.md` | thiết kế TabPFN cũ, đã bị thay thế | **Chuyển** vào `docs/_archive/` |
+| `docs/ke_hoach_refactor.md` | kế hoạch lịch sử, số test đã sai | **Chuyển** vào `docs/_archive/` |
+| `docs/huong_nghien_cuu.md` | bối cảnh, có câu trạng thái đã sai | **Chuyển** vào `docs/_archive/` |
 | `tests/test_leakage_audit.py` | test yếu (chỉ kiểm 4 dòng) | **Sửa mạnh hơn**, không xóa |
 | `.pytest_cache/`, `.ruff_cache/`, `__pycache__/` | build artifact | Đã nằm trong `.gitignore`, không cần làm gì |
 | `results/splits/seed_*.json` (45 MB) | tái tạo được | Giữ local, không commit |
