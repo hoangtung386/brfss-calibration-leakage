@@ -313,7 +313,7 @@ Các điều kiện dừng prototype: nếu hạng phạt không ổn định (p
 
 ## 12. Việc cần người dùng xác nhận
 
-1. **Nhãn dương:** bản nhị phân (`Diabetes_binary`) hay bản ba lớp (cần tải thêm). Protocol này dùng bản nhị phân.
+1. **Nhãn dương:** bản nhị phân (`Diabetes_binary`) hay bản ba lớp (cần tải thêm). Protocol này dùng bản nhị phân. **Đã đóng (2026-12-04):** định nghĩa 1 = đái tháo đường hoặc tiền đái tháo đường, 0 = không; xác nhận bằng `dataset/variables.csv` dòng 3 và `dataset/metadata.json` (UCI ID 891, DOI 10.24432/C53919). Không đổi giá trị nào trong protocol.
 2. **Ngân sách tuning 30 cấu hình và validation nội bộ 20%:** có chấp nhận, hay cần giảm để chạy trên GTX 1650 không.
 3. **Ngưỡng ECE nhóm xấu nhất (200 dương và 200 âm):** có chấp nhận, vì nhiều nhóm tuổi chỉ đạt ngưỡng ở cấp OOF gộp.
 4. **Xóa code cũ:** việc refactor (xóa TabPFN ensemble, conformal, blend M4, tập test cũ) là thao tác không thể hoàn tác. Tôi không xóa gì cho đến khi bạn duyệt danh sách cụ thể. Danh sách đề xuất: `src/diabetes/models/tabpfn_ensemble.py`, phần conformal, phần blend M4, `scripts/benchmark_tfm.py`, `configs/models/tabpfn_ensemble.yaml`, các test liên quan đến calibration theo fold cũ. Chỉ xóa sau khi bạn xác nhận.

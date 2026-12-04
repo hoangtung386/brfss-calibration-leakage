@@ -37,7 +37,7 @@ Source: `docs/protocol.md` v1.3 (sections cited). Values: `configs/protocol.yaml
 
 ### 3.1 Data
 
-The BRFSS 2015 indicators file (`dataset/original.csv`) has 253,680 rows. We drop the row identifier and keep 21 features and the binary label `Diabetes_binary`. The protocol defines the label as 1 for diabetes or prediabetes. The user has not yet confirmed this definition (protocol §12, item 1). The file has no missing values.
+The BRFSS 2015 indicators file (`dataset/original.csv`) has 253,680 rows. We drop the row identifier and keep 21 features and the binary label `Diabetes_binary`. The label is 1 for diabetes or prediabetes and 0 for no diabetes, as stated in the codebook (`dataset/variables.csv`, row 3) and in the UCI dataset record (ID 891, DOI 10.24432/C53919; `dataset/metadata.json`). The file has no missing values.
 
 We remove exact duplicates over all 21 features and the label before any split. This leaves 229,474 rows with 35,097 positives (15.3%), and removes 24,206 rows (protocol §2; checked by the `expected` values in `configs/protocol.yaml`). 1,566 feature signatures carry conflicting labels across 5,218 rows. These rows are kept and stay in the same fold (protocol §2).
 
@@ -218,7 +218,7 @@ The same artifact reaches the endpoint: the rule that inflated the calibration s
 
 2. **The calibration penalty in ORDCAL does not act.** λ = 0 was chosen in 6 of 15 folds (`docs/CHOT_HUONG_A.md` §1, from the validation search). The penalty is about 0.02% of the binary cross-entropy at the selected λ. ORDCAL, as run, is an additive network with no working penalty. The paper does not say that ORDCAL optimizes calibration during training, and the results do not support that statement.
 
-3. **One dataset.** All results come from BRFSS 2015. The label definition (diabetes or prediabetes coded as 1) is pending user confirmation (protocol §12, item 1).
+3. **One dataset.** All results come from BRFSS 2015.
 
 4. **The leakage audit is small.** `results/tables/leakage_audit.csv` has four rows: one model (LightGBM, default parameters), one seed and one fold per setting. Exact deduplication also changes the test set, so the dedup effect mixes removed duplicate test rows with changes in the training data. A replication with 60 fits (about one hour) would give a spread for the audit. It is optional and was not run.
 
