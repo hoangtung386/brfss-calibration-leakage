@@ -1,0 +1,33 @@
+{
+  "model": "lightgbm",
+  "seed": 5,
+  "fold": 1,
+  "run_id": "472aa6ca6ba3",
+  "mode": "frozen_refit",
+  "params": {
+    "num_leaves": 44,
+    "learning_rate": 0.03399663187988318,
+    "min_child_samples": 113,
+    "feature_fraction": 0.5226375969512226,
+    "reg_lambda": 0.001566862342247537
+  },
+  "state": "isotonic_cell",
+  "thresholds": {
+    "0.8": 0.1553398058252427,
+    "0.9": 0.09361702127659574
+  },
+  "validation": {
+    "state": "isotonic_cell",
+    "auroc": 0.8288249685039579,
+    "gece": 0.003866869606814002,
+    "logloss": 0.32702729429033645,
+    "candidate": 1,
+    "best_iteration": 312,
+    "frozen": true
+  },
+  "frozen_code_sha256": "6f6b7f6305101323c4dadb0fc48eb80c1a2b76f3dd7f85fc8d0cba67d12bcf03",
+  "frozen_protocol_sha256": "478d707752c08956be885895ba3bf9c2619d8f6f58863167cc1e95f73e1e7706",
+  "frozen_source": "results/validation_only/lightgbm_s5_f1.json",
+  "used_code_sha256": "6f6b7f6305101323c4dadb0fc48eb80c1a2b76f3dd7f85fc8d0cba67d12bcf03",
+  "test_rows_read": false
+}

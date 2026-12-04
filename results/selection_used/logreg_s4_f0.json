@@ -1,0 +1,29 @@
+{
+  "model": "logreg",
+  "seed": 4,
+  "fold": 0,
+  "run_id": "12aa8287ba65",
+  "mode": "frozen_refit",
+  "params": {
+    "C": 0.01
+  },
+  "state": "isotonic_cell",
+  "thresholds": {
+    "0.8": 0.14516129032258066,
+    "0.9": 0.10144927536231885
+  },
+  "validation": {
+    "state": "isotonic_cell",
+    "auroc": 0.820075876766176,
+    "gece": 0.005402469018090471,
+    "logloss": 0.3340640802155029,
+    "candidate": 0,
+    "best_iteration": null,
+    "frozen": true
+  },
+  "frozen_code_sha256": "6f6b7f6305101323c4dadb0fc48eb80c1a2b76f3dd7f85fc8d0cba67d12bcf03",
+  "frozen_protocol_sha256": "478d707752c08956be885895ba3bf9c2619d8f6f58863167cc1e95f73e1e7706",
+  "frozen_source": "results/validation_only/logreg_s4_f0.json",
+  "used_code_sha256": "6f6b7f6305101323c4dadb0fc48eb80c1a2b76f3dd7f85fc8d0cba67d12bcf03",
+  "test_rows_read": false
+}

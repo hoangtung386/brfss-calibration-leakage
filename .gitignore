@@ -3,6 +3,15 @@ __pycache__/
 *.egg-info/
 .pytest_cache/
 .ruff_cache/
-results/
-references/
+results/**
+!results/tables/
+!results/tables/**
+!results/figures/
+!results/figures/**
+!results/selection/
+!results/selection/**
+!results/selection_used/
+!results/selection_used/**
+!results/endpoints.json
+!results/REPRODUCE.md
 catboost_info/

@@ -1,0 +1,33 @@
+{
+  "model": "ordcal",
+  "seed": 4,
+  "fold": 1,
+  "run_id": "2afcbc2861de",
+  "mode": "frozen_refit",
+  "params": {
+    "hidden": 8,
+    "learning_rate": 0.001874129847463213,
+    "weight_decay": 3.147209822227134e-05,
+    "batch_size": 4096,
+    "lam": 0.1
+  },
+  "state": "raw",
+  "thresholds": {
+    "0.8": 0.1396666169166565,
+    "0.9": 0.08853486180305481
+  },
+  "validation": {
+    "state": "raw",
+    "auroc": 0.8149192844359399,
+    "gece": 0.011390405401283325,
+    "logloss": 0.33894590816708714,
+    "candidate": 27,
+    "best_iteration": 77,
+    "frozen": true
+  },
+  "frozen_code_sha256": "6f6b7f6305101323c4dadb0fc48eb80c1a2b76f3dd7f85fc8d0cba67d12bcf03",
+  "frozen_protocol_sha256": "478d707752c08956be885895ba3bf9c2619d8f6f58863167cc1e95f73e1e7706",
+  "frozen_source": "results/validation_only/ordcal_s4_f1.json",
+  "used_code_sha256": "6f6b7f6305101323c4dadb0fc48eb80c1a2b76f3dd7f85fc8d0cba67d12bcf03",
+  "test_rows_read": false
+}

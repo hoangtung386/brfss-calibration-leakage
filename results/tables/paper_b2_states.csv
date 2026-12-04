@@ -1,0 +1,14 @@
+model,state,gece_mean,gece_sd,ece_overall_mean
+catboost,isotonic_cell,0.01276,0.00256,0.0075
+catboost,isotonic_global,0.00419,0.0006,0.0013
+catboost,raw,0.00424,0.00013,0.00197
+lightgbm,isotonic_cell,0.01222,0.00198,0.00732
+lightgbm,isotonic_global,0.00382,0.00054,0.00123
+lightgbm,raw,0.00483,0.00043,0.00222
+logreg,isotonic_cell,0.01208,0.00106,0.00716
+logreg,isotonic_global,0.02131,0.00077,0.00128
+logreg,raw,0.02481,4e-05,0.01178
+ordcal,raw,0.00641,0.00059,0.00355
+xgboost,isotonic_cell,0.01168,0.00235,0.00719
+xgboost,isotonic_global,0.00429,0.00021,0.00157
+xgboost,raw,0.00421,0.00021,0.0016

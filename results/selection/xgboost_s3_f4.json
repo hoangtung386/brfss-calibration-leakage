@@ -1,0 +1,29 @@
+{
+  "model": "xgboost",
+  "seed": 3,
+  "fold": 4,
+  "selection_rule": "gece",
+  "candidate": 19,
+  "params": {
+    "max_depth": 3,
+    "learning_rate": 0.05269022333004145,
+    "min_child_weight": 6,
+    "subsample": 0.5990748568067665,
+    "colsample_bytree": 0.7475936957677011,
+    "reg_lambda": 0.0031742263359435326
+  },
+  "state": "isotonic_cell",
+  "validation": {
+    "state": "isotonic_cell",
+    "auroc": 0.831161339088134,
+    "gece": 0.0032074726016967704,
+    "logloss": 0.3250881348284351,
+    "candidate": 19,
+    "best_iteration": 517
+  },
+  "protocol_sha256": "478d707752c08956be885895ba3bf9c2619d8f6f58863167cc1e95f73e1e7706",
+  "protocol_doc_sha256": "381117e87e4d3062137e5262551710f2181e1ead86d0c97d862aee85e34b264b",
+  "code_sha256": "6f6b7f6305101323c4dadb0fc48eb80c1a2b76f3dd7f85fc8d0cba67d12bcf03",
+  "source": "results/validation_only/xgboost_s3_f4.json",
+  "test_rows_read": false
+}

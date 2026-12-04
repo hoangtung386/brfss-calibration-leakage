@@ -1,0 +1,6 @@
+model,state,validation_auroc_in_sample,test_auroc,auroc_mean,auroc_std,brier_mean,sens80_sensitivity_mean
+catboost,isotonic_cell,0.82991,0.8121,0.8121,0.00277,0.10661,0.78121
+lightgbm,isotonic_cell,0.82952,0.8117,0.8117,0.00269,0.10666,0.78093
+logreg,isotonic_cell,0.82116,0.80372,0.80372,0.00294,0.10853,0.78405
+ordcal,raw,0.81368,0.81347,0.81347,0.00262,0.10607,0.7998
+xgboost,isotonic_cell,0.82968,0.8119,0.8119,0.00289,0.10666,0.78051

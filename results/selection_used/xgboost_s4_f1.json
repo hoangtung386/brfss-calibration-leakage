@@ -1,0 +1,34 @@
+{
+  "model": "xgboost",
+  "seed": 4,
+  "fold": 1,
+  "run_id": "e2e4464eba7a",
+  "mode": "frozen_refit",
+  "params": {
+    "max_depth": 4,
+    "learning_rate": 0.08281959471539926,
+    "min_child_weight": 10,
+    "subsample": 0.9173627398362705,
+    "colsample_bytree": 0.6958930652764286,
+    "reg_lambda": 1.0066237967881806
+  },
+  "state": "isotonic_cell",
+  "thresholds": {
+    "0.8": 0.15217390656471252,
+    "0.9": 0.09900990128517151
+  },
+  "validation": {
+    "state": "isotonic_cell",
+    "auroc": 0.8314497369612157,
+    "gece": 0.004593254120573436,
+    "logloss": 0.32482534328372453,
+    "candidate": 29,
+    "best_iteration": 293,
+    "frozen": true
+  },
+  "frozen_code_sha256": "6f6b7f6305101323c4dadb0fc48eb80c1a2b76f3dd7f85fc8d0cba67d12bcf03",
+  "frozen_protocol_sha256": "478d707752c08956be885895ba3bf9c2619d8f6f58863167cc1e95f73e1e7706",
+  "frozen_source": "results/validation_only/xgboost_s4_f1.json",
+  "used_code_sha256": "6f6b7f6305101323c4dadb0fc48eb80c1a2b76f3dd7f85fc8d0cba67d12bcf03",
+  "test_rows_read": false
+}

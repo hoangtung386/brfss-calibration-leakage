@@ -1,0 +1,31 @@
+{
+  "model": "catboost",
+  "seed": 4,
+  "fold": 1,
+  "run_id": "c416e3f26310",
+  "mode": "frozen_refit",
+  "params": {
+    "depth": 7,
+    "learning_rate": 0.011339702874755853,
+    "l2_leaf_reg": 9.235514811161552
+  },
+  "state": "isotonic_cell",
+  "thresholds": {
+    "0.8": 0.14224137931034483,
+    "0.9": 0.0967741935483871
+  },
+  "validation": {
+    "state": "isotonic_cell",
+    "auroc": 0.8311984991734035,
+    "gece": 0.003575176925142175,
+    "logloss": 0.3249384589285361,
+    "candidate": 20,
+    "best_iteration": 1788,
+    "frozen": true
+  },
+  "frozen_code_sha256": "6f6b7f6305101323c4dadb0fc48eb80c1a2b76f3dd7f85fc8d0cba67d12bcf03",
+  "frozen_protocol_sha256": "478d707752c08956be885895ba3bf9c2619d8f6f58863167cc1e95f73e1e7706",
+  "frozen_source": "results/validation_only/catboost_s4_f1.json",
+  "used_code_sha256": "6f6b7f6305101323c4dadb0fc48eb80c1a2b76f3dd7f85fc8d0cba67d12bcf03",
+  "test_rows_read": false
+}
