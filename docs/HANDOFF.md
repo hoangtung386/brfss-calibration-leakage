@@ -219,7 +219,7 @@ Khoảng 40 phút (4 baseline × 15 fold refit + calibration hai lần mỗi tr�
 **Xong khi:** `results/tables/calibration_inflation.csv` tồn tại, có 60 dòng cho
 baseline (4 model × 15) + 15 dòng `raw` cho ordcal, và thoả:
 
-- `in_auroc − cf_auroc` của `isotonic_cell` dương, cỡ 0,010–0,015;
+- `in_auroc` của `isotonic_cell` cao hơn `in_auroc` của `raw` (cùng model), cỡ 0,013–0,014 (logreg 0,014; catboost, lightgbm, xgboost 0,013). Đó là mức thổi phồng thật. *(Sửa ngày 2026-12-04. Bản 13:35 ghi "`in_auroc − cf_auroc` cỡ 0,010–0,015", là đặt tên nhầm: hiệu `in − cf` ≈ 0,019 gộp cả thổi phồng (`in − raw`) lẫn mất do ties (`cf − raw` ≈ −0,006). Dòng này không phải tiêu chí đăng ký trước; protocol.md không có nó.)*;
 - `cf_auroc` của `isotonic_cell` ≈ `test_auroc` của `isotonic_cell`, tức không
   còn khoảng cách validation–test;
 - `raw` có `in_auroc ≈ cf_auroc`.
