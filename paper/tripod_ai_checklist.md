@@ -12,7 +12,7 @@ Status key: **Done** = reported in the manuscript. **Partial** = some content pr
 | 2 | Structured abstract (13 elements) | Partial | Abstract | Check each of the 13 elements. Abstract reports AUROC and GECE but not all metrics have 95% CIs. |
 | 3a–3c | Background: clinical context, intended use, existing models | Partial | §1, §2 | §2 cites one BRFSS benchmark (Xie 2019). Intended clinical use is not stated. |
 | 4 | Objectives | Done | §1 | None. |
-| 5a–5b | Data source, setting, dates | Partial | §3.1 | BRFSS 2015 file from UCI. The year needs confirmation (see Open issue in paper/related_work_check.md). |
+| 5a–5b | Data source, setting, dates | Partial | §3.1 | CDC Diabetes Health Indicators file (UCI 891, DOI cited). Survey year not stated: the UCI record links to the BRFSS annual file (§3.1). |
 | 6a–6c | Participants: eligibility, recruitment | Partial | §3.1 | Eligibility is whatever the survey covers. State it explicitly, and state that the data are secondary and not a clinical cohort. |
 | 7a–7c | Outcome definition and measurement | Done | §3.1 | Label 1 = diabetes or prediabetes, 0 = no diabetes (variables.csv row 3; UCI DOI 10.24432/C53919). Outcome is self-reported survey data. |
 | 7b | Blinding of outcome assessment | N/A | — | Survey outcome, no clinician assessment. State this in one line. |

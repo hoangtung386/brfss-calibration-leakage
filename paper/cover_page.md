@@ -1,8 +1,8 @@
 # Cover page (draft, 2026-12-04)
 
-**Title** (14 words)
+**Title** (13 words)
 
-Duplicate and calibration artifacts exceed model differences in a BRFSS 2015 diabetes risk benchmark
+Duplicate and calibration artifacts exceed model differences in a BRFSS diabetes risk benchmark
 
 **Running title**
 
@@ -14,35 +14,36 @@ diabetes risk prediction; calibration; data leakage; duplicate records; subgroup
 
 **Authors**
 
-[[AUTHOR]] (names, degrees, ORCID)
+Tung H. V. Le
 
 **Affiliation**
 
-[[AFFILIATION]]
+Hanoi University of Science and Technology, Hanoi, Vietnam
 
 **Corresponding author**
 
-[[AUTHOR]], [[AFFILIATION]], [[EMAIL]]
+Tung H. V. Le, Hanoi University of Science and Technology, Hanoi, Vietnam, [[EMAIL]]
 
 **Conflicts of interest**
 
-[[COI]] (to be declared by the authors)
+The author declares no competing interests.
 
 **Funding**
 
-[[FUNDING]] (to be declared by the authors)
+This research received no external funding.
 
 **Data availability**
 
-The data are the CDC Diabetes Health Indicators file distributed by the UCI Machine Learning Repository (dataset 891; https://doi.org/10.24432/C53919). The source year of the file is open: the UCI page links to the BRFSS 2014 annual data, while this manuscript describes it as BRFSS 2015. The year must be confirmed before this sentence is final.
+The data are the CDC Diabetes Health Indicators file distributed by the UCI Machine Learning Repository (dataset 891; https://doi.org/10.24432/C53919). The UCI record's data link points to the BRFSS annual file. This manuscript cites the DOI and does not state a survey year.
 
 **Code availability**
 
-[[CODE AVAILABILITY: pending the authors' decision. Code is not published. Reproduction steps are in results/REPRODUCE.md once written.]]
+[[CODE AVAILABILITY: pending the authors' decision. Code is not published. Reproduction steps are in results/REPRODUCE.md.]]
 
 ---
 
 Notes for the authors (remove before submission)
 
-- Title word count: 14, within the 20-word limit.
-- Placeholders in double brackets are not filled. Do not submit with them.
+- Title word count: 13, within the 20-word limit.
+- Remaining placeholders in double brackets: [[EMAIL]], [[CODE AVAILABILITY]]. Do not submit with them.
+- ORCID is not included. Add it only if the author provides one.
