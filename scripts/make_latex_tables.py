@@ -68,8 +68,14 @@ def wrap(
     rows: list[str],
     note: str,
     fit_width: bool = False,
+    size: str = "\\small",
+    tabcolsep: str = "",
 ) -> str:
-    """Return a booktabs table. fit_width scales a wide table to the text."""
+    """Return a booktabs table. fit_width scales a wide table to the text.
+
+    size sets the font size inside the table. tabcolsep, when given, sets the
+    column separation (for example "3.5pt") before the tabular starts.
+    """
     header_and_rows = "\n".join(rows)
     tabular = (
         f"\\begin{{tabular}}{{{colspec}}}\n"
@@ -83,8 +89,9 @@ def wrap(
     return (
         "\\begin{table}[htbp]\n"
         "\\centering\n"
-        "\\small\n"
-        f"\\caption{{{caption}}}\n"
+        f"{size}\n"
+        + (f"\\setlength{{\\tabcolsep}}{{{tabcolsep}}}\n" if tabcolsep else "")
+        + f"\\caption{{{caption}}}\n"
         f"\\label{{{label}}}\n"
         f"{tabular}"
         f"\\par\\smallskip\\footnotesize {note}\n"
@@ -165,8 +172,10 @@ def table_calibration() -> str:
         "fold (test). Means over 15 outer folds.",
         "llrrrrrr",
         lines,
-        "Source: \\texttt{results/tables/paper\\_calibration\\_states.csv} "
-        "(summary of \\texttt{calibration\\_inflation.csv}).",
+        "Source: \\path{results/tables/paper_calibration_states.csv} "
+        "(summary of \\path{calibration_inflation.csv}).",
+        size="\\footnotesize",
+        tabcolsep="3.5pt",
     )
 
 
@@ -326,9 +335,9 @@ def table_b2(selected: dict[str, set[str]]) -> str:
         "Pooled out-of-fold test predictions, mean over three seeds.",
         "llrr",
         lines,
-        "Source: \\texttt{results/tables/paper\\_b2\\_states.csv}. "
+        "Source: \\path{results/tables/paper_b2_states.csv}. "
         "The selected state is taken from "
-        "\\texttt{results/selection\\_used/}.",
+        "\\path{results/selection_used/}.",
     )
 
 

@@ -22,7 +22,7 @@ Hanoi University of Science and Technology, Hanoi, Vietnam
 
 **Corresponding author**
 
-Tung H. V. Le, Hanoi University of Science and Technology, Hanoi, Vietnam, [[EMAIL]]
+Tung H. V. Le, Hanoi University of Science and Technology, Hanoi, Vietnam, Tung.LVH239E@sis.hust.edu.vn
 
 **Conflicts of interest**
 
@@ -45,5 +45,5 @@ The code, the frozen configuration records, and the result tables are available 
 Notes for the authors (remove before submission)
 
 - Title word count: 13, within the 20-word limit.
-- Remaining placeholders in double brackets: [[EMAIL]], [[CODE AVAILABILITY]]. Do not submit with them.
+- No placeholders remain. Alternate email for the submission form, if asked: levuhoangtung1542003@gmail.com.
 - ORCID is not included. Add it only if the author provides one.

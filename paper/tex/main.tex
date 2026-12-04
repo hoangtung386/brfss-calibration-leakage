@@ -2,20 +2,26 @@
 
 % Review class. Springer's sn-jnl class is not used because the official
 % template could not be installed here; see README.md in this directory.
-\sloppy
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage[margin=2.5cm]{geometry}
+\usepackage{microtype}
+\setlength{\emergencystretch}{2em}
 \usepackage{booktabs}
 \usepackage{graphicx}
 \usepackage[round,authoryear]{natbib}
 \usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\hypersetup{
+  pdftitle={Duplicate and calibration artifacts exceed model differences in a BRFSS diabetes risk benchmark},
+  pdfauthor={Tung H. V. Le},
+  pdfkeywords={diabetes risk prediction, calibration, data leakage, duplicate records, subgroup evaluation, BRFSS}
+}
 
 \title{Duplicate and calibration artifacts exceed model differences in a BRFSS diabetes risk benchmark}
 
-\author{Tung H. V. Le\\
-  Hanoi University of Science and Technology, Hanoi, Vietnam\\
-  Corresponding author: Tung H. V. Le, Hanoi University of Science and Technology, Hanoi, Vietnam, [[EMAIL]]}
+\author{Tung H. V. Le\thanks{Corresponding author:
+    \texttt{Tung.LVH239E@sis.hust.edu.vn}}\\
+  Hanoi University of Science and Technology, Hanoi, Vietnam}
 
 \date{Draft v0.4, 2026-12-05}
 

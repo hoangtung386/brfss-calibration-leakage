@@ -5,7 +5,7 @@
 
 \input{tables/leakage}
 
-Table~\ref{tab:leakage} reports the four settings. Source: \texttt{results/tables/leakage\_audit.csv}.
+Table~\ref{tab:leakage} reports the four settings. Source: \path{results/tables/leakage_audit.csv}.
 
 \begin{figure}[htbp]
   \centering
@@ -21,7 +21,7 @@ Two caveats apply. The table covers one model, one seed and one fold. Exact dedu
 \subsection{In-sample calibration inflates the score it is fitted to}
 \label{sec:inflation}
 
-Table~\ref{tab:calibration} reports the inflation for every calibration state. Source: \texttt{results/tables/calibration\_inflation.csv}, means over 15 outer folds. ``In'' is a calibrator fitted and scored on all validation rows. ``cf'' is the two-way cross-fit on validation. ``test'' is a calibrator fitted on all validation rows and scored on the held-out fold.
+Table~\ref{tab:calibration} reports the inflation for every calibration state. Source: \path{results/tables/calibration_inflation.csv}, means over 15 outer folds. ``In'' is a calibrator fitted and scored on all validation rows. ``cf'' is the two-way cross-fit on validation. ``test'' is a calibrator fitted on all validation rows and scored on the held-out fold.
 
 \input{tables/calibration}
 
@@ -36,7 +36,7 @@ The calibration error shows the same pattern. For the isotonic\_cell state of th
   \label{fig:calibration}
 \end{figure}
 
-\paragraph{Half-sample control.} Table~\ref{tab:half} reports the control. A calibrator fitted on half of validation and scored on that same half gives an AUROC gain over the raw score of the same half of 0.0137 for CatBoost, 0.0137 for LightGBM, 0.0153 for logistic regression and 0.0139 for XGBoost (isotonic\_cell). The full-validation in-sample gain (in $-$ raw) is 0.0128, 0.0127, 0.0144 and 0.0127. Halving the validation set therefore does not reduce the inflation. It raises it slightly (0.0137 to 0.0153 at half size against 0.0127 to 0.0144 at full size), consistent across all four baselines. The inflation is as large as at full size. The rule fixed before the run said that half $\approx$ in means leakage, and the text above stands. In-sample ECE at half size is 0.0010 to 0.0011, close to 0.0007 to 0.0008 at full size. The cross-fit loss (cf $-$ raw $\approx$ $-$0.006) is a separate effect. Test AUROC agrees with cf within 0.001 for the three tree models, so it is not an artifact of the cross-fit procedure. Source: \texttt{results/tables/calibration\_half.csv}, 15 folds, 4 baselines.
+\paragraph{Half-sample control.} Table~\ref{tab:half} reports the control. A calibrator fitted on half of validation and scored on that same half gives an AUROC gain over the raw score of the same half of 0.0137 for CatBoost, 0.0137 for LightGBM, 0.0153 for logistic regression and 0.0139 for XGBoost (isotonic\_cell). The full-validation in-sample gain (in $-$ raw) is 0.0128, 0.0127, 0.0144 and 0.0127. Halving the validation set therefore does not reduce the inflation. It raises it slightly (0.0137 to 0.0153 at half size against 0.0127 to 0.0144 at full size), consistent across all four baselines. The inflation is as large as at full size. The rule fixed before the run said that half $\approx$ in means leakage, and the text above stands. In-sample ECE at half size is 0.0010 to 0.0011, close to 0.0007 to 0.0008 at full size. The cross-fit loss (cf $-$ raw $\approx$ $-$0.006) is a separate effect. Test AUROC agrees with cf within 0.001 for the three tree models, so it is not an artifact of the cross-fit procedure. Source: \path{results/tables/calibration_half.csv}, 15 folds, 4 baselines.
 
 \input{tables/half}
 
@@ -44,7 +44,7 @@ The calibration error shows the same pattern. For the isotonic\_cell state of th
 
 \input{tables/ranking}
 
-Table~\ref{tab:ranking} sources: \texttt{results/tables/paper\_ranking.csv} (validation and test AUROC), \texttt{results/tables/fold\_summary.csv} (Brier and Sens@80, means over 15 folds).
+Table~\ref{tab:ranking} sources: \path{results/tables/paper_ranking.csv} (validation and test AUROC), \path{results/tables/fold_summary.csv} (Brier and Sens@80, means over 15 folds).
 
 On validation, ORDCAL is last of the five. The baselines' validation AUROC is in-sample for their calibrator (Section~\ref{sec:inflation}), so their place in that column is inflated. On held-out folds, ORDCAL is first on AUROC, Brier score and Sens@80.
 
@@ -55,7 +55,7 @@ ORDCAL's test AUROC leads the best baseline (CatBoost, 0.81210) by 0.0014. The f
 \subsection{Endpoints}
 \label{sec:endpoints}
 
-Source: \texttt{results/endpoints.json}; table \texttt{results/tables/paper\_endpoints.csv}. Differences are ORDCAL minus the comparator (E2) or minus LightGBM (E1, E3). Intervals are 95\% person-level bootstrap intervals with 2,000 resamples.
+Source: \path{results/endpoints.json}; table \path{results/tables/paper_endpoints.csv}. Differences are ORDCAL minus the comparator (E2) or minus LightGBM (E1, E3). Intervals are 95\% person-level bootstrap intervals with 2,000 resamples.
 
 \input{tables/endpoints}
 
@@ -65,7 +65,7 @@ The comparator changes by seed, and each comparator's GECE is taken in its selec
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.7\linewidth]{figures/decision_curve.png}
+  \includegraphics[width=0.5\linewidth]{figures/decision_curve.png}
   \caption{Net benefit of the selected states over thresholds from 1\% to 50\%, with the treat-all and treat-none references. Source: \texttt{results/figures/decision\_curve.png}.}
   \label{fig:dca}
 \end{figure}
@@ -73,13 +73,13 @@ The comparator changes by seed, and each comparator's GECE is taken in its selec
 \subsubsection{Endpoint B2: held-out GECE of every state}
 \label{sec:b2}
 
-Source: \texttt{results/tables/paper\_b2\_states.csv} (mean over seeds) and \texttt{results/tables/paper\_b2\_states\_by\_seed.csv}. GECE is computed on the pooled out-of-fold test predictions of each seed.
+Source: \path{results/tables/paper_b2_states.csv} (mean over seeds) and \path{results/tables/paper_b2_states_by_seed.csv}. GECE is computed on the pooled out-of-fold test predictions of each seed.
 
 \input{tables/b2}
 
 For the three tree models, the selected isotonic\_cell state has the highest held-out GECE of their three states, about 0.012 against 0.004 for the other two. ORDCAL's GECE is 0.0064, between them. For logistic regression the selected state is the best of its three (0.0121, against 0.0213 and 0.0248), and it is still about twice ORDCAL's GECE.
 
-Per seed, the lowest baseline GECE on held-out data is below ORDCAL's in all three seeds. The lowest value is LightGBM isotonic\_global in seeds 3 and 4 (0.0034 and 0.0036, against ORDCAL's 0.0057 and 0.0067), and CatBoost isotonic\_global in seed 5 (0.0039, against 0.0068) (\texttt{results/tables/paper\_b2\_states\_by\_seed.csv}). These states were picked on held-out data, so this is a post-hoc comparison, not an endpoint. It shows that E2 passes because the comparator uses the isotonic\_cell state, which the in-sample rule selected.
+Per seed, the lowest baseline GECE on held-out data is below ORDCAL's in all three seeds. The lowest value is LightGBM isotonic\_global in seeds 3 and 4 (0.0034 and 0.0036, against ORDCAL's 0.0057 and 0.0067), and CatBoost isotonic\_global in seed 5 (0.0039, against 0.0068) (\path{results/tables/paper_b2_states_by_seed.csv}). These states were picked on held-out data, so this is a post-hoc comparison, not an endpoint. It shows that E2 passes because the comparator uses the isotonic\_cell state, which the in-sample rule selected.
 
 \begin{figure}[htbp]
   \centering
@@ -91,7 +91,7 @@ Per seed, the lowest baseline GECE on held-out data is below ORDCAL's in all thr
 \subsection{Subgroup calibration}
 \label{sec:subgroup}
 
-Source: \texttt{results/tables/paper\_subgroups.csv} (selected states, pooled out-of-fold rows, mean slope over three seeds). Every subgroup level meets the protocol's size rule on the pooled out-of-fold rows (at least 200 positives and 200 negatives; \texttt{eligible} in \texttt{results/tables/subgroup\_calibration.csv}). Within one test fold, the age band 18--34 has about 106 positives and is not reported per fold (protocol \S2.1, \S7.3).
+Source: \path{results/tables/paper_subgroups.csv} (selected states, pooled out-of-fold rows, mean slope over three seeds). Every subgroup level meets the protocol's size rule on the pooled out-of-fold rows (at least 200 positives and 200 negatives; \texttt{eligible} in \path{results/tables/subgroup_calibration.csv}). Within one test fold, the age band 18--34 has about 106 positives and is not reported per fold (protocol \S2.1, \S7.3).
 
 \input{tables/subgroups}
 

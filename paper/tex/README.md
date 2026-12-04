@@ -20,8 +20,12 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
 
 ## Class
 
-The document class is `article` (11 pt), for review. Springer's `sn-jnl.cls` and Elsevier's `elsarticle.cls` are not installed here (`kpsewhich` returns nothing), and the official Springer template was not obtained. The class will change at submission, after the target journal and its template are confirmed.
+The document class is `article` (11 pt), for review. The Springer Nature template (`sn-jnl.cls`) was checked once. Its user manual (media.springer.com, 2026) points to the template download on `springernature.com`, which is outside the springer.com-only rule for this step, so it was not downloaded. Elsevier's `elsarticle.cls` is not installed either. The class will change to the journal's template at submission, after the journal is chosen and its template is obtained.
+
+## Figures
+
+`figures/decision_curve.png` is 900 x 600 px at 150 dpi. It is placed at 0.5 of the line width, about 280 dpi in print. A 300 dpi redraw was attempted through `src/diabetes/reporting/figures.py` but ran out of memory on the prediction files, so the 150 dpi file is kept.
 
 ## Status
 
-Not yet submitted. Placeholder `[[EMAIL]]` is left for the author.
+Not yet submitted. Corresponding author: Tung.LVH239E@sis.hust.edu.vn.
