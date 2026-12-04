@@ -1,0 +1,10 @@
+# Protocol sec. 5.2. Rounds: early stopping on validation log-loss.
+# The random seed is the run seed (models/registry.py), not set here.
+selection: gece
+params: {n_jobs: 8}
+space:
+  num_leaves: {type: logint, low: 15, high: 255}
+  learning_rate: {type: loguniform, low: 0.01, high: 0.2}
+  min_child_samples: {type: int, low: 20, high: 200}
+  feature_fraction: {type: uniform, low: 0.5, high: 1.0}
+  reg_lambda: {type: loguniform, low: 0.001, high: 10}

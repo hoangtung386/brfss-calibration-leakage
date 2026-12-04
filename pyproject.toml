@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "diabetes"
+version = "0.2.0"
+description = "ORDCAL: ordinal additive network with a cell-wise calibration penalty for diabetes risk on BRFSS 2015"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy", "pandas", "scikit-learn", "lightgbm", "xgboost",
+  "catboost", "torch", "pyarrow", "pyyaml", "matplotlib",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "scripts", "."]
+
+[tool.ruff]
+line-length = 79
+src = ["src", "tests", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B"]
+ignore = ["N803", "N806"]

@@ -1,0 +1,12 @@
+# ORDCAL, protocol sec. 4.1 and 5.2. Defaults below apply where the search
+# does not set a value. The seed is the run seed (models/registry.py).
+# Ablations (sec. 4.1d) reuse the selected config and change one of: lam
+# (noPen), encoding (noOrd), use_pairs (noInt).
+selection: gece
+params: {encoding: thermometer, use_pairs: true}
+space:
+  hidden: {type: choice, values: [8, 16, 32]}
+  learning_rate: {type: loguniform, low: 0.0007, high: 0.01}   # v1.2: was 1e-4 (sec. 5.2)
+  weight_decay: {type: loguniform, low: 0.000001, high: 0.001}
+  batch_size: {type: choice, values: [4096]}   # v1.2: 1024 covers 15% of rows in valid cells
+  lam: {type: choice, values: [0, 0.1, 1]}   # v1.2: 10 removed (sec. 5.2)

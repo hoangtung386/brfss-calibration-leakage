@@ -1,0 +1,61 @@
+# Protocol v1.2 (pending approval). Full text: docs/protocol.md, sec. 12.
+# Changing any value after the official run requires a new protocol version.
+# Values also fixed as code constants (checked by tests/test_protocol.py):
+#   models/base.py (MAX_ROUNDS, EARLY_STOPPING_ROUNDS),
+#   models/ordcal/model.py (MAX_EPOCHS, PATIENCE),
+#   models/ordcal/penalty.py (N_BINS, EPS, MIN_CELL_ROWS, bias-corrected
+#   penalty since v1.2). ORDCAL batch sizes: configs/models/ordcal.yaml (4096).
+
+seeds: [3, 4, 5]               # v1.1: seed 0 was read by a smoke run
+n_splits: 5                    # outer folds, StratifiedGroupKFold (sec. 3)
+inner_fraction: 0.2            # validation share of each fit set (sec. 3)
+sensitivity_targets: [0.80, 0.90]
+
+tuning:
+  n_iter: 30                   # random-search budget per model (sec. 5.1)
+  auroc_tolerance: 0.005       # selection step 1 (sec. 5.3)
+  gece_tie_tolerance: 0.001    # ties broken by validation log-loss (sec. 5.3)
+
+calibration:
+  states: [raw, isotonic_global, isotonic_cell]   # baselines only (sec. 6.2)
+  cell_min_rows: 500           # validation rows needed for a cell model
+
+ece:
+  n_bins: 10                   # equal-width bins (sec. 7.1)
+  min_class_rows: 200          # positives and negatives per group (sec. 7.3)
+  factors: [income_group, education_group, age_group]   # GECE groups
+
+ordcal:
+  max_epochs: 200              # sec. 5.2
+  patience: 10                 # early stopping on validation log-loss
+  penalty_eps: 1.0             # sec. 4.1c
+  penalty_version: 1.2         # bias-corrected penalty (sec. 4.1c)
+  batch_sizes: [4096]          # v1.2 (sec. 4.1c, 5.2)
+  min_cell_rows: 50            # rows per cell in a batch (sec. 4.1c)
+
+bootstrap:
+  n_boot: 2000                 # person-level, paired (sec. 7.4)
+  alpha: 0.05
+
+endpoints:
+  reference_model: lightgbm    # E1 and E3 comparator (sec. 7.2)
+  e1_margin: -0.005            # E1 passes if lower CI bound > margin
+  e3_thresholds: [0.10, 0.20]  # net-benefit window (sec. 7.2)
+
+models: [logreg, lightgbm, xgboost, catboost, ordcal]
+baselines: [logreg, lightgbm, xgboost, catboost]
+ablations: [ordcal_nopen, ordcal_noord, ordcal_noint]
+
+expected:                      # checked when data loads (sec. 2)
+  rows_after_dedup: 229474
+  positives_after_dedup: 35097
+
+official_run:                  # v1.3 (sec. 5.4): refit the frozen config, never re-tune
+  mode: frozen_refit
+  require_freeze_match: true   # abort before test on hash or param mismatch
+  selection_dir: selection
+  used_dir: selection_used
+
+benchmark:                     # v1.3 (sec. 7.2.1): paper claims, direction A
+  claims: [leakage, calibration_states, subgroup_estimability]
+  report_all_baseline_states: true
