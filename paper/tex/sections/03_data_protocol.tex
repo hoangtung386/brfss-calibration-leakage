@@ -26,9 +26,23 @@ Each baseline has three states: raw scores; isotonic regression fitted on all va
 
 The selection rule uses validation metrics only. Step 1 keeps configurations whose AUROC is within 0.005 of the best. Step 2 picks the one with the lowest validation GECE, with ties within 0.001 broken by log-loss. The same rule picks the calibration state for each baseline. For the baselines, the calibrator is fitted on the same validation rows that are scored for GECE. Section~\ref{sec:inflation} measures how much this inflates the scores.
 
+\begin{algorithm}[!t]
+\caption{Selection of one candidate.}
+\label{alg:select}
+\begin{algorithmic}[1]
+\Require Candidates $c$ with validation AUROC $A_c$, validation GECE $G_c$ (a missing GECE counts as $+\infty$) and validation log-loss $L_c$; tolerances $\delta_A = 0.005$ and $\delta_G = 0.001$.
+\Ensure The chosen candidate $c^{*}$.
+\State $A^{*} \gets \max_c A_c$
+\State $E \gets \{c : A_c \ge A^{*} - \delta_A\}$
+\State $G^{*} \gets \min_{c \in E} G_c$
+\State $T \gets \{c \in E : G_c \le G^{*} + \delta_G\}$
+\State \Return $c^{*} \gets \arg\min_{c \in T} L_c$
+\end{algorithmic}
+\end{algorithm}
+
 \subsection{Frozen refit and test access}
 
-Configurations were selected in a validation-only sweep and recorded in the frozen configuration records (75 records, with protocol and code hashes). The official run did not search again. It refitted each frozen configuration, checked the hashes against the protocol and code, and then read the test fold once. Test rows were not used for any choice. The protocol, the frozen configuration records with their content hashes, and all result tables are archived in the public repository given under Data and code availability.
+Configurations were selected in a validation-only sweep and recorded in the frozen configuration records (75 records, with protocol and code hashes). The official run did not search again. It refitted each frozen configuration, checked the hashes against the protocol and code, and then read the test fold once. Test rows were not used for any choice. The protocol, the frozen configuration records with their content hashes, and all result tables are archived in the public repository cited in the Abstract.
 
 \subsection{Metrics and endpoints}
 
@@ -39,6 +53,62 @@ Configurations were selected in a validation-only sweep and recorded in the froz
   \item Endpoints. E2 (primary): GECE of ORDCAL minus GECE of the best baseline, with a 95\% person-level bootstrap (2,000 resamples). E1 (non-inferiority on AUROC against LightGBM, margin $-$0.005). E3 (net benefit at thresholds of 10\% to 20\%, reported only). B1 is the leakage audit. B2 compares the three states of each baseline on held-out GECE with ORDCAL raw. B3 lists which subgroups are estimable.
   \item The E2 comparator is the baseline with the lowest mean validation GECE over the folds, chosen separately for each seed.
 \end{itemize}
+
+The metrics are defined as follows. Let $n$ be the number of rows, $y_i \in \{0,1\}$ the outcome and $p_i$ the predicted probability of row $i$.
+
+\begin{align}
+\mathrm{ECE} &= \sum_{b=1}^{10} \frac{n_b}{n}\,\bigl|\bar y_b - \bar p_b\bigr|,
+  \label{eq:ece}\\
+\mathrm{GECE} &= \max_{g \in \mathcal{G}} \mathrm{ECE}_g,
+  \qquad
+  \mathcal{G} = \bigl\{g : n^{+}_g \ge 200 \text{ and } n^{-}_g \ge 200\bigr\}.
+  \label{eq:gece}\\
+\operatorname{logit}\, \Pr(y = 1 \mid p) &= a + b\,\operatorname{logit}(p),
+  \label{eq:slope}\\
+\mathrm{O/E} &= \frac{\sum_i y_i}{\sum_i p_i}.
+  \label{eq:oe}
+\end{align}
+
+In \eqref{eq:ece}, $n_b$ is the number of rows in bin $b$ of equal width, $\bar y_b$ their mean outcome and $\bar p_b$ their mean prediction. In \eqref{eq:gece}, $n^{+}_g$ and $n^{-}_g$ count positive and negative rows in subgroup $g$. Group eligibility is decided on the sample before any bootstrap resampling. In \eqref{eq:slope}, $b$ is the calibration slope and $a$ the intercept, fitted by maximum likelihood with a near-unpenalised logistic regression.
+
+Net benefit at threshold $t \in (0,1)$ and the treat-all reference are
+
+\begin{align}
+\mathrm{NB}(t) &= \frac{\mathrm{TP}(t)}{n} - \frac{\mathrm{FP}(t)}{n}\cdot\frac{t}{1-t},
+  \label{eq:nb}\\
+\mathrm{NB}_{\mathrm{all}}(t) &= \pi - (1-\pi)\,\frac{t}{1-t},
+  \label{eq:nball}
+\end{align}
+
+where $\pi$ is the prevalence. The three endpoints are differences between ORDCAL and a reference model, each with a 95\% paired person-level bootstrap interval $[\ell, u]$:
+
+\begin{align}
+\mathrm{E2} &= \mathrm{GECE}_{\mathrm{ORDCAL}} - \mathrm{GECE}_{\mathrm{comparator}},
+  && \text{passes if } u < 0, \label{eq:e2}\\
+\mathrm{E1} &= \mathrm{AUROC}_{\mathrm{ORDCAL}} - \mathrm{AUROC}_{\mathrm{LightGBM}},
+  && \text{passes if } \ell > -0.005, \label{eq:e1}\\
+\mathrm{E3} &= \frac{1}{11}\sum_{t \in \{0.10, 0.11, \ldots, 0.20\}}
+  \bigl[\mathrm{NB}_{\mathrm{ORDCAL}}(t) - \mathrm{NB}_{\mathrm{LightGBM}}(t)\bigr],
+  && \text{reported only.} \label{eq:e3}
+\end{align}
+
+The bootstrap that gives $[\ell, u]$ is described in Algorithm~\ref{alg:boot}. Each resample uses the same row indices for both models.
+
+\begin{algorithm}[!t]
+\caption{Paired person-level bootstrap for one endpoint.}
+\label{alg:boot}
+\begin{algorithmic}[1]
+\Require Rows $1,\ldots,n$ of one seed, a statistic $D$ computed on a set of row indices (E1, E2 or E3), and $B = 2000$.
+\Ensure The estimate $\hat d$ and the 95\% interval $[\ell, u]$.
+\State $\hat d \gets D(\{1,\ldots,n\})$
+\For{$b = 1$ to $B$}
+  \State Draw $n$ row indices $I_b$ uniformly with replacement.
+  \State $d_b \gets D(I_b)$ \Comment{both models are scored on the same $I_b$}
+\EndFor
+\State $\ell, u \gets$ the 2.5\% and 97.5\% quantiles of $\{d_b\}_{b=1}^{B}$
+\State \Return $(\hat d, \ell, u)$
+\end{algorithmic}
+\end{algorithm}
 
 All tables and figures are produced directly from the analysis outputs by the build script archived with the repository.
 
