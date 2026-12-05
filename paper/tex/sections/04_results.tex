@@ -5,12 +5,10 @@
 
 \input{tables/leakage}
 
-Table~\ref{tab:leakage} reports the four settings. Source: \path{results/tables/leakage_audit.csv}.
-
-\begin{figure}[htbp]
+\begin{figure}[!t]
   \centering
-  \includegraphics[width=\linewidth]{figures/leakage_audit.png}
-  \caption{AUROC by deduplication and split rule for one LightGBM model (seed 0, first outer fold). Source: \texttt{results/figures/leakage\_audit.png}.}
+  \includegraphics[width=0.62\linewidth]{figures/leakage_audit.png}
+  \caption{AUROC by deduplication and split rule for one LightGBM model (seed 0, first outer fold).}
   \label{fig:leakage}
 \end{figure}
 
@@ -21,7 +19,7 @@ Two caveats apply. The table covers one model, one seed and one fold. Exact dedu
 \subsection{In-sample calibration inflates the score it is fitted to}
 \label{sec:inflation}
 
-Table~\ref{tab:calibration} reports the inflation for every calibration state. Source: \path{results/tables/calibration_inflation.csv}, means over 15 outer folds. ``In'' is a calibrator fitted and scored on all validation rows. ``cf'' is the two-way cross-fit on validation. ``test'' is a calibrator fitted on all validation rows and scored on the held-out fold.
+Table~\ref{tab:calibration} reports the inflation for every calibration state. Means are over 15 outer folds. ``In'' is a calibrator fitted and scored on all validation rows. ``cf'' is the two-way cross-fit on validation. ``test'' is a calibrator fitted on all validation rows and scored on the held-out fold.
 
 \input{tables/calibration}
 
@@ -29,14 +27,14 @@ The gap in $-$ cf for the isotonic\_cell state is 0.019 for the tree models and 
 
 The calibration error shows the same pattern. For the isotonic\_cell state of the tree models, overall ECE is 0.0007 to 0.0008 in-sample, 0.0097 to 0.0103 cross-fit, and 0.0079 to 0.0084 on the held-out fold. The raw tree models have held-out ECE of 0.0032 to 0.0035. The in-sample calibration looks almost perfect and is not.
 
-\begin{figure}[htbp]
+\begin{figure}[!t]
   \centering
   \includegraphics[width=\linewidth]{figures/calibration_states.png}
-  \caption{Mean AUROC over 15 folds for each baseline's calibration states, scored on the rows the calibrator was fitted to (in-sample), on the validation cross-fit rows, and on held-out data. The y axis starts at 0.78. Source: \texttt{results/figures/calibration\_states.png}.}
+  \caption{Mean AUROC over 15 folds for each baseline's calibration states, scored on the rows the calibrator was fitted to (in-sample), on the validation cross-fit rows, and on held-out data. The y axis starts at 0.78.}
   \label{fig:calibration}
 \end{figure}
 
-\paragraph{Half-sample control.} Table~\ref{tab:half} reports the control. A calibrator fitted on half of validation and scored on that same half gives an AUROC gain over the raw score of the same half of 0.0137 for CatBoost, 0.0137 for LightGBM, 0.0153 for logistic regression and 0.0139 for XGBoost (isotonic\_cell). The full-validation in-sample gain (in $-$ raw) is 0.0128, 0.0127, 0.0144 and 0.0127. Halving the validation set therefore does not reduce the inflation. It raises it slightly (0.0137 to 0.0153 at half size against 0.0127 to 0.0144 at full size), consistent across all four baselines. The inflation is as large as at full size. The rule fixed before the run said that half $\approx$ in means leakage, and the text above stands. In-sample ECE at half size is 0.0010 to 0.0011, close to 0.0007 to 0.0008 at full size. The cross-fit loss (cf $-$ raw $\approx$ $-$0.006) is a separate effect. Test AUROC agrees with cf within 0.001 for the three tree models, so it is not an artifact of the cross-fit procedure. Source: \path{results/tables/calibration_half.csv}, 15 folds, 4 baselines.
+\paragraph{Half-sample control.} Table~\ref{tab:half} reports the control. A calibrator fitted on half of validation and scored on that same half gives an AUROC gain over the raw score of the same half of 0.0137 for CatBoost, 0.0137 for LightGBM, 0.0153 for logistic regression and 0.0139 for XGBoost (isotonic\_cell). The full-validation in-sample gain (in $-$ raw) is 0.0128, 0.0127, 0.0144 and 0.0127. Halving the validation set therefore does not reduce the inflation. It raises it slightly (0.0137 to 0.0153 at half size against 0.0127 to 0.0144 at full size), consistent across all four baselines. The inflation is as large as at full size. The rule fixed before the run said that half $\approx$ in means leakage, and the text above stands. In-sample ECE at half size is 0.0010 to 0.0011, close to 0.0007 to 0.0008 at full size. The cross-fit loss (cf $-$ raw $\approx$ $-$0.006) is a separate effect. Test AUROC agrees with cf within 0.001 for the three tree models, so it is not an artifact of the cross-fit procedure.
 
 \input{tables/half}
 
@@ -44,9 +42,7 @@ The calibration error shows the same pattern. For the isotonic\_cell state of th
 
 \input{tables/ranking}
 
-Table~\ref{tab:ranking} sources: \path{results/tables/paper_ranking.csv} (validation and test AUROC), \path{results/tables/fold_summary.csv} (Brier and Sens@80, means over 15 folds).
-
-On validation, ORDCAL is last of the five. The baselines' validation AUROC is in-sample for their calibrator (Section~\ref{sec:inflation}), so their place in that column is inflated. On held-out folds, ORDCAL is first on AUROC, Brier score and Sens@80.
+On validation, ORDCAL is last of the five. The baselines' validation AUROC is in-sample for their calibrator (Section~\ref{sec:inflation}), so their place in that column is inflated. On held-out folds, ORDCAL is first on AUROC, Brier score and Sens@80. ORDCAL also has the highest pooled AUPRC (0.4308, against 0.4265 for the best baseline). That gap is small and was not tested.
 
 ORDCAL's validation AUROC (0.81368) and test AUROC (0.81347) differ by 0.0002. ORDCAL has no post-hoc calibrator, so its validation score carries no calibrator inflation. This match is a weaker control than it looks. The validation rows were used for tuning and early stopping, and the cross-fit validation AUROC of the baselines (0.8108 to 0.8113 for the tree models) is also within 0.001 of their test AUROC. The comparison that carries the argument is in-sample against cross-fit validation within the same baseline, not ORDCAL against the baselines.
 
@@ -55,55 +51,64 @@ ORDCAL's test AUROC leads the best baseline (CatBoost, 0.81210) by 0.0014. The f
 \subsection{Endpoints}
 \label{sec:endpoints}
 
-Source: \path{results/endpoints.json}; table \path{results/tables/paper_endpoints.csv}. Differences are ORDCAL minus the comparator (E2) or minus LightGBM (E1, E3). Intervals are 95\% person-level bootstrap intervals with 2,000 resamples.
+Differences are ORDCAL minus the comparator (E2) or minus LightGBM (E1, E3). Intervals are 95\% person-level bootstrap intervals with 2,000 resamples.
 
 \input{tables/endpoints}
 
-E1 passes in 3 of 3 seeds, E2 in 3 of 3, and E3 in 1 of 3. E3 is reported and does not decide anything (protocol \S7.2).
+E1 passes in 3 of 3 seeds, E2 in 3 of 3, and E3 in 1 of 3. E3 is reported and does not decide anything.
 
 The comparator changes by seed, and each comparator's GECE is taken in its selected calibration state. The comparator was chosen on validation GECE, which for the baselines is in-sample (Limitation 1). Section~\ref{sec:b2} shows what that choice implies for E2.
 
-\begin{figure}[htbp]
+\begin{figure}[!t]
   \centering
-  \includegraphics[width=0.5\linewidth]{figures/decision_curve.png}
-  \caption{Net benefit of the selected states over thresholds from 1\% to 50\%, with the treat-all and treat-none references. Source: \texttt{results/figures/decision\_curve.png}.}
+  \includegraphics[width=0.72\linewidth]{figures/decision_curve.png}
+  \caption{Net benefit of the selected states over thresholds from 1\% to 50\%, with the treat-all and treat-none references.}
   \label{fig:dca}
 \end{figure}
 
-\subsubsection{Endpoint B2: held-out GECE of every state}
+\subsubsection{The in-sample rule that inflated the calibration also selected the E2 comparator}
 \label{sec:b2}
 
-Source: \path{results/tables/paper_b2_states.csv} (mean over seeds) and \path{results/tables/paper_b2_states_by_seed.csv}. GECE is computed on the pooled out-of-fold test predictions of each seed.
+The isotonic\_cell state that the in-sample rule chose for each tree model has the highest held-out GECE of that model's three states.
 
 \input{tables/b2}
 
-For the three tree models, the selected isotonic\_cell state has the highest held-out GECE of their three states, about 0.012 against 0.004 for the other two. ORDCAL's GECE is 0.0064, between them. For logistic regression the selected state is the best of its three (0.0121, against 0.0213 and 0.0248), and it is still about twice ORDCAL's GECE.
+GECE is computed on the pooled out-of-fold test predictions of each seed. For the three tree models, the selected isotonic\_cell state has the highest held-out GECE of their three states, about 0.012 against 0.004 for the other two. ORDCAL's GECE is 0.0064, between them. For logistic regression the selected state is the best of its three (0.0121, against 0.0213 and 0.0248), and it is still about twice ORDCAL's GECE.
 
-Per seed, the lowest baseline GECE on held-out data is below ORDCAL's in all three seeds. The lowest value is LightGBM isotonic\_global in seeds 3 and 4 (0.0034 and 0.0036, against ORDCAL's 0.0057 and 0.0067), and CatBoost isotonic\_global in seed 5 (0.0039, against 0.0068) (\path{results/tables/paper_b2_states_by_seed.csv}). These states were picked on held-out data, so this is a post-hoc comparison, not an endpoint. It shows that E2 passes because the comparator uses the isotonic\_cell state, which the in-sample rule selected.
+Per seed, the lowest baseline GECE on held-out data is below ORDCAL's in all three seeds. The lowest value is LightGBM isotonic\_global in seeds 3 and 4 (0.0034 and 0.0036, against ORDCAL's 0.0057 and 0.0067), and CatBoost isotonic\_global in seed 5 (0.0039, against 0.0068). These states were picked on held-out data, so this is a post-hoc comparison, not an endpoint. It shows that E2 passes because the comparator uses the isotonic\_cell state, which the in-sample rule selected.
 
-\begin{figure}[htbp]
+\begin{figure}[!t]
   \centering
-  \includegraphics[width=0.6\linewidth]{figures/reliability.png}
-  \caption{Reliability curves of the selected state of each model, pooled over seeds, with ten bins. Source: \texttt{results/figures/reliability.png}.}
+  \includegraphics[width=0.52\linewidth]{figures/reliability.png}
+  \caption{Reliability curves of the selected state of each model, pooled over seeds, with ten bins.}
   \label{fig:reliability}
 \end{figure}
 
 \subsection{Subgroup calibration}
 \label{sec:subgroup}
 
-Source: \path{results/tables/paper_subgroups.csv} (selected states, pooled out-of-fold rows, mean slope over three seeds). Every subgroup level meets the protocol's size rule on the pooled out-of-fold rows (at least 200 positives and 200 negatives; \texttt{eligible} in \path{results/tables/subgroup_calibration.csv}). Within one test fold, the age band 18--34 has about 106 positives and is not reported per fold (protocol \S2.1, \S7.3).
+Slopes are for the selected states on pooled out-of-fold rows, averaged over three seeds. Every subgroup level meets the size rule on the pooled out-of-fold rows (at least 200 positives and 200 negatives). Within one test fold, the age band 18--34 has about 106 positives and is not reported per fold.
 
 \input{tables/subgroups}
 
 A calibration slope of 1 is ideal. Slopes below 1 mean the predicted probabilities are too extreme. The baselines have slopes of 0.69 to 0.80 in most age bands and 0.34 to 0.40 for ages 18 to 34. ORDCAL's slopes are between 0.96 and 1.04 in every band. The slope for 18 to 34 varies across seeds, with a standard deviation of 0.06 for CatBoost, 0.09 for XGBoost and 0.01 for logistic regression, so the point estimate is less stable than the table suggests.
 
-Income and education show the same direction on a smaller scale. For the baselines, the low-income slope is 0.74 to 0.76 and the high-income slope is 0.72 to 0.75. For ORDCAL, the low-income slope is 0.971 and the high-income slope is 1.033. Among the baselines, the subgroup differences are small compared with the gap to ORDCAL.
+Income and education show the same direction on a smaller scale (Table~\ref{tab:subgroups_socio}). The baseline slopes in these groups lie between about 0.72 and 0.79, and ORDCAL's lie between about 0.97 and 1.05. Among the baselines, the subgroup differences are small compared with the gap to ORDCAL.
 
-This table covers each model's selected state only. Subgroup calibration of the other states is not reported.
+\input{tables/subgroups_socio}
 
-\begin{figure}[htbp]
+Both tables cover each model's selected state only. Subgroup calibration of the other states is not reported.
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/subgroup_slopes.png}
+  \caption{Calibration slope of the selected state in each subgroup, pooled out-of-fold rows, mean over three seeds. Horizontal bars show the SD over seeds. The dashed line marks the ideal slope of 1.}
+  \label{fig:slopes}
+\end{figure}
+
+\begin{figure}[!t]
   \centering
   \includegraphics[width=\linewidth]{figures/reliability_age.png}
-  \caption{Reliability of the selected states by age band, pooled over seeds. Bins with fewer than 50 rows are omitted. Source: \texttt{results/figures/reliability\_age.png}.}
+  \caption{Reliability of the selected states by age band, pooled over seeds. Bins with fewer than 50 rows are omitted.}
   \label{fig:reliability_age}
 \end{figure}

@@ -5,9 +5,20 @@
   \providecommand{\doi}[1]{doi: #1}\else
   \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
 
-\bibitem[UCI(2017)]{UCI2017}
-{CDC} diabetes health indicators, 2017.
-\newblock URL \url{https://archive.ics.uci.edu/dataset/891}.
+\bibitem[Kaufman et~al.(2012)Kaufman, Rosset, Perlich, and
+  Stitelman]{Kaufman2012}
+Shachar Kaufman, Saharon Rosset, Claudia Perlich, and Ori Stitelman.
+\newblock Leakage in data mining: Formulation, detection, and avoidance.
+\newblock \emph{ACM Transactions on Knowledge Discovery from Data}, 6\penalty0
+  (4):\penalty0 1–21, December 2012.
+\newblock ISSN 1556-472X.
+\newblock \doi{10.1145/2382577.2382579}.
+\newblock URL \url{http://dx.doi.org/10.1145/2382577.2382579}.
+
+\bibitem[Kapoor and Narayanan(2022)]{Kapoor2022}
+Sayash Kapoor and Arvind Narayanan.
+\newblock Leakage and the reproducibility crisis in ml-based science, 2022.
+\newblock URL \url{https://arxiv.org/abs/2207.07048}.
 
 \bibitem[Ambroise and McLachlan(2002)]{Ambroise2002}
 Christophe Ambroise and Geoffrey~J. McLachlan.
@@ -19,103 +30,14 @@ Christophe Ambroise and Geoffrey~J. McLachlan.
 \newblock \doi{10.1073/pnas.102102699}.
 \newblock URL \url{http://dx.doi.org/10.1073/pnas.102102699}.
 
-\bibitem[Brown and Lu(2025)]{Brown2025}
-Eric Brown and Wei Lu.
-\newblock \emph{Survey-Based Machine Learning Models for Early Detection of
-  Diabetes}, page 109–122.
-\newblock Springer Nature Switzerland, 2025.
-\newblock ISBN 9783031808173.
-\newblock \doi{10.1007/978-3-031-80817-3_7}.
-\newblock URL \url{http://dx.doi.org/10.1007/978-3-031-80817-3_7}.
-
-\bibitem[Efron and Tibshirani(1997)]{Efron1997}
-Bradley Efron and Robert Tibshirani.
-\newblock Improvements on cross-validation: The 632+ bootstrap method.
-\newblock \emph{Journal of the American Statistical Association}, 92\penalty0
-  (438):\penalty0 548–560, 1997.
-\newblock ISSN 1537-274X.
-\newblock \doi{10.1080/01621459.1997.10474007}.
-\newblock URL \url{http://dx.doi.org/10.1080/01621459.1997.10474007}.
-
-\bibitem[Guo et~al.(2017)Guo, Pleiss, Sun, and Weinberger]{Guo2017}
-Chuan Guo, Geoff Pleiss, Yu~Sun, and Kilian~Q. Weinberger.
-\newblock On calibration of modern neural networks, 2017.
-\newblock URL \url{https://arxiv.org/abs/1706.04599}.
-
-\bibitem[Hand(2006)]{Hand2006}
-David~J. Hand.
-\newblock Classifier technology and the illusion of progress.
-\newblock \emph{Statistical Science}, 21\penalty0 (1):\penalty0 1–14,
-  February 2006.
-\newblock ISSN 2168-8745.
-\newblock \doi{10.1214/088342306000000060}.
-\newblock URL \url{http://dx.doi.org/10.1214/088342306000000060}.
-
-\bibitem[Hébert-Johnson et~al.(2017)Hébert-Johnson, Kim, Reingold, and
-  Rothblum]{HebertJohnson2017}
-Úrsula Hébert-Johnson, Michael~P. Kim, Omer Reingold, and Guy~N. Rothblum.
-\newblock Calibration for the (computationally-identifiable) masses, 2017.
-\newblock URL \url{https://arxiv.org/abs/1711.08513}.
-
-\bibitem[Kapoor and Narayanan(2022)]{Kapoor2022}
-Sayash Kapoor and Arvind Narayanan.
-\newblock Leakage and the reproducibility crisis in ml-based science, 2022.
-\newblock URL \url{https://arxiv.org/abs/2207.07048}.
-
-\bibitem[Kaufman et~al.(2012)Kaufman, Rosset, Perlich, and
-  Stitelman]{Kaufman2012}
-Shachar Kaufman, Saharon Rosset, Claudia Perlich, and Ori Stitelman.
-\newblock Leakage in data mining: Formulation, detection, and avoidance.
-\newblock \emph{ACM Transactions on Knowledge Discovery from Data}, 6\penalty0
-  (4):\penalty0 1–21, December 2012.
-\newblock ISSN 1556-472X.
-\newblock \doi{10.1145/2382577.2382579}.
-\newblock URL \url{http://dx.doi.org/10.1145/2382577.2382579}.
-
-\bibitem[Kumar et~al.(2019)Kumar, Liang, and Ma]{Kumar2019}
-Ananya Kumar, Percy Liang, and Tengyu Ma.
-\newblock Verified uncertainty calibration, 2019.
-\newblock URL \url{https://arxiv.org/abs/1909.10155}.
-
-\bibitem[Majcherek et~al.(2025)Majcherek, Ciesielski, and
-  Sobczak]{Majcherek2025}
-Dawid Majcherek, Antoni Ciesielski, and Paweł Sobczak.
-\newblock Ai-driven analysis of diabetes risk determinants in u.s. adults:
-  Exploring disease prevalence and health factors.
-\newblock \emph{PLOS One}, 20\penalty0 (9):\penalty0 e0328655, 2025.
-\newblock ISSN 1932-6203.
-\newblock \doi{10.1371/journal.pone.0328655}.
-\newblock URL \url{http://dx.doi.org/10.1371/journal.pone.0328655}.
-
-\bibitem[Niculescu-Mizil and Caruana(2005)]{NiculescuMizil2005}
-Alexandru Niculescu-Mizil and Rich Caruana.
-\newblock Predicting good probabilities with supervised learning.
-\newblock In \emph{Proceedings of the 22nd international conference on Machine
-  learning - ICML ’05}, ICML ’05, page 625–632. ACM Press, 2005.
-\newblock \doi{10.1145/1102351.1102430}.
-\newblock URL \url{http://dx.doi.org/10.1145/1102351.1102430}.
-
-\bibitem[Nixon et~al.(2019)Nixon, Dusenberry, Jerfel, Nguyen, Liu, Zhang, and
-  Tran]{Nixon2019}
-Jeremy Nixon, Mike Dusenberry, Ghassen Jerfel, Timothy Nguyen, Jeremiah Liu,
-  Linchuan Zhang, and Dustin Tran.
-\newblock Measuring calibration in deep learning, 2019.
-\newblock URL \url{https://arxiv.org/abs/1904.01685}.
-
-\bibitem[Pfohl et~al.(2021)Pfohl, Foryciarz, and Shah]{Pfohl2021}
-Stephen~R. Pfohl, Agata Foryciarz, and Nigam~H. Shah.
-\newblock An empirical characterization of fair machine learning for clinical
-  risk prediction.
-\newblock \emph{Journal of Biomedical Informatics}, 113:\penalty0 103621,
-  January 2021.
-\newblock ISSN 1532-0464.
-\newblock \doi{10.1016/j.jbi.2020.103621}.
-\newblock URL \url{http://dx.doi.org/10.1016/j.jbi.2020.103621}.
-
-\bibitem[Roelofs et~al.(2020)Roelofs, Cain, Shlens, and Mozer]{Roelofs2020}
-Rebecca Roelofs, Nicholas Cain, Jonathon Shlens, and Michael~C. Mozer.
-\newblock Mitigating bias in calibration error estimation, 2020.
-\newblock URL \url{https://arxiv.org/abs/2012.08668}.
+\bibitem[Varma and Simon(2006)]{Varma2006}
+Sudhir Varma and Richard Simon.
+\newblock Bias in error estimation when using cross-validation for model
+  selection.
+\newblock \emph{BMC Bioinformatics}, 7\penalty0 (1), February 2006.
+\newblock ISSN 1471-2105.
+\newblock \doi{10.1186/1471-2105-7-91}.
+\newblock URL \url{http://dx.doi.org/10.1186/1471-2105-7-91}.
 
 \bibitem[Steyerberg et~al.(2001)Steyerberg, Harrell, Borsboom, Eijkemans,
   Vergouwe, and Habbema]{Steyerberg2001}
@@ -127,6 +49,47 @@ Ewout~W Steyerberg, Frank~E Harrell, Gerard~J.J.M Borsboom, M.J.C Eijkemans,
 \newblock ISSN 0895-4356.
 \newblock \doi{10.1016/s0895-4356(01)00341-9}.
 \newblock URL \url{http://dx.doi.org/10.1016/S0895-4356(01)00341-9}.
+
+\bibitem[Efron and Tibshirani(1997)]{Efron1997}
+Bradley Efron and Robert Tibshirani.
+\newblock Improvements on cross-validation: The 632+ bootstrap method.
+\newblock \emph{Journal of the American Statistical Association}, 92\penalty0
+  (438):\penalty0 548–560, 1997.
+\newblock ISSN 1537-274X.
+\newblock \doi{10.1080/01621459.1997.10474007}.
+\newblock URL \url{http://dx.doi.org/10.1080/01621459.1997.10474007}.
+
+\bibitem[Hand(2006)]{Hand2006}
+David~J. Hand.
+\newblock Classifier technology and the illusion of progress.
+\newblock \emph{Statistical Science}, 21\penalty0 (1):\penalty0 1–14,
+  February 2006.
+\newblock ISSN 2168-8745.
+\newblock \doi{10.1214/088342306000000060}.
+\newblock URL \url{http://dx.doi.org/10.1214/088342306000000060}.
+
+\bibitem[Zadrozny and Elkan(2002)]{Zadrozny2002}
+Bianca Zadrozny and Charles Elkan.
+\newblock Transforming classifier scores into accurate multiclass probability
+  estimates.
+\newblock In \emph{Proceedings of the eighth ACM SIGKDD international
+  conference on Knowledge discovery and data mining}, KDD02, page 694–699.
+  ACM, 2002.
+\newblock \doi{10.1145/775047.775151}.
+\newblock URL \url{http://dx.doi.org/10.1145/775047.775151}.
+
+\bibitem[Niculescu-Mizil and Caruana(2005)]{NiculescuMizil2005}
+Alexandru Niculescu-Mizil and Rich Caruana.
+\newblock Predicting good probabilities with supervised learning.
+\newblock In \emph{Proceedings of the 22nd international conference on Machine
+  learning - ICML ’05}, ICML ’05, page 625–632. ACM Press, 2005.
+\newblock \doi{10.1145/1102351.1102430}.
+\newblock URL \url{http://dx.doi.org/10.1145/1102351.1102430}.
+
+\bibitem[Kumar et~al.(2019)Kumar, Liang, and Ma]{Kumar2019}
+Ananya Kumar, Percy Liang, and Tengyu Ma.
+\newblock Verified uncertainty calibration, 2019.
+\newblock URL \url{https://arxiv.org/abs/1909.10155}.
 
 \bibitem[Van~Calster et~al.(2016)Van~Calster, Nieboer, Vergouwe, De~Cock,
   Pencina, and Steyerberg]{VanCalster2016}
@@ -150,44 +113,6 @@ Ben Van~Calster, David~J. McLernon, Maarten van Smeden, Laure Wynants, and
 \newblock \doi{10.1186/s12916-019-1466-7}.
 \newblock URL \url{http://dx.doi.org/10.1186/s12916-019-1466-7}.
 
-\bibitem[Varma and Simon(2006)]{Varma2006}
-Sudhir Varma and Richard Simon.
-\newblock Bias in error estimation when using cross-validation for model
-  selection.
-\newblock \emph{BMC Bioinformatics}, 7\penalty0 (1), February 2006.
-\newblock ISSN 1471-2105.
-\newblock \doi{10.1186/1471-2105-7-91}.
-\newblock URL \url{http://dx.doi.org/10.1186/1471-2105-7-91}.
-
-\bibitem[Xie et~al.(2019)Xie, Nikolayeva, Luo, and Li]{Xie2019}
-Zidian Xie, Olga Nikolayeva, Jiebo Luo, and Dongmei Li.
-\newblock Building risk prediction models for type 2 diabetes using machine
-  learning techniques.
-\newblock \emph{Preventing Chronic Disease}, 16, 2019.
-\newblock ISSN 1545-1151.
-\newblock \doi{10.5888/pcd16.190109}.
-\newblock URL \url{http://dx.doi.org/10.5888/pcd16.190109}.
-
-\bibitem[Zadrozny and Elkan(2002)]{Zadrozny2002}
-Bianca Zadrozny and Charles Elkan.
-\newblock Transforming classifier scores into accurate multiclass probability
-  estimates.
-\newblock In \emph{Proceedings of the eighth ACM SIGKDD international
-  conference on Knowledge discovery and data mining}, KDD02, page 694–699.
-  ACM, 2002.
-\newblock \doi{10.1145/775047.775151}.
-\newblock URL \url{http://dx.doi.org/10.1145/775047.775151}.
-
-\bibitem[Zhang(2025)]{Zhang2025}
-Yuchen Zhang.
-\newblock A comparative study of logistic regression and machine learning
-  models for diabetes prediction using the {BRFSS} dataset.
-\newblock \emph{Applied and Computational Engineering}, 196\penalty0
-  (1):\penalty0 179–187, October 2025.
-\newblock ISSN 2755-273X.
-\newblock \doi{10.54254/2755-2721/2025.ld28522}.
-\newblock URL \url{http://dx.doi.org/10.54254/2755-2721/2025.ld28522}.
-
 \bibitem[Zia et~al.(2026)Zia, Muzaffar, Jbara, Elzaghmouri, Abu-Zanona, and
   Khan]{Zia2026}
 Muhammad~Ahmad Zia, Muhammad Muzaffar, Yosef~Hasan Jbara, Bassam Elzaghmouri,
@@ -199,5 +124,80 @@ Muhammad~Ahmad Zia, Muhammad Muzaffar, Yosef~Hasan Jbara, Bassam Elzaghmouri,
 \newblock \doi{10.36922/aih026320111}.
 \newblock URL \url{http://dx.doi.org/10.36922/AIH026320111}.
 \newblock Online first.
+
+\bibitem[Roelofs et~al.(2020)Roelofs, Cain, Shlens, and Mozer]{Roelofs2020}
+Rebecca Roelofs, Nicholas Cain, Jonathon Shlens, and Michael~C. Mozer.
+\newblock Mitigating bias in calibration error estimation, 2020.
+\newblock URL \url{https://arxiv.org/abs/2012.08668}.
+
+\bibitem[Guo et~al.(2017)Guo, Pleiss, Sun, and Weinberger]{Guo2017}
+Chuan Guo, Geoff Pleiss, Yu~Sun, and Kilian~Q. Weinberger.
+\newblock On calibration of modern neural networks, 2017.
+\newblock URL \url{https://arxiv.org/abs/1706.04599}.
+
+\bibitem[Nixon et~al.(2019)Nixon, Dusenberry, Jerfel, Nguyen, Liu, Zhang, and
+  Tran]{Nixon2019}
+Jeremy Nixon, Mike Dusenberry, Ghassen Jerfel, Timothy Nguyen, Jeremiah Liu,
+  Linchuan Zhang, and Dustin Tran.
+\newblock Measuring calibration in deep learning, 2019.
+\newblock URL \url{https://arxiv.org/abs/1904.01685}.
+
+\bibitem[Hébert-Johnson et~al.(2017)Hébert-Johnson, Kim, Reingold, and
+  Rothblum]{HebertJohnson2017}
+Úrsula Hébert-Johnson, Michael~P. Kim, Omer Reingold, and Guy~N. Rothblum.
+\newblock Calibration for the (computationally-identifiable) masses, 2017.
+\newblock URL \url{https://arxiv.org/abs/1711.08513}.
+
+\bibitem[Pfohl et~al.(2021)Pfohl, Foryciarz, and Shah]{Pfohl2021}
+Stephen~R. Pfohl, Agata Foryciarz, and Nigam~H. Shah.
+\newblock An empirical characterization of fair machine learning for clinical
+  risk prediction.
+\newblock \emph{Journal of Biomedical Informatics}, 113:\penalty0 103621,
+  January 2021.
+\newblock ISSN 1532-0464.
+\newblock \doi{10.1016/j.jbi.2020.103621}.
+\newblock URL \url{http://dx.doi.org/10.1016/j.jbi.2020.103621}.
+
+\bibitem[Xie et~al.(2019)Xie, Nikolayeva, Luo, and Li]{Xie2019}
+Zidian Xie, Olga Nikolayeva, Jiebo Luo, and Dongmei Li.
+\newblock Building risk prediction models for type 2 diabetes using machine
+  learning techniques.
+\newblock \emph{Preventing Chronic Disease}, 16, 2019.
+\newblock ISSN 1545-1151.
+\newblock \doi{10.5888/pcd16.190109}.
+\newblock URL \url{http://dx.doi.org/10.5888/pcd16.190109}.
+
+\bibitem[Brown and Lu(2025)]{Brown2025}
+Eric Brown and Wei Lu.
+\newblock \emph{Survey-Based Machine Learning Models for Early Detection of
+  Diabetes}, page 109–122.
+\newblock Springer Nature Switzerland, 2025.
+\newblock ISBN 9783031808173.
+\newblock \doi{10.1007/978-3-031-80817-3_7}.
+\newblock URL \url{http://dx.doi.org/10.1007/978-3-031-80817-3_7}.
+
+\bibitem[Majcherek et~al.(2025)Majcherek, Ciesielski, and
+  Sobczak]{Majcherek2025}
+Dawid Majcherek, Antoni Ciesielski, and Paweł Sobczak.
+\newblock Ai-driven analysis of diabetes risk determinants in u.s. adults:
+  Exploring disease prevalence and health factors.
+\newblock \emph{PLOS One}, 20\penalty0 (9):\penalty0 e0328655, 2025.
+\newblock ISSN 1932-6203.
+\newblock \doi{10.1371/journal.pone.0328655}.
+\newblock URL \url{http://dx.doi.org/10.1371/journal.pone.0328655}.
+
+\bibitem[Zhang(2025)]{Zhang2025}
+Yuchen Zhang.
+\newblock A comparative study of logistic regression and machine learning
+  models for diabetes prediction using the {BRFSS} dataset.
+\newblock \emph{Applied and Computational Engineering}, 196\penalty0
+  (1):\penalty0 179–187, October 2025.
+\newblock ISSN 2755-273X.
+\newblock \doi{10.54254/2755-2721/2025.ld28522}.
+\newblock URL \url{http://dx.doi.org/10.54254/2755-2721/2025.ld28522}.
+
+\bibitem[UCI(2017)]{UCI2017}
+{CDC} diabetes health indicators, 2017.
+\newblock URL \url{https://archive.ics.uci.edu/dataset/891}.
 
 \end{thebibliography}

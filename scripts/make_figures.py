@@ -18,12 +18,21 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
+from PIL import Image  # noqa: E402
 
 from _common import ROOT  # noqa: E402
 from diabetes.calibration import STATES  # noqa: E402
 from diabetes.io import read_results  # noqa: E402
 
 BASELINES = ("logreg", "lightgbm", "xgboost", "catboost")
+MODEL_ORDER = ("catboost", "lightgbm", "xgboost", "logreg", "ordcal")
+MODEL_LABEL = {
+    "catboost": "CatBoost",
+    "lightgbm": "LightGBM",
+    "xgboost": "XGBoost",
+    "logreg": "Logistic reg.",
+    "ordcal": "ORDCAL",
+}
 AGES = ("18-34", "35-44", "45-59", "60-69", "70+")
 BAR_COLORS = {
     "in": "#c44e52",
@@ -36,8 +45,10 @@ BAR_COLORS = {
 def _save(fig, path: Path) -> Path:
     path.parent.mkdir(parents=True, exist_ok=True)
     fig.tight_layout()
-    fig.savefig(path, dpi=150)
+    fig.savefig(path, dpi=300)
     plt.close(fig)
+    with Image.open(path) as image:
+        image.convert("RGB").save(path)
     return path
 
 
@@ -56,15 +67,15 @@ def leakage_figure(tables: Path, path: Path) -> Path:
         for d, s, n in zip(t["dedup"], t["split"], t["n_test"], strict=True)
     ]
     colors = ["#c44e52" if d == "none" else "#4c72b0" for d in t["dedup"]]
-    fig, ax = plt.subplots(figsize=(7, 4.5))
+    fig, ax = plt.subplots(figsize=(5.4, 3.8))
     ax.bar(range(len(t)), t["auroc"], color=colors)
     for i, v in enumerate(t["auroc"]):
-        ax.text(i, v + 0.0003, f"{v:.4f}", ha="center", fontsize=9)
+        ax.text(i, v + 0.0003, f"{v:.4f}", ha="center", fontsize=7)
     ax.set_xticks(range(len(t)))
-    ax.set_xticklabels(labels, fontsize=8)
+    ax.set_xticklabels(labels, fontsize=6)
+    ax.tick_params(axis="y", labelsize=7)
     ax.set_ylim(0.81, 0.8315)
-    ax.set_ylabel("AUROC (LightGBM, seed 0, fold 0)")
-    ax.set_title("Duplicate removal, not group split, moves AUROC")
+    ax.set_ylabel("AUROC", fontsize=8)
     return _save(fig, path)
 
 
@@ -119,10 +130,12 @@ def reliability_age_figure(
 ) -> Path:
     predictions = read_results(results / "predictions", "*.parquet")
     sel = predictions[predictions["selected"]]
-    fig, axes = plt.subplots(
-        1, len(AGES), figsize=(16, 3.8), sharex=True, sharey=True
+    # Two rows (3 + 2) so each panel is large enough to read at print size.
+    fig, axes_grid = plt.subplots(
+        2, 3, figsize=(7.2, 5.0), sharex=True, sharey=True
     )
-    for ax, age in zip(axes, AGES, strict=True):
+    axes = axes_grid.ravel()
+    for ax, age in zip(axes[: len(AGES)], AGES, strict=True):
         part_age = sel[sel["age_group"] == age]
         n_pos = part_age.loc[part_age["model"] == "logreg", "y"].sum() / 3
         ax.plot([0, 1], [0, 1], "k--", linewidth=1)
@@ -132,18 +145,78 @@ def reliability_age_figure(
                 p=("p", "mean"), y=("y", "mean"), n=("y", "size")
             )
             agg = agg[agg["n"] >= min_rows]
-            ax.plot(agg["p"], agg["y"], marker="o", markersize=3, label=model)
+            ax.plot(agg["p"], agg["y"], marker="o", markersize=2.5, label=model)
         ax.set_title(
-            f"age {age} (~{int(n_pos)} positives per seed)", fontsize=9
+            f"age {age} (~{int(n_pos)} positives per seed)", fontsize=7
         )
-        ax.set_xlabel("Predicted probability")
-    axes[0].set_ylabel("Observed rate")
-    axes[-1].legend(fontsize=8)
-    fig.suptitle(
-        "Reliability of selected states, pooled over seeds; "
-        f"bins with fewer than {min_rows} rows omitted",
-        fontsize=10,
-    )
+        ax.tick_params(labelsize=6)
+    for ax in axes[len(AGES):]:
+        ax.set_visible(False)
+    for ax in axes_grid[:, 0]:
+        ax.set_ylabel("Observed rate", fontsize=7)
+    for ax in axes_grid[-1, :]:
+        ax.set_xlabel("Predicted probability", fontsize=7)
+    # Legend sits in the empty sixth cell.
+    handles, labels = axes[0].get_legend_handles_labels()
+    axes[len(AGES)].set_visible(True)
+    axes[len(AGES)].axis("off")
+    axes[len(AGES)].legend(handles, labels, fontsize=7, loc="center")
+    return _save(fig, path)
+
+
+def subgroup_slopes_figure(tables: Path, path: Path) -> Path:
+    s = pd.read_csv(tables / "paper_subgroups.csv")
+    spec = [
+        ("age_group", "18-34", "Age 18-34"),
+        ("age_group", "35-44", "Age 35-44"),
+        ("age_group", "45-59", "Age 45-59"),
+        ("age_group", "60-69", "Age 60-69"),
+        ("age_group", "70+", "Age 70+"),
+        ("income_group", "low", "Income low"),
+        ("income_group", "middle", "Income middle"),
+        ("income_group", "high", "Income high"),
+        ("education_group", "no_college", "Education no college"),
+        ("education_group", "some_college", "Education some college"),
+        ("education_group", "college_grad", "Education college grad"),
+        ("sex_group", "female", "Sex female"),
+        ("sex_group", "male", "Sex male"),
+    ]
+    colors = {
+        "catboost": "#4c72b0",
+        "lightgbm": "#dd8452",
+        "xgboost": "#55a868",
+        "logreg": "#8172b3",
+        "ordcal": "#c44e52",
+    }
+    fig, ax = plt.subplots(figsize=(6.4, 4.8))
+    offsets = dict(zip(MODEL_ORDER, np.linspace(0.28, -0.28, 5), strict=True))
+    for row, (factor, group, _) in enumerate(spec):
+        y_pos = len(spec) - 1 - row
+        for model in MODEL_ORDER:
+            r = s[
+                (s["model"] == model)
+                & (s["factor"] == factor)
+                & (s["group"] == group)
+            ].iloc[0]
+            ax.errorbar(
+                r["slope"],
+                y_pos + offsets[model],
+                xerr=r["slope_sd"],
+                fmt="o",
+                markersize=3.5,
+                color=colors[model],
+                ecolor=colors[model],
+                elinewidth=0.8,
+                capsize=1.5,
+                label=MODEL_LABEL[model] if row == 0 else None,
+            )
+    ax.axvline(1.0, color="k", linestyle="--", linewidth=1)
+    ax.set_yticks(range(len(spec)))
+    ax.set_yticklabels([label for _, _, label in reversed(spec)], fontsize=8)
+    ax.set_xlabel("Calibration slope (ideal = 1)", fontsize=9)
+    ax.tick_params(axis="x", labelsize=8)
+    ax.set_xlim(0.25, 1.15)
+    ax.legend(fontsize=7, loc="lower right", frameon=True)
     return _save(fig, path)
 
 
@@ -157,6 +230,7 @@ def main() -> None:
         reliability_age_figure(
             ROOT / "results", figures / "reliability_age.png"
         ),
+        subgroup_slopes_figure(tables, figures / "subgroup_slopes.png"),
     ):
         print(path)
 

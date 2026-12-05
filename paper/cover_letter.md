@@ -19,3 +19,15 @@ Sincerely,
 Tung H. V. Le
 Hanoi University of Science and Technology, Hanoi, Vietnam
 Tung.LVH239E@sis.hust.edu.vn
+
+## Declarations
+
+**Ethics approval.** Not applicable. The study uses de-identified, public-use survey data; no ethics approval was required.
+
+**Consent to participate.** Not applicable.
+
+**Competing interests.** The author declares no competing interests.
+
+**Funding.** This research received no external funding.
+
+**Author contributions.** Tung H. V. Le: conceptualization, methodology, software, formal analysis, writing.

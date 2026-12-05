@@ -86,6 +86,9 @@ def wrap(
     )
     if fit_width:
         tabular = "\\resizebox{\\linewidth}{!}{%\n" + tabular + "}\n"
+    footer = (
+        f"\\par\\smallskip{{\\footnotesize\\centering {note}\\par}}\n" if note else ""
+    )
     return (
         "\\begin{table}[htbp]\n"
         "\\centering\n"
@@ -94,7 +97,7 @@ def wrap(
         + f"\\caption{{{caption}}}\n"
         f"\\label{{{label}}}\n"
         f"{tabular}"
-        f"\\par\\smallskip\\footnotesize {note}\n"
+        f"{footer}"
         "\\end{table}\n"
     )
 
@@ -121,7 +124,7 @@ def table_leakage() -> str:
         "(seed 0, first outer fold).",
         "llrr",
         lines,
-        "Source: \\texttt{results/tables/leakage\\_audit.csv}.",
+        "",
     )
 
 
@@ -172,8 +175,7 @@ def table_calibration() -> str:
         "fold (test). Means over 15 outer folds.",
         "llrrrrrr",
         lines,
-        "Source: \\path{results/tables/paper_calibration_states.csv} "
-        "(summary of \\path{calibration_inflation.csv}).",
+        "",
         size="\\footnotesize",
         tabcolsep="3.5pt",
     )
@@ -221,20 +223,31 @@ def table_half(summary: dict[str, dict[str, float]]) -> str:
         "over 15 outer folds.",
         "lrrr",
         lines,
-        "Source: \\texttt{results/tables/calibration\\_half.csv}.",
+        "Means over 15 outer folds, four baselines.",
     )
+
+
+def mean_auprc() -> dict[str, float]:
+    """Pooled out-of-fold AUPRC of the selected state, mean over seeds."""
+    part: dict[str, list[float]] = {}
+    for r in read_csv("oof_summary.csv"):
+        if r["selected"] == "True":
+            part.setdefault(r["model"], []).append(float(r["auprc"]))
+    return {m: sum(v) / len(v) for m, v in part.items()}
 
 
 def table_ranking() -> str:
     rows = read_csv("paper_ranking.csv")
     by_model = {r["model"]: r for r in rows}
+    brier_sd = {r["model"]: r["brier_std"] for r in read_csv("fold_summary.csv")}
+    auprc = mean_auprc()
     order = sorted(
         MODEL_ORDER,
         key=lambda m: -float(by_model[m]["validation_auroc_in_sample"]),
     )
     lines = [
-        "Model & State & AUROC validation & AUROC test & Brier test "
-        "& Sens@80 test \\\\",
+        "Model & State & AUROC validation & AUROC test & Brier test (SD) "
+        "& Sens@80 test & AUPRC \\\\",
         "\\midrule",
     ]
     for m in order:
@@ -243,30 +256,29 @@ def table_ranking() -> str:
         lines.append(
             f"{MODEL_LABEL[m]} & {state} & "
             f"{fmt(r['validation_auroc_in_sample'], 5)} & "
-            f"{fmt(r['test_auroc'], 5)} & {fmt(r['brier_mean'], 5)} & "
-            f"{fmt(r['sens80_sensitivity_mean'], 5)} \\\\"
+            f"{fmt(r['test_auroc'], 5)} & "
+            f"{fmt(r['brier_mean'], 5)} ({fmt(brier_sd[m], 5)}) & "
+            f"{fmt(r['sens80_sensitivity_mean'], 5)} & "
+            f"{fmt(f'{auprc[m]:.10f}', 4)} \\\\"
         )
     return wrap(
         "tab:ranking",
         "Ranking by validation AUROC, with held-out results. Baseline "
         "validation "
         "AUROC is in-sample for the calibrator. Sorted by validation AUROC.",
-        "llrrrr",
+        "llrrrrr",
         lines,
-        "Sources: \\texttt{results/tables/paper\\_ranking.csv} (AUROC, "
-        "Brier and "
-        "Sens@80 means over 15 folds).",
+        "AUROC, Brier and Sens@80 on test are means over 15 outer folds; "
+        "the Brier SD is across folds. AUPRC is computed on pooled "
+        "out-of-fold predictions and averaged over three seeds.",
+        fit_width=True,
     )
 
 
+
 def table_endpoints() -> str:
-    rows = read_csv("paper_endpoints.csv")
-    lines = [
-        "Seed & E2 comparator & GECE ORDCAL & GECE comparator & "
-        "E2 diff [95\\% CI] "
-        "& E2 & E1 diff [95\\% CI] & E1 & E3 diff [95\\% CI] & E3 \\\\",
-        "\\midrule",
-    ]
+    rows = {r["seed"]: r for r in read_csv("paper_endpoints.csv")}
+    seeds = sorted(rows)
     label = {
         "xgboost": "XGBoost",
         "catboost": "CatBoost",
@@ -279,32 +291,57 @@ def table_endpoints() -> str:
             f"[{fmt(lo, 5, sign=True)}, {fmt(hi, 5, sign=True)}]"
         )
 
-    for r in rows:
-        lines.append(
-            f"{r['seed']} & {label[r['comparator']]} & "
-            f"{fmt(r['gece_ordcal'], 5)} & "
-            f"{fmt(r['gece_comparator'], 5)} & "
-            f"{ci(r['E2_diff'], r['E2_low'], r['E2_high'])} & "
-            f"{'pass' if r['E2_pass'] == 'True' else 'fail'} & "
-            f"{ci(r['E1_diff'], r['E1_low'], r['E1_high'])} & "
-            f"{'pass' if r['E1_pass'] == 'True' else 'fail'} & "
-            f"{ci(r['E3_diff'], r['E3_low'], r['E3_high'])} & "
-            f"{'pass' if r['E3_pass'] == 'True' else 'fail (report only)'} "
-            f"\\\\"
+    def cells(fn) -> str:
+        return " & ".join(fn(rows[s]) for s in seeds)
+
+    lines = [
+        "Quantity & " + " & ".join(f"Seed {s}" for s in seeds) + " \\\\",
+        "\\midrule",
+        "E2 comparator & "
+        + cells(lambda r: label[r["comparator"]])
+        + " \\\\",
+        "GECE ORDCAL & "
+        + cells(lambda r: fmt(r["gece_ordcal"], 5))
+        + " \\\\",
+        "GECE comparator & "
+        + cells(lambda r: fmt(r["gece_comparator"], 5))
+        + " \\\\",
+        "E2 diff [95\\% CI] & "
+        + cells(lambda r: ci(r["E2_diff"], r["E2_low"], r["E2_high"]))
+        + " \\\\",
+        "E2 result & "
+        + cells(lambda r: "pass" if r["E2_pass"] == "True" else "fail")
+        + " \\\\",
+        "\\addlinespace",
+        "E1 diff [95\\% CI] & "
+        + cells(lambda r: ci(r["E1_diff"], r["E1_low"], r["E1_high"]))
+        + " \\\\",
+        "E1 result & "
+        + cells(lambda r: "pass" if r["E1_pass"] == "True" else "fail")
+        + " \\\\",
+        "\\addlinespace",
+        "E3 diff [95\\% CI] & "
+        + cells(lambda r: ci(r["E3_diff"], r["E3_low"], r["E3_high"]))
+        + " \\\\",
+        "E3 result & "
+        + cells(
+            lambda r: "pass"
+            if r["E3_pass"] == "True"
+            else "fail (report only)"
         )
+        + " \\\\",
+    ]
     return wrap(
         "tab:endpoints",
         "Endpoints by seed. Differences are ORDCAL minus the comparator "
         "(E2) or "
         "minus LightGBM (E1, E3). Intervals are 95\\% person-level bootstrap "
         "intervals with 2,000 resamples.",
-        "rlrrrlrlrl",
+        "lrrr",
         lines,
-        "Source: \\texttt{results/tables/paper\\_endpoints.csv} "
-        "(same values as \\texttt{results/endpoints.json}).",
+        "",
         fit_width=True,
     )
-
 
 def table_b2(selected: dict[str, set[str]]) -> str:
     rows = read_csv("paper_b2_states.csv")
@@ -335,9 +372,7 @@ def table_b2(selected: dict[str, set[str]]) -> str:
         "Pooled out-of-fold test predictions, mean over three seeds.",
         "llrr",
         lines,
-        "Source: \\path{results/tables/paper_b2_states.csv}. "
-        "The selected state is taken from "
-        "\\path{results/selection_used/}.",
+        "",
     )
 
 
@@ -363,8 +398,52 @@ def table_subgroups() -> str:
         "1 is ideal. Pooled out-of-fold rows, mean over three seeds.",
         "lrrrrr",
         lines,
-        "Source: \\texttt{results/tables/paper\\_subgroups.csv} "
-        "(selected states).",
+        "",
+    )
+
+
+def table_subgroups_socio() -> str:
+    rows = read_csv("paper_subgroups.csv")
+    lookup = {(r["model"], r["group"]): r for r in rows}
+    spec = [
+        ("low", "Income: low"),
+        ("middle", "Income: middle"),
+        ("high", "Income: high"),
+        ("no_college", "Education: no college"),
+        ("some_college", "Education: some college"),
+        ("college_grad", "Education: college graduate"),
+    ]
+    lines = [
+        "Subgroup & n per seed & Positives per seed & "
+        + " & ".join(MODEL_LABEL[m] for m in MODEL_ORDER)
+        + " \\\\",
+        "\\midrule",
+    ]
+    for group, label in spec:
+        first = lookup[("catboost", group)]
+        cells = []
+        for m in MODEL_ORDER:
+            r = lookup[(m, group)]
+            cells.append(
+                f"{fmt(r['slope'], 3)} ({fmt(r['slope_sd'], 3)})"
+            )
+        lines.append(
+            f"{label} & {int(first['n']):,} & {int(first['n_pos']):,} & "
+            + " & ".join(cells)
+            + " \\\\"
+        )
+    return wrap(
+        "tab:subgroups_socio",
+        "Calibration slope by income and education for each model's "
+        "selected state. Slope with SD over three seeds in parentheses. "
+        "Pooled out-of-fold rows; n and positives are per seed. A slope "
+        "of 1 is ideal.",
+        "lrrrrrrr",
+        lines,
+        "",
+        fit_width=True,
+        size="\\footnotesize",
+        tabcolsep="3pt",
     )
 
 
@@ -403,6 +482,7 @@ def main() -> None:
     write("endpoints.tex", table_endpoints())
     write("b2.tex", table_b2(selected))
     write("subgroups.tex", table_subgroups())
+    write("subgroups_socio.tex", table_subgroups_socio())
     print(sorted(p.name for p in OUT.glob("*.tex")))
 
 
