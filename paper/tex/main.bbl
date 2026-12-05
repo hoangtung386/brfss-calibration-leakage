@@ -1,4 +1,4 @@
-\begin{thebibliography}{23}
+\begin{thebibliography}{21}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -27,14 +27,6 @@ Christophe Ambroise and Geoffrey~J. McLachlan.
   (10):\penalty0 6562–6566, April 2002.
 \newblock ISSN 1091-6490.
 \newblock \doi{10.1073/pnas.102102699}.
-
-\bibitem[Varma and Simon(2006)]{Varma2006}
-Sudhir Varma and Richard Simon.
-\newblock Bias in error estimation when using cross-validation for model
-  selection.
-\newblock \emph{BMC Bioinformatics}, 7\penalty0 (1), February 2006.
-\newblock ISSN 1471-2105.
-\newblock \doi{10.1186/1471-2105-7-91}.
 
 \bibitem[Steyerberg et~al.(2001)Steyerberg, Harrell~Jr, Borsboom, Eijkemans,
   Vergouwe, and Habbema]{Steyerberg2001}
@@ -132,11 +124,14 @@ Jeremy Nixon, Mike Dusenberry, Ghassen Jerfel, Timothy Nguyen, Jeremiah Liu,
 \newblock Measuring calibration in deep learning, 2019.
 \newblock URL \url{https://arxiv.org/abs/1904.01685}.
 
-\bibitem[Hébert-Johnson et~al.(2017)Hébert-Johnson, Kim, Reingold, and
+\bibitem[Hébert-Johnson et~al.(2018)Hébert-Johnson, Kim, Reingold, and
   Rothblum]{HebertJohnson2017}
 Úrsula Hébert-Johnson, Michael~P. Kim, Omer Reingold, and Guy~N. Rothblum.
-\newblock Calibration for the (computationally-identifiable) masses, 2017.
-\newblock URL \url{https://arxiv.org/abs/1711.08513}.
+\newblock Multicalibration: Calibration for the (computationally-identifiable)
+  masses.
+\newblock In \emph{Proceedings of the 35th International Conference on Machine
+  Learning}, volume~80 of \emph{Proceedings of Machine Learning Research},
+  pages 1939--1948. PMLR, 2018.
 
 \bibitem[Pfohl et~al.(2021)Pfohl, Foryciarz, and Shah]{Pfohl2021}
 Stephen~R. Pfohl, Agata Foryciarz, and Nigam~H. Shah.
@@ -154,14 +149,6 @@ Zidian Xie, Olga Nikolayeva, Jiebo Luo, and Dongmei Li.
 \newblock \emph{Preventing Chronic Disease}, 16:\penalty0 E130, September 2019.
 \newblock ISSN 1545-1151.
 \newblock \doi{10.5888/pcd16.190109}.
-
-\bibitem[Brown and Lu(2025)]{Brown2025}
-Eric Brown and Wei Lu.
-\newblock \emph{Survey-Based Machine Learning Models for Early Detection of
-  Diabetes}, page 109–122.
-\newblock Springer Nature Switzerland, 2025.
-\newblock ISBN 9783031808173.
-\newblock \doi{10.1007/978-3-031-80817-3_7}.
 
 \bibitem[Majcherek et~al.(2025)Majcherek, Ciesielski, and
   Sobczak]{Majcherek2025}
