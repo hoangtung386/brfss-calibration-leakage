@@ -285,62 +285,44 @@ def table_endpoints() -> str:
         "logreg": "Logistic reg.",
     }
 
-    def ci(diff: str, lo: str, hi: str) -> str:
-        return (
-            f"{fmt(diff, 5, sign=True)} "
-            f"[{fmt(lo, 5, sign=True)}, {fmt(hi, 5, sign=True)}]"
-        )
-
-    def cells(fn) -> str:
-        return " & ".join(fn(rows[s]) for s in seeds)
+    def ci(r: dict[str, str], name: str, passed: str) -> str:
+        # Estimate, interval and result on separate lines inside one cell.
+        diff = fmt(r[f"{name}_diff"], 5, sign=True)
+        lo = fmt(r[f"{name}_low"], 5, sign=True)
+        hi = fmt(r[f"{name}_high"], 5, sign=True)
+        return f"{diff} \\newline [{lo}, {hi}] \\newline {passed}"
 
     lines = [
-        "Quantity & " + " & ".join(f"Seed {s}" for s in seeds) + " \\\\",
+        "Seed & E2 comparator & GECE ORDCAL & GECE comparator "
+        "& E2 diff [95\\% CI], result & E1 diff [95\\% CI], result "
+        "& E3 diff [95\\% CI], result \\\\",
         "\\midrule",
-        "E2 comparator & "
-        + cells(lambda r: label[r["comparator"]])
-        + " \\\\",
-        "GECE ORDCAL & "
-        + cells(lambda r: fmt(r["gece_ordcal"], 5))
-        + " \\\\",
-        "GECE comparator & "
-        + cells(lambda r: fmt(r["gece_comparator"], 5))
-        + " \\\\",
-        "E2 diff [95\\% CI] & "
-        + cells(lambda r: ci(r["E2_diff"], r["E2_low"], r["E2_high"]))
-        + " \\\\",
-        "E2 result & "
-        + cells(lambda r: "pass" if r["E2_pass"] == "True" else "fail")
-        + " \\\\",
-        "\\addlinespace",
-        "E1 diff [95\\% CI] & "
-        + cells(lambda r: ci(r["E1_diff"], r["E1_low"], r["E1_high"]))
-        + " \\\\",
-        "E1 result & "
-        + cells(lambda r: "pass" if r["E1_pass"] == "True" else "fail")
-        + " \\\\",
-        "\\addlinespace",
-        "E3 diff [95\\% CI] & "
-        + cells(lambda r: ci(r["E3_diff"], r["E3_low"], r["E3_high"]))
-        + " \\\\",
-        "E3 result & "
-        + cells(
-            lambda r: "pass"
-            if r["E3_pass"] == "True"
-            else "fail (report only)"
-        )
-        + " \\\\",
     ]
+    for s in seeds:
+        r = rows[s]
+        e2 = ci(r, "E2", "pass" if r["E2_pass"] == "True" else "fail")
+        e1 = ci(r, "E1", "pass" if r["E1_pass"] == "True" else "fail")
+        e3 = ci(
+            r,
+            "E3",
+            "pass" if r["E3_pass"] == "True" else "fail (report only)",
+        )
+        lines.append(
+            f"{s} & {label[r['comparator']]} & "
+            f"{fmt(r['gece_ordcal'], 5)} & {fmt(r['gece_comparator'], 5)} & "
+            f"{e2} & {e1} & {e3} \\\\"
+        )
     return wrap(
         "tab:endpoints",
         "Endpoints by seed. Differences are ORDCAL minus the comparator "
         "(E2) or "
         "minus LightGBM (E1, E3). Intervals are 95\\% person-level bootstrap "
         "intervals with 2,000 resamples.",
-        "lrrr",
+        "llrrp{2.4cm}p{2.4cm}p{2.4cm}",
         lines,
         "",
-        fit_width=True,
+        size="\\footnotesize",
+        tabcolsep="3pt",
     )
 
 def table_b2(selected: dict[str, set[str]]) -> str:
@@ -424,12 +406,13 @@ def table_subgroups_socio() -> str:
         cells = []
         for m in MODEL_ORDER:
             r = lookup[(m, group)]
+            # Slope and its SD on two lines so each model fits its column.
             cells.append(
-                f"{fmt(r['slope'], 3)} ({fmt(r['slope_sd'], 3)})"
+                f"{fmt(r['slope'], 3)} \\\\ ({fmt(r['slope_sd'], 3)})"
             )
         lines.append(
             f"{label} & {int(first['n']):,} & {int(first['n_pos']):,} & "
-            + " & ".join(cells)
+            + " & ".join(f"\\shortstack[l]{{{c}}}" for c in cells)
             + " \\\\"
         )
     return wrap(
@@ -441,9 +424,8 @@ def table_subgroups_socio() -> str:
         "lrrrrrrr",
         lines,
         "",
-        fit_width=True,
         size="\\footnotesize",
-        tabcolsep="3pt",
+        tabcolsep="2pt",
     )
 
 

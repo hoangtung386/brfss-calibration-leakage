@@ -1,25 +1,16 @@
 \begin{table}[htbp]
 \centering
-\small
+\footnotesize
+\setlength{\tabcolsep}{3pt}
 \caption{Endpoints by seed. Differences are ORDCAL minus the comparator (E2) or minus LightGBM (E1, E3). Intervals are 95\% person-level bootstrap intervals with 2,000 resamples.}
 \label{tab:endpoints}
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{lrrr}
+\begin{tabular}{llrrp{2.4cm}p{2.4cm}p{2.4cm}}
 \toprule
-Quantity & Seed 3 & Seed 4 & Seed 5 \\
+Seed & E2 comparator & GECE ORDCAL & GECE comparator & E2 diff [95\% CI], result & E1 diff [95\% CI], result & E3 diff [95\% CI], result \\
 \midrule
-E2 comparator & XGBoost & CatBoost & Logistic reg. \\
-GECE ORDCAL & 0.00573 & 0.00674 & 0.00676 \\
-GECE comparator & 0.01313 & 0.01075 & 0.01287 \\
-E2 diff [95\% CI] & $-$0.00741 [$-$0.00914, $-$0.00374] & $-$0.00401 [$-$0.00575, $-$0.00108] & $-$0.00610 [$-$0.00818, $-$0.00236] \\
-E2 result & pass & pass & pass \\
-\addlinespace
-E1 diff [95\% CI] & +0.00165 [+0.00091, +0.00236] & +0.00176 [+0.00110, +0.00247] & +0.00189 [+0.00117, +0.00263] \\
-E1 result & pass & pass & pass \\
-\addlinespace
-E3 diff [95\% CI] & +0.00022 [$-$0.00007, +0.00049] & +0.00027 [$-$0.00001, +0.00052] & +0.00030 [+0.00002, +0.00057] \\
-E3 result & fail (report only) & fail (report only) & pass \\
+3 & XGBoost & 0.00573 & 0.01313 & $-$0.00741 \newline [$-$0.00914, $-$0.00374] \newline pass & +0.00165 \newline [+0.00091, +0.00236] \newline pass & +0.00022 \newline [$-$0.00007, +0.00049] \newline fail (report only) \\
+4 & CatBoost & 0.00674 & 0.01075 & $-$0.00401 \newline [$-$0.00575, $-$0.00108] \newline pass & +0.00176 \newline [+0.00110, +0.00247] \newline pass & +0.00027 \newline [$-$0.00001, +0.00052] \newline fail (report only) \\
+5 & Logistic reg. & 0.00676 & 0.01287 & $-$0.00610 \newline [$-$0.00818, $-$0.00236] \newline pass & +0.00189 \newline [+0.00117, +0.00263] \newline pass & +0.00030 \newline [+0.00002, +0.00057] \newline pass \\
 \bottomrule
 \end{tabular}
-}
 \end{table}
