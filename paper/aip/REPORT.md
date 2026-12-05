@@ -19,6 +19,31 @@ Build: `.venv/bin/python scripts/make_docx.py --render`
 | 8 | LibreOffice PDF | PASS | `soffice --headless --convert-to pdf` -> paper/aip/main.pdf, 15 pages; pages rendered at 110 dpi in paper/aip/pages/; located: {'title + abstract': 1, 'Table 5': 9, 'Figure 2': 8, 'References': 14}; headings whose printed number differs from the reference number: [] |
 | 9 | LaTeX build unchanged | PASS | clean build of a copy of paper/tex: 17 pages, 0 Overfull, 0 undefined |
 
+## Check 11: DOCX against the LaTeX PDF
+
+Made by `scripts/check_docx_fidelity.py` on the PDF of the fresh LaTeX build. Exemptions are listed in its docstring.
+
+```
+PASS URL: 4 distinct PDF URLs outside the abstract; 2 in DOCX, 2 as arXiv DOI; missing: []
+PASS DOI: 13 PDF DOI mentions outside the abstract; 13 in DOCX; missing: []
+PASS number: 296 decimals in PDF body; exempt ['0.10', '0.11', '0.20', '3.1', '3.3', '3.6', '3.7', '4.2', '4.3', '4.4', '4.5']; missing in DOCX: []
+PASS cross-ref: 5 'Section N' references in DOCX; 20 numbered headings; not numbered: []
+PASS table: 8 DOCX tables, 382 non-empty cells; cells missing in PDF: 0 []; table numbers PDF ['1', '2', '3', '4', '5', '6', '7', '8'], DOCX ['1', '2', '3', '4', '5', '6', '7', '8']
+PASS figure: 6 DOCX captions; figure numbers PDF ['1', '2', '3', '4', '5', '6'], DOCX ['1', '2', '3', '4', '5', '6']; captions missing in PDF: []
+```
+
+Negative control, commit 2d244aa (DOCX without the repository URL), same PDF. Recorded when the check was written:
+
+```
+FAIL URL: 4 distinct PDF URLs outside the abstract; 1 in DOCX, 2 as arXiv DOI; missing: ['https://github.com/hoangtung386/brfss-calibration-leakage']
+PASS DOI: 13 PDF DOI mentions outside the abstract; 13 in DOCX; missing: []
+PASS number: 296 decimals in PDF body; exempt ['0.10', '0.11', '0.20', '3.1', '3.3', '3.6', '3.7', '4.2', '4.3', '4.4', '4.5']; missing in DOCX: []
+PASS cross-ref: 5 'Section N' references in DOCX; 20 numbered headings; not numbered: []
+PASS table: 8 DOCX tables, 382 non-empty cells; cells missing in PDF: 0 []; table numbers PDF ['1', '2', '3', '4', '5', '6', '7', '8'], DOCX ['1', '2', '3', '4', '5', '6', '7', '8']
+PASS figure: 6 DOCX captions; figure numbers PDF ['1', '2', '3', '4', '5', '6'], DOCX ['1', '2', '3', '4', '5', '6']; captions missing in PDF: []
+```
+
+
 Check 10 compares the plain text of every non-empty DOCX paragraph, read back with python-docx, with the plain text of its LaTeX source, stripped by a separate regex function (`tex_plain`). The only substitutions allowed on the LaTeX side are those in the mapping table below: citations, section/table/figure/equation numbers, caption prefixes, heading renames, and inline math (both sides use the same `math_runs`).
 
 ## Build-made differences from paper/tex

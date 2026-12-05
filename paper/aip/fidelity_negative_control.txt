@@ -1,0 +1,6 @@
+FAIL URL: 4 distinct PDF URLs outside the abstract; 1 in DOCX, 2 as arXiv DOI; missing: ['https://github.com/hoangtung386/brfss-calibration-leakage']
+PASS DOI: 13 PDF DOI mentions outside the abstract; 13 in DOCX; missing: []
+PASS number: 296 decimals in PDF body; exempt ['0.10', '0.11', '0.20', '3.1', '3.3', '3.6', '3.7', '4.2', '4.3', '4.4', '4.5']; missing in DOCX: []
+PASS cross-ref: 5 'Section N' references in DOCX; 20 numbered headings; not numbered: []
+PASS table: 8 DOCX tables, 382 non-empty cells; cells missing in PDF: 0 []; table numbers PDF ['1', '2', '3', '4', '5', '6', '7', '8'], DOCX ['1', '2', '3', '4', '5', '6', '7', '8']
+PASS figure: 6 DOCX captions; figure numbers PDF ['1', '2', '3', '4', '5', '6'], DOCX ['1', '2', '3', '4', '5', '6']; captions missing in PDF: []

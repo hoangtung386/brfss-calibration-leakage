@@ -47,6 +47,7 @@ from docx.oxml.ns import qn
 from docx.shared import Cm, Inches, Pt
 from lxml import etree
 
+import check_docx_fidelity
 import docx_tables
 import latex_to_omml
 import mathtext_equations
@@ -2083,7 +2084,9 @@ def latex_build_check() -> dict:
             ["pdfinfo", str(dst / "main.pdf")], capture_output=True,
             text=True).stdout).group(1)
         return {"pages": int(pages), "overfull": log.count("Overfull"),
-                "undefined": log.count("undefined")}
+                "undefined": log.count("undefined"),
+                "fidelity": check_docx_fidelity.check(dst / "main.pdf",
+                                                      OUT_DOCX)}
 
 
 # ---------------------------------------------------------------------------
@@ -2130,6 +2133,21 @@ def write_report(info, checks, rendered, latex) -> None:
             f"clean build of a copy of paper/tex: {latex['pages']} pages, "
             f"{latex['overfull']} Overfull, {latex['undefined']} "
             "undefined |")
+    if latex:
+        add("")
+        add("## Check 11: DOCX against the LaTeX PDF\n")
+        add("Made by `scripts/check_docx_fidelity.py` on the PDF of the "
+            "fresh LaTeX build. Exemptions are listed in its docstring.\n")
+        add("```")
+        for name, ok, detail in latex["fidelity"]:
+            add(f"{'PASS' if ok else 'FAIL'} {name}: {detail}")
+        add("```\n")
+        add("Negative control, commit 2d244aa (DOCX without the repository "
+            "URL), same PDF. Recorded when the check was written:\n")
+        add("```")
+        add((AIP / "fidelity_negative_control.txt").read_text(
+            encoding="utf-8").rstrip())
+        add("```\n")
     add("")
     add("Check 10 compares the plain text of every non-empty DOCX "
         "paragraph, read back with python-docx, with the plain text of "
@@ -2322,7 +2340,11 @@ def main() -> None:
         print("render:", rendered["pages"], "pages", rendered["where"],
               rendered["missing_headings"])
     if latex:
-        print("latex:", latex)
+        print("latex:", {k: v for k, v in latex.items() if k != "fidelity"})
+        fidelity = latex["fidelity"]
+        check_docx_fidelity.report(fidelity)
+        if not all(ok for _, ok, _ in fidelity):
+            failed.append("11 fidelity")
     if failed:
         raise SystemExit(f"FAILED: {failed}")
 
