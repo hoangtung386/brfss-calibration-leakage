@@ -37,7 +37,9 @@ Check 10 compares the plain text of every non-empty DOCX paragraph, read back wi
 | 04_results.tex | `figure \caption{...}` | "Figure N: <caption> Source: Authors." below the figure |
 | 03_data_protocol.tex | `algorithm \caption{...}` | "Algorithm N: <caption>" above the code |
 | 04_results.tex | `\begin{figure} leakage_audit.png (Figure 1)` | DOCX only: placed above Table 1, not below it; at 12.5 cm it did not fit on page 6 below the table |
-| 04_results.tex | `\includegraphics[width=f\linewidth]` | Width f x 16 cm; calibration_states.png (Figure 2) at 16 cm |
+| 04_results.tex | `\includegraphics[width=f\linewidth]` | Width f x 16 cm; DOCX only: Figure 2 (calibration_states.png) at 13 cm, Figure 5 (subgroup_slopes.png) at 16 cm (see FIGURE_WIDTH_CM) |
+| 03_data_protocol.tex | `equation PNG` | DOCX: equations stay PNG (Latin Modern) until LibreOffice Math is installed and the OMML test passes |
+| 04_results.tex | `decision_curve.png (Figure 3)` | DOCX and LaTeX: replotted by scripts/replot_decision_curve.py, y axis -0.05 to 0.15 (the -0.05 to 0.03 range of the request would hide the model curves) |
 | 03_data_protocol.tex | `align environments` | One PNG (600 dpi, Latin Modern) per numbered equation in a 2x1 table |
 
 ## Section labels
@@ -143,6 +145,32 @@ Fields still empty (not found, left blank):
 | Zadrozny2002 | Transforming classifier scores into accurate multiclass probability estimates | Transforming classifier scores into accurate multiclass probability estimates | no |  |
 | Zhang2025 | A Comparative Study of Logistic Regression and Machine Learning Models for Diabetes Prediction Using the BRFSS Dataset | A comparative study of logistic regression and machine learning models for diabetes prediction using the BRFSS dataset | yes |  |
 | Zia2026 | The calibration and energy cost of tabular foundation models in clinical prediction | The calibration and energy cost of tabular foundation models in clinical prediction | no |  |
+
+## Italic runs in references (review)
+
+| key | italic text in the entry | title italic |
+|---|---|---|
+| Ambroise2002 | Proceedings of the National Academy of Sciences ; 99 | no |
+| Efron1997 | Journal of the American Statistical Association ; 92 | no |
+| Guo2017 | International conference on machine learning | no |
+| Hand2006 | Statistical Science ; 21 | no |
+| HebertJohnson2017 | Proceedings of the 35th International Conference on Machine Learning | no |
+| Kapoor2022 | - | no |
+| Kaufman2012 | ACM Transactions on Knowledge Discovery from Data ; 6 | no |
+| Kumar2019 | Advances in neural information processing systems ; 32 | no |
+| Majcherek2025 | PLOS One ; 20 | no |
+| NiculescuMizil2005 | Proceedings of the 22nd international conference on Machine learning - ICML ’05 | no |
+| Nixon2019 | - | no |
+| Pfohl2021 | Journal of Biomedical Informatics ; 113 | no |
+| Roelofs2022 | International Conference on Artificial Intelligence and Statistics | no |
+| Steyerberg2001 | Journal of Clinical Epidemiology ; 54 | no |
+| UCI2017 | CDC Diabetes Health Indicators | yes |
+| VanCalster2016 | Journal of Clinical Epidemiology ; 74 | no |
+| VanCalster2019 | BMC Medicine ; 17 | no |
+| Xie2019 | Preventing Chronic Disease ; 16 | no |
+| Zadrozny2002 | Proceedings of the eighth ACM SIGKDD international conference on Knowledge discovery and data mining | no |
+| Zhang2025 | Applied and Computational Engineering ; 196 | no |
+| Zia2026 | Artificial Intelligence in Health | no |
 
 ## Open items and deviations (need the author)
 

@@ -30,7 +30,7 @@ The calibration error shows the same pattern. For the isotonic\_cell state of th
 \begin{figure}[!t]
   \centering
   \includegraphics[width=0.65\linewidth]{figures/calibration_states.png}
-  \caption{Mean AUROC over 15 outer fits for each baseline's calibration states, scored on the rows the calibrator was fitted to (in-sample), on the validation cross-fit rows, and on held-out data. The y axis starts at 0.78.}
+  \caption{Mean AUROC over 15 outer fits for each baseline's calibration states, scored on the rows the calibrator was fitted to (in-sample), on the validation cross-fit rows, and on held-out data.}
   \label{fig:calibration}
 \end{figure}
 
@@ -42,7 +42,7 @@ The calibration error shows the same pattern. For the isotonic\_cell state of th
 
 \input{tables/ranking}
 
-On validation, ORDCAL is last of the five. The baselines' validation AUROC is in-sample for their calibrator (Section~\ref{sec:inflation}), so their place in that column is inflated. The baselines are also scored in the calibration state the protocol selected, and that state costs them about 0.005 AUROC on held-out data relative to their raw scores (Table~\ref{tab:calibration}). The ranking above is therefore between ORDCAL's raw scores and the baselines as the protocol defines them: on raw scores ORDCAL lies below all three tree models on AUROC (0.8135 against 0.8164 to 0.8168) and on the area under the precision--recall curve (AUPRC; 0.4308 against 0.437 to 0.438). In that comparison ORDCAL is first on AUROC, Brier score and Sens@80, and it has the highest pooled AUPRC (0.4308, against 0.4265 for the best baseline). That gap is small and was not tested.
+On validation, ORDCAL is last of the five. The baselines' validation AUROC is in-sample for their calibrator (Section~\ref{sec:inflation}), so their place in that column is inflated. The baselines are also scored in the calibration state the protocol selected, and that state costs them about 0.005 AUROC on held-out data relative to their raw scores (Table~\ref{tab:calibration}). The ranking above is therefore between ORDCAL's raw scores and the baselines as the protocol defines them: on raw scores ORDCAL lies below all three tree models on AUROC (0.8135 against 0.8164 to 0.8168) and on AUPRC (0.4308 against 0.437 to 0.438). In that comparison ORDCAL is first on AUROC, Brier score and Sens@80, and it has the highest pooled AUPRC (0.4308, against 0.4265 for the best baseline). That gap is small and was not tested.
 
 ORDCAL's validation AUROC (0.81368) and test AUROC (0.81347) differ by 0.0002. ORDCAL has no post-hoc calibrator, so its validation score carries no calibrator inflation. This match is a weaker control than it looks. The validation rows were used for tuning and early stopping, and the cross-fit validation AUROC of the baselines (0.8108 to 0.8113 for the tree models) is also within 0.001 of their test AUROC. The comparison that carries the argument is in-sample against cross-fit validation within the same baseline, not ORDCAL against the baselines.
 
@@ -62,7 +62,7 @@ The comparator changes by seed, and each comparator's GECE is taken in its selec
 \begin{figure}[!t]
   \centering
   \includegraphics[width=0.72\linewidth]{figures/decision_curve.png}
-  \caption{Net benefit of the selected states over thresholds from 1\% to 50\%, with the treat-all and treat-none references.}
+  \caption{Net benefit of the selected states over thresholds from 1\% to 50\%, with the treat-all and treat-none references. The y axis is clipped at $-$0.05; the treat-all reference leaves the plotted range.}
   \label{fig:dca}
 \end{figure}
 

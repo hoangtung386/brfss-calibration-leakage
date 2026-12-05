@@ -107,7 +107,15 @@ STRUCTURE_MAP = [
      "DOCX only: placed above Table 1, not below it; at 12.5 cm it did not "
      "fit on page 6 below the table"),
     ("04_results.tex", "\\includegraphics[width=f\\linewidth]",
-     "Width f x 16 cm; calibration_states.png (Figure 2) at 16 cm"),
+     "Width f x 16 cm; DOCX only: Figure 2 (calibration_states.png) at "
+     "13 cm, Figure 5 (subgroup_slopes.png) at 16 cm (see FIGURE_WIDTH_CM)"),
+    ("03_data_protocol.tex", "equation PNG",
+     "DOCX: equations stay PNG (Latin Modern) until LibreOffice Math is "
+     "installed and the OMML test passes"),
+    ("04_results.tex", "decision_curve.png (Figure 3)",
+     "DOCX and LaTeX: replotted by scripts/replot_decision_curve.py, y axis "
+     "-0.05 to 0.15 (the -0.05 to 0.03 range of the request would hide "
+     "the model curves)"),
     ("03_data_protocol.tex", "align environments",
      "One PNG (600 dpi, Latin Modern) per numbered equation in a 2x1 "
      "table"),
@@ -115,8 +123,9 @@ STRUCTURE_MAP = [
 
 # Figure widths follow the LaTeX \linewidth fractions (of 16 cm), except
 # the wide three-panel Figure 2, whose labels are too small at 0.65.
-FIGURE_WIDTH_CM = {"calibration_states.png": TEXT_WIDTH_CM,
-                   "leakage_audit.png": 12.5}
+FIGURE_WIDTH_CM = {"calibration_states.png": 13.0,
+                   "leakage_audit.png": 12.5,
+                   "subgroup_slopes.png": 16.0}
 
 TITLE_MAP = {"Related work": "Literature review", "Data and protocol":
              "Methods"}
@@ -486,7 +495,9 @@ def build_ref(key: str, e: dict) -> Ref:
         pub = e.get("publisher") or e.get("organization")
         runs.append((f". {unbrace(pub)}." if pub else ".", False))
     elif typ == "misc" and "author" in e:
-        runs.append((title, True))
+        # arXiv preprint (APA 10.3): the title is roman; only a journal or
+        # proceedings name is italic.
+        runs.append((title, False))
         runs.append((f"{end} {unbrace(e['publisher'])}.", False))
     elif typ == "misc":
         runs.append((title, True))
@@ -1384,6 +1395,7 @@ def add_data_table(doc, T: dict) -> None:
             pf.space_before = Pt(4 if r in gap_before else 1)
             pf.space_after = Pt(1)
             pf.line_spacing = 1.0
+            # keep the rows of one table together (not a body paragraph)
             pf.keep_with_next = r < len(content) - 1
             p.alignment = (WD_ALIGN_PARAGRAPH.RIGHT if al == "r"
                            else WD_ALIGN_PARAGRAPH.LEFT)
@@ -2131,8 +2143,26 @@ def write_report(info, checks, rendered, latex) -> None:
             add(f"- {key}: {', '.join(miss)}")
     add("")
     add(title_table(info))
+    add(italic_table(info))
     add(MANUAL_NOTES)
     REPORT.write_text("\n".join(L) + "\n", encoding="utf-8")
+
+
+def italic_table(info) -> str:
+    """Italic runs of every reference, to check that no title is italic
+    except a dataset title (APA 10.3, 10.4)."""
+    rows = ["## Italic runs in references (review)\n",
+            "| key | italic text in the entry | title italic |",
+            "|---|---|---|"]
+    for key in sorted(info["ordered"], key=lambda r: r.key):
+        r = key
+        title = ref_title(r.key, r.entry["title"])
+        ital = [x[0] for x in r.full if len(x) == 2 and x[1]]
+        t_ital = any(x == title for x in ital)
+        rows.append(f"| {r.key} | {' ; '.join(ital) or '-'} | "
+                    f"{'yes' if t_ital else 'no'} |")
+    rows.append("")
+    return "\n".join(rows)
 
 
 def title_table(info) -> str:

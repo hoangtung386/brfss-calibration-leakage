@@ -273,8 +273,9 @@ def table_ranking() -> str:
         "llrrrrr",
         lines,
         "AUROC, Brier and Sens@80 on test are means over 15 outer fits; "
-        "the Brier SD is across folds. AUPRC is computed on pooled "
-        "out-of-fold predictions and averaged over three seeds.",
+        "the Brier SD is across folds. AUPRC (area under the "
+        "precision--recall curve) is computed on pooled out-of-fold "
+        "predictions and averaged over three seeds.",
         fit_width=True,
     )
 
