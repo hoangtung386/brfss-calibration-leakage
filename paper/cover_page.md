@@ -22,7 +22,7 @@ Hanoi University of Science and Technology, Hanoi, Vietnam
 
 **Corresponding author**
 
-Tung H. V. Le, Hanoi University of Science and Technology, Hanoi, Vietnam, Tung.LVH239E@sis.hust.edu.vn
+Tung H. V. Le, Hanoi University of Science and Technology, Hanoi, Vietnam, Tung.LVH251239E@sis.hust.edu.vn
 
 **Conflicts of interest**
 

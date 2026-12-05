@@ -40,6 +40,8 @@ The selection rule uses validation metrics only. Step 1 keeps configurations who
 \end{algorithmic}
 \end{algorithm}
 
+Algorithm~\ref{alg:select} turns these rules into code-like steps. Lines 1 and 2 keep candidates whose AUROC is within 0.005 of the best. Lines 3 and 4 keep, among those, the candidates whose GECE is within 0.001 of the lowest. Line 5 picks the one with the lowest validation log-loss from that set.
+
 \subsection{Frozen refit and test access}
 
 Configurations were selected in a validation-only sweep and recorded in the frozen configuration records (75 records, with protocol and code hashes). The official run did not search again. It refitted each frozen configuration, checked the hashes against the protocol and code, and then read the test fold once. Test rows were not used for any choice. The protocol, the frozen configuration records with their content hashes, and all result tables are archived in the public repository cited in the Abstract.
@@ -69,7 +71,7 @@ The metrics are defined as follows. Let $n$ be the number of rows, $y_i \in \{0,
   \label{eq:oe}
 \end{align}
 
-In \eqref{eq:ece}, $n_b$ is the number of rows in bin $b$ of equal width, $\bar y_b$ their mean outcome and $\bar p_b$ their mean prediction. In \eqref{eq:gece}, $n^{+}_g$ and $n^{-}_g$ count positive and negative rows in subgroup $g$. Group eligibility is decided on the sample before any bootstrap resampling. In \eqref{eq:slope}, $b$ is the calibration slope and $a$ the intercept, fitted by maximum likelihood with a near-unpenalised logistic regression.
+In \eqref{eq:ece}, $n_b$ is the number of rows in bin $b$ of equal width, $\bar y_b$ their mean outcome and $\bar p_b$ their mean prediction. ECE is therefore the average gap between predicted and observed risk, weighted by the number of rows in each bin. It is zero when, in every bin, the mean prediction equals the observed event rate. In \eqref{eq:gece}, $n^{+}_g$ and $n^{-}_g$ count positive and negative rows in subgroup $g$. GECE keeps only subgroups large enough to estimate ECE and reports the largest gap among them, so one badly calibrated subgroup sets the value. Group eligibility is decided on the sample before any bootstrap resampling. In \eqref{eq:slope}, $b$ is the calibration slope and $a$ the intercept, fitted by maximum likelihood with a near-unpenalised logistic regression. A slope of 1 means the predicted risks have the right spread. A slope below 1 means the predictions are too extreme: low risks are set too low and high risks too high. In \eqref{eq:oe}, O/E equals 1 when the number of observed events matches the number the model predicted.
 
 Net benefit at threshold $t \in (0,1)$ and the treat-all reference are
 
@@ -80,7 +82,7 @@ Net benefit at threshold $t \in (0,1)$ and the treat-all reference are
   \label{eq:nball}
 \end{align}
 
-where $\pi$ is the prevalence. The three endpoints are differences between ORDCAL and a reference model, each with a 95\% paired person-level bootstrap interval $[\ell, u]$:
+where $\pi$ is the prevalence. $\mathrm{TP}(t)$ and $\mathrm{FP}(t)$ are the true and false positives among rows flagged at risk $t$ or above. Each false positive costs $t/(1-t)$ of a true positive, the exchange rate that threshold $t$ implies. $\mathrm{NB}_{\mathrm{all}}$ is the value of flagging everyone. A model is useful at threshold $t$ only when its net benefit exceeds both $\mathrm{NB}_{\mathrm{all}}$ and zero, the value of flagging no one. The three endpoints are differences between ORDCAL and a reference model, each with a 95\% paired person-level bootstrap interval $[\ell, u]$:
 
 \begin{align}
 \mathrm{E2} &= \mathrm{GECE}_{\mathrm{ORDCAL}} - \mathrm{GECE}_{\mathrm{comparator}},
@@ -92,7 +94,7 @@ where $\pi$ is the prevalence. The three endpoints are differences between ORDCA
   && \text{reported only.} \label{eq:e3}
 \end{align}
 
-The bootstrap that gives $[\ell, u]$ is described in Algorithm~\ref{alg:boot}. Each resample uses the same row indices for both models.
+The bootstrap that gives $[\ell, u]$ is described in Algorithm~\ref{alg:boot}. Each resample uses the same row indices for both models. E1 asks whether ORDCAL's AUROC is not clearly below LightGBM's, and it passes when the whole interval lies above the margin of $-0.005$. E2 asks whether ORDCAL's worst-subgroup calibration error is lower than the comparator's, and it passes only when the whole interval lies below zero. E3 measures the average advantage in net benefit over thresholds from 10\% to 20\%. It is reported without a pass or fail decision.
 
 \begin{algorithm}[!t]
 \caption{Paired person-level bootstrap for one endpoint.}
