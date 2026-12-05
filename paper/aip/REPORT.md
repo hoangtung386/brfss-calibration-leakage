@@ -9,13 +9,13 @@ Build: `.venv/bin/python scripts/make_docx.py --render`
 | # | Check | Result | Evidence |
 |---|---|---|---|
 | 1 | page/margins/font | PASS | pgSz w x h = 11906 x 16838 twips; pgMar = {'top': '1417', 'bottom': '1417', 'left': '1417', 'right': '1417'}; Normal font.name = 'Times New Roman', size = 11.0 pt, rFonts = {'ascii': 'Times New Roman', 'hAnsi': 'Times New Roman', 'cs': 'Times New Roman', 'eastAsia': 'Times New Roman'}; other styles: {'Heading 1': 'Times New Roman', 'Heading 2': 'Times New Roman', 'Heading 3': 'Times New Roman', 'Fig + Tab': 'Times New Roman', 'References': 'Times New Roman'}; Heading 1 bold = True |
-| 2 | structured abstract | PASS | labels = ['Background', 'Objective', 'Methods', 'Results', 'Conclusion']; words = 298 with labels (293 without); sentences per label = {'Background': 1, 'Objective': 1, 'Methods': 3, 'Results': 3, 'Conclusion': 3}; '(19xx)/(20xx)' found: [] |
+| 2 | structured abstract | PASS | labels = ['Background', 'Objective', 'Methods', 'Results', 'Conclusion']; words = 288 with labels (283 without); sentences per label = {'Background': 1, 'Objective': 1, 'Methods': 2, 'Results': 3, 'Conclusion': 3}; '(19xx)/(20xx)' found: [] |
 | 3 | tables | PASS | data tables = 8 (numbers [1, 2, 3, 4, 5, 6, 7, 8]); equation layout tables = 9; total w:tbl = 17; pictures inside data tables = 0; smallest font in data tables = 8.0 pt; captions without 'Source:' = [] |
 | 4 | table numbers == .tex | PASS | T1 leakage: 8 tokens == .tex; T2 calibration: 78 tokens == .tex; T3 half: 12 tokens == .tex; T4 ranking: 31 tokens == .tex; T5 endpoints: 46 tokens == .tex; T6 b2: 27 tokens == .tex; T7 subgroups: 34 tokens == .tex; T8 subgroups_socio: 72 tokens == .tex |
 | 5 | figures | PASS | inline pictures outside tables = 6; paragraph after each = ['Figure 1: AU', 'Figure 2: Me', 'Figure 3: Ne', 'Figure 4: Re', 'Figure 5: Ca', 'Figure 6: Re'] |
-| 6 | references | PASS | entries = 21; sorted = True; numeric brackets in text = []; cited keys = 21, bib keys = 21, cited-not-in-bib = [], bib-not-cited = [] |
+| 6 | references | PASS | entries = 21; all matched to bib = True; order (APA 9.47) = True; key order = Ambroise2002 UCI2017 Efron1997 Guo2017 Hand2006 HebertJohnson2017 Kapoor2022 Kaufman2012 Kumar2019 Majcherek2025 NiculescuMizil2005 Nixon2019 Pfohl2021 Roelofs2022 Steyerberg2001 VanCalster2019 VanCalster2016 Xie2019 Zadrozny2002 Zhang2025 Zia2026; numeric brackets in text = []; cited keys = 21, bib keys = 21, cited-not-in-bib = [], bib-not-cited = [] |
 | 7 | no LaTeX residue | PASS | counts in document.xml: {'\\cite': 0, '\\ref': 0, '\\emph': 0}; backslashes in text = 0; braces in text = 14, all from set notation in inline math (sources have 14 \{ or \}); contexts: ['egression: C chosen from {0.01, 0.1, 1, 10} by val', 'en from {0.01, 0.1, 1, 10} by validation log-loss.', ' cells. λ is chosen from {0, 0.1, 1}. Early stoppi', 'is chosen from {0, 0.1, 1}. Early stopping uses va', 'c*.1: A* ← maxc Ac2: E ← {c : Ac ≥ A* − δA}3: G* ←', 'c2: E ← {c : Ac ≥ A* − δA}3: G* ← minc∈E Gc4: T ← ', '}3: G* ← minc∈E Gc4: T ← {c ∈ E : Gc ≤ G* + δG}5: ', 'T ← {c ∈ E : Gc ≤ G* + δG}5: return c* ← arg minc∈', 'the number of rows, yi ∈ {0, 1} the outcome and pi', 'umber of rows, yi ∈ {0, 1} the outcome and pi the ', 'nterval [ℓ, u].1: d̂ ← D({1, …, n})2: for b = 1 to', '[ℓ, u].1: d̂ ← D({1, …, n})2: for b = 1 to B do3: ', '% and 97.5% quantiles of {db}b=1B7: return (d̂, ℓ,', 'nd 97.5% quantiles of {db}b=1B7: return (d̂, ℓ, u)'] |
-| 10 | paragraph text == .tex text | PASS | 164 DOCX paragraphs, 164 expected; differences: [] |
+| 10 | paragraph text == .tex text | PASS | 165 DOCX paragraphs, 165 expected; differences: [] |
 | 8 | LibreOffice PDF | PASS | `soffice --headless --convert-to pdf` -> paper/aip/main.pdf, 15 pages; pages rendered at 110 dpi in paper/aip/pages/; located: {'title + abstract': 1, 'Table 5': 9, 'Figure 2': 8, 'References': 14}; headings whose printed number differs from the reference number: [] |
 | 9 | LaTeX build unchanged | PASS | clean build of a copy of paper/tex: 17 pages, 0 Overfull, 0 undefined |
 
@@ -36,6 +36,7 @@ Check 10 compares the plain text of every non-empty DOCX paragraph, read back wi
 | tables/*.tex | `\caption{...}` | "Table N: <caption> Source: Authors." above the table |
 | 04_results.tex | `figure \caption{...}` | "Figure N: <caption> Source: Authors." below the figure |
 | 03_data_protocol.tex | `algorithm \caption{...}` | "Algorithm N: <caption>" above the code |
+| 04_results.tex | `\begin{figure} leakage_audit.png (Figure 1)` | DOCX only: placed above Table 1, not below it; at 12.5 cm it did not fit on page 6 below the table |
 | 04_results.tex | `\includegraphics[width=f\linewidth]` | Width f x 16 cm; calibration_states.png (Figure 2) at 16 cm |
 | 03_data_protocol.tex | `align environments` | One PNG (600 dpi, Latin Modern) per numbered equation in a 2x1 table |
 
@@ -70,7 +71,7 @@ Labels referenced in the text: sec:b2, sec:endpoints, sec:inflation, sec:leakage
 
 ## Abstract
 
-Structured abstract from paper/aip/abstract_aip.tex: 298 words including the five labels and the URL (limit 300). The LaTeX abstract has 245 words by `pdftotext | wc -w`.
+Structured abstract from paper/aip/abstract_aip.tex: 288 words including the five labels and the URL (limit 300). The LaTeX abstract has 245 words by `pdftotext | wc -w`.
 
 Kept verbatim from the LaTeX abstract: 229,474 rows; 15 outer fits; 0.8135; by 0.0014; "against the calibrated baselines"; E1 in all three seeds; E2 lower in all three seeds; "would not pass in any seed"; slopes 0.34 to 0.40 against 1.01.
 
@@ -97,8 +98,8 @@ APA 7 entries are built from paper/tex/refs.bib. Crossref (api.crossref.org, cac
 | Pfohl2021 | nothing missing |
 | Roelofs2022 | Crossref search: no record with the same title, first author, venue and year; nothing filled |
 | Steyerberg2001 | doi=10.1016/s0895-4356(01)00341-9 (Crossref search: title, first author, journal and year match) |
-| VanCalster2016 | nothing missing |
 | VanCalster2019 | article number=230 |
+| VanCalster2016 | nothing missing |
 | Xie2019 | nothing missing |
 | Zadrozny2002 | nothing missing |
 | Zhang2025 | nothing missing |
@@ -116,6 +117,32 @@ Fields still empty (not found, left blank):
 - Xie2019: issue
 - Zadrozny2002: proceedings volume
 - Zia2026: volume, issue, pages
+
+## Reference titles, before and after (APA sentence case)
+
+| key | refs.bib title | DOCX title | changed | note |
+|---|---|---|---|---|
+| Ambroise2002 | Selection bias in gene extraction on the basis of microarray gene-expression data | Selection bias in gene extraction on the basis of microarray gene-expression data | no |  |
+| Efron1997 | Improvements on Cross-Validation: The 632+ Bootstrap Method | Improvements on cross-validation: The 632+ bootstrap method | yes |  |
+| Guo2017 | On calibration of modern neural networks | On calibration of modern neural networks | no |  |
+| Hand2006 | Classifier Technology and the Illusion of Progress | Classifier technology and the illusion of progress | yes |  |
+| HebertJohnson2017 | Multicalibration: Calibration for the (Computationally-Identifiable) Masses | Multicalibration: Calibration for the (computationally-identifiable) masses | yes |  |
+| Kapoor2022 | Leakage and the Reproducibility Crisis in ML-based Science | Leakage and the reproducibility crisis in ML-based science | yes |  |
+| Kaufman2012 | Leakage in data mining: Formulation, detection, and avoidance | Leakage in data mining: Formulation, detection, and avoidance | no |  |
+| Kumar2019 | Verified uncertainty calibration | Verified uncertainty calibration | no |  |
+| Majcherek2025 | AI-driven analysis of diabetes risk determinants in U.S. adults: Exploring disease prevalence and health factors | AI-driven analysis of diabetes risk determinants in U.S. adults: Exploring disease prevalence and health factors | no |  |
+| NiculescuMizil2005 | Predicting good probabilities with supervised learning | Predicting good probabilities with supervised learning | no |  |
+| Nixon2019 | Measuring Calibration in Deep Learning | Measuring calibration in deep learning | yes |  |
+| Pfohl2021 | An empirical characterization of fair machine learning for clinical risk prediction | An empirical characterization of fair machine learning for clinical risk prediction | no |  |
+| Roelofs2022 | Mitigating bias in calibration error estimation | Mitigating bias in calibration error estimation | no |  |
+| Steyerberg2001 | Internal validation of predictive models: efficiency of some procedures for logistic regression analysis | Internal validation of predictive models: efficiency of some procedures for logistic regression analysis | no |  |
+| UCI2017 | CDC Diabetes Health Indicators | CDC Diabetes Health Indicators | no | ? kept, dataset name |
+| VanCalster2016 | A calibration hierarchy for risk models was defined: from utopia to empirical data | A calibration hierarchy for risk models was defined: from utopia to empirical data | no |  |
+| VanCalster2019 | Calibration: the Achilles heel of predictive analytics | Calibration: the Achilles heel of predictive analytics | no |  |
+| Xie2019 | Building Risk Prediction Models for Type 2 Diabetes Using Machine Learning Techniques | Building risk prediction models for type 2 diabetes using machine learning techniques | yes |  |
+| Zadrozny2002 | Transforming classifier scores into accurate multiclass probability estimates | Transforming classifier scores into accurate multiclass probability estimates | no |  |
+| Zhang2025 | A Comparative Study of Logistic Regression and Machine Learning Models for Diabetes Prediction Using the BRFSS Dataset | A comparative study of logistic regression and machine learning models for diabetes prediction using the BRFSS dataset | yes |  |
+| Zia2026 | The calibration and energy cost of tabular foundation models in clinical prediction | The calibration and energy cost of tabular foundation models in clinical prediction | no |  |
 
 ## Open items and deviations (need the author)
 
@@ -143,19 +170,19 @@ Fields still empty (not found, left blank):
   theme; headings, captions and references were Arial. All of them, and
   the document defaults, are set to Times New Roman. Source code stays
   Courier New 10 pt (template style "Programovy kod").
-- APA titles keep the capitalisation of refs.bib. APA 7 asks for sentence
-  case in article titles; several entries are in title case (for example
-  Efron 1997, Xie 2019, Zhang 2025). Not changed, to avoid altering
-  acronyms automatically.
+- Article titles are in sentence case in the DOCX (APA 7). Seven titles
+  changed case; the table below lists all 21 before and after. refs.bib is
+  not touched. Words in PROTECTED keep their form. UCI2017 is marked "?":
+  its dataset name is kept as written.
 - Hébert-Johnson et al.: the bib key is HebertJohnson2017 but the entry year
   is 2018 (ICML 2018); the citation prints 2018.
 - The UCI data set has no author; APA puts the title in the author
   position, so it is cited as (*CDC Diabetes Health Indicators*, 2017) and
   sorted under C.
-- Acknowledgments: omitted as instructed. The guidelines say use of
-  AI-generated text "must also be mentioned" under Acknowledgments; the
-  build states it under "Statement on the Use of Artificial Intelligence
-  Tools" only.
+- Acknowledgments: one sentence that names the AI-use statement, as the
+  guidelines ask ("must also be mentioned" under Acknowledgments). The full
+  statement stays under "Statement on the Use of Artificial Intelligence
+  Tools".
 - Author Contributions: the guidelines offer "The author confirms being the
   sole contributor of this work." for one author; the CRediT list supplied
   by the author is used instead.

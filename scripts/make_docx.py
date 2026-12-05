@@ -99,6 +99,9 @@ STRUCTURE_MAP = [
      "\"Figure N: <caption> Source: Authors.\" below the figure"),
     ("03_data_protocol.tex", "algorithm \\caption{...}",
      "\"Algorithm N: <caption>\" above the code"),
+    ("04_results.tex", "\\begin{figure} leakage_audit.png (Figure 1)",
+     "DOCX only: placed above Table 1, not below it; at 12.5 cm it did not "
+     "fit on page 6 below the table"),
     ("04_results.tex", "\\includegraphics[width=f\\linewidth]",
      "Width f x 16 cm; calibration_states.png (Figure 2) at 16 cm"),
     ("03_data_protocol.tex", "align environments",
@@ -108,7 +111,8 @@ STRUCTURE_MAP = [
 
 # Figure widths follow the LaTeX \linewidth fractions (of 16 cm), except
 # the wide three-panel Figure 2, whose labels are too small at 0.65.
-FIGURE_WIDTH_CM = {"calibration_states.png": TEXT_WIDTH_CM}
+FIGURE_WIDTH_CM = {"calibration_states.png": TEXT_WIDTH_CM,
+                   "leakage_audit.png": 12.5}
 
 TITLE_MAP = {"Related work": "Literature review", "Data and protocol":
              "Methods"}
@@ -352,6 +356,61 @@ def apa_author_list(names) -> str:
     return ", ".join(parts[:-1]) + ", & " + parts[-1]
 
 
+def fold(s: str) -> str:
+    """Lower-case, accents removed: the form used for alphabetising."""
+    s = unicodedata.normalize("NFKD", unbrace(s))
+    return "".join(c for c in s if not unicodedata.combining(c)).lower()
+
+
+def apa_key(e: dict) -> tuple:
+    """APA 7 section 9.47 order: surname of author 1, then author 2, and
+    so on, then year, then title. A work without an author is sorted by
+    its title."""
+    if "author" in e:
+        names = tuple(fold(last) for last, _, _ in split_names(e["author"]))
+    else:
+        names = (fold(e["title"]),)
+    return (names, e.get("year", ""), norm_title(e["title"]))
+
+
+# Sentence case for article titles (APA 7 section 9.22). Only the case of
+# the words changes; the check in build() rejects any other edit. Words
+# listed in PROTECTED keep their form.
+SENTENCE_CASE = {
+    "Efron1997": "Improvements on cross-validation: The 632+ bootstrap method",
+    "Hand2006": "Classifier technology and the illusion of progress",
+    "HebertJohnson2017": "Multicalibration: Calibration for the "
+                         "(computationally-identifiable) masses",
+    "Kapoor2022": "Leakage and the reproducibility crisis in ML-based science",
+    "Nixon2019": "Measuring calibration in deep learning",
+    "Xie2019": "Building risk prediction models for type 2 diabetes using "
+               "machine learning techniques",
+    "Zhang2025": "A comparative study of logistic regression and machine "
+                 "learning models for diabetes prediction using the BRFSS "
+                 "dataset",
+}
+# Not changed because the case of a dataset name is unclear: UCI2017 keeps
+# "CDC Diabetes Health Indicators" and is marked "?" in REPORT.md.
+UNSURE_TITLE = {"UCI2017"}
+PROTECTED = ("BRFSS", "CDC", "UCI", "AUROC", "AUPRC", "ECE", "GECE", "ORDCAL",
+             "ML", "AI", "LLM", "SHAP", "SMOTE", "LightGBM", "XGBoost",
+             "CatBoost", "Python", "U.S.")
+
+
+def ref_title(key: str, raw: str) -> str:
+    new = SENTENCE_CASE.get(key)
+    if new is None:
+        return unbrace(raw)
+    old = unbrace(raw)
+    alnum = lambda x: re.sub(r"[^a-z0-9]", "", x.lower())  # noqa: E731
+    if alnum(new) != alnum(old):
+        raise ConvertError(f"sentence case of {key} changes words, not case")
+    for tok in PROTECTED:
+        if tok in old and tok not in new:
+            raise ConvertError(f"sentence case of {key} lost {tok}")
+    return new
+
+
 @dataclass
 class Ref:
     key: str
@@ -361,14 +420,7 @@ class Ref:
     full: list = field(default_factory=list)  # runs (text, italic, url)
 
     def sort_key(self):
-        e = self.entry
-        if "author" in e:
-            lead = split_names(e["author"])[0][0]
-        else:
-            lead = unbrace(e["title"])
-        lead = unicodedata.normalize("NFKD", lead)
-        lead = "".join(c for c in lead if not unicodedata.combining(c))
-        return (lead.lower(), e.get("year", ""), norm_title(e["title"]))
+        return apa_key(self.entry)
 
     @staticmethod
     def text(runs) -> str:
@@ -377,7 +429,7 @@ class Ref:
 
 def build_ref(key: str, e: dict) -> Ref:
     year = e["year"]
-    title = unbrace(e["title"])
+    title = ref_title(key, e["title"])
     ref = Ref(key, e)
     if "author" in e:
         names = split_names(e["author"])
@@ -921,6 +973,15 @@ def build_outline(sec: dict[str, list[Block]]):
         + demote(sec["06_limitations"], "Limitations")
         + concl[:star]
     )
+    # DOCX only: Figure 1 (leakage_audit.png, 12.5 cm) goes above Table 1.
+    # Below Table 1 it did not fit on page 6 and left about 28% of the
+    # page blank. The LaTeX order is unchanged.
+    fig_i = next(k for k, b in enumerate(outline) if b.kind == "figure"
+                 and b.data["path"].endswith("leakage_audit.png"))
+    tab_i = next(k for k, b in enumerate(outline) if b.kind == "table"
+                 and b.data["name"] == "leakage")
+    assert fig_i == tab_i + 1, "Figure 1 is not directly after Table 1"
+    outline.insert(tab_i, outline.pop(fig_i))
     for b in outline:
         if b.kind == "heading":
             b.data.setdefault(
@@ -1130,6 +1191,38 @@ def set_cell_borders(cell, **edges) -> None:
         borders.append(el)
 
 
+# Child order of w:tblPr in the OOXML schema; new elements go in this order.
+TBLPR_ORDER = ["tblStyle", "tblpPr", "tblOverlap", "bidiVisual",
+               "tblStyleRowBandSize", "tblStyleColBandSize", "tblW", "jc",
+               "tblCellSpacing", "tblInd", "tblBorders", "shd", "tblLayout",
+               "tblCellMar", "tblLook", "tblCaption", "tblDescription"]
+
+
+def tblpr_put(tblpr, el) -> None:
+    name = el.tag.split("}")[1]
+    idx = TBLPR_ORDER.index(name)
+    for child in tblpr:
+        cname = child.tag.split("}")[1]
+        if cname in TBLPR_ORDER and TBLPR_ORDER.index(cname) > idx:
+            child.addprevious(el)
+            return
+    tblpr.append(el)
+
+
+CELL_MARGIN_TW = 17  # top and bottom cell margin, 0.03 cm
+
+
+def set_cell_margins(table, top: int, bottom: int) -> None:
+    mar = OxmlElement("w:tblCellMar")
+    for edge, v in (("top", top), ("left", 108), ("bottom", bottom),
+                    ("right", 108)):
+        el = OxmlElement("w:" + edge)
+        el.set(qn("w:w"), str(v))
+        el.set(qn("w:type"), "dxa")
+        mar.append(el)
+    tblpr_put(table._tbl.tblPr, mar)
+
+
 def set_table_borders(table, top: int, bottom: int) -> None:
     tblpr = table._tbl.tblPr
     old = tblpr.find(qn("w:tblBorders"))
@@ -1144,14 +1237,14 @@ def set_table_borders(table, top: int, bottom: int) -> None:
         el.set(qn("w:space"), "0")
         el.set(qn("w:color"), "auto")
         b.append(el)
-    tblpr.append(b)
+    tblpr_put(tblpr, b)
 
 
 def set_widths(table, widths_twips: list[int]) -> None:
     tblpr = table._tbl.tblPr
     layout = OxmlElement("w:tblLayout")
     layout.set(qn("w:type"), "fixed")
-    tblpr.append(layout)
+    tblpr_put(tblpr, layout)
     grid = table._tbl.tblGrid
     for gc, w in zip(grid.findall(qn("w:gridCol")), widths_twips,
                      strict=True):
@@ -1225,6 +1318,7 @@ def add_data_table(doc, T: dict) -> None:
     table.style = doc.styles["Table Grid"]
     table.alignment = WD_TABLE_ALIGNMENT.CENTER
     set_table_borders(table, top=8, bottom=8)
+    set_cell_margins(table, CELL_MARGIN_TW, CELL_MARGIN_TW)
     size = T["size"]
     # Column widths: wide enough for the body and, if the text width
     # allows, for the header on one line; never below the longest header
@@ -1264,6 +1358,13 @@ def add_data_table(doc, T: dict) -> None:
         row_tr_pr = row._tr.get_or_add_trPr()
         cant = OxmlElement("w:cantSplit")
         row_tr_pr.append(cant)
+        # Row height at least one line plus both cell margins, so no glyph
+        # touches a rule. The value is in twips, 1.15 line spacing.
+        row_h = OxmlElement("w:trHeight")
+        row_h.set(qn("w:val"), str(round(size * 1.15 * 20)
+                                   + 2 * CELL_MARGIN_TW))
+        row_h.set(qn("w:hRule"), "atLeast")
+        row_tr_pr.append(row_h)
         if kind == "panel":
             cell = row.cells[0].merge(row.cells[-1])
             targets = [(cell, cells[0], "l", {"b"})]
@@ -1560,9 +1661,10 @@ def tex_table_tokens(name: str) -> tuple[list[str], list[str]]:
     return num_tokens(body), num_tokens(note.group(1)) if note else []
 
 
-def run_checks(info: dict) -> list[tuple[str, bool, str]]:
+def run_checks(info: dict, docx_path: Path = OUT_DOCX
+               ) -> list[tuple[str, bool, str]]:
     from docx.table import Table
-    doc = docx.Document(str(OUT_DOCX))
+    doc = docx.Document(str(docx_path))
     results: list[tuple[str, bool, str]] = []
 
     def check(name, ok, detail):
@@ -1699,18 +1801,29 @@ def run_checks(info: dict) -> list[tuple[str, bool, str]]:
           f"each = {figs}")
 
     # 6. References
+    # The order is read from the DOCX paragraphs, not from info["ordered"],
+    # so a swapped entry in the file fails here. Each paragraph is matched
+    # to its bib key by its text, and the expected order comes from the
+    # bib fields through apa_key().
     h = texts.index("References")
     ref_pars = [p for p in paras[h + 1:] if p.style.name == "References"]
-    keys_sorted = [r.sort_key() for r in info["ordered"]]
+    by_text = {Ref.text(r.full): r.key for r in info["ordered"]}
+    doc_keys = [by_text.get(p.text) for p in ref_pars]
+    bib = info["bib"]
+    matched = None not in doc_keys
+    in_order = matched and doc_keys == sorted(
+        doc_keys, key=lambda k: apa_key(bib[k]))
     doc_text = "\n".join(texts)
     brackets = re.findall(r"\[\d+(?:[,\u2013-]\s*\d+)*\]", doc_text)
     cited = set(info["ctx"].cited)
-    bib_keys = set(info["bib"])
+    bib_keys = set(bib)
     check("6 references",
-          len(ref_pars) == 21 and keys_sorted == sorted(keys_sorted)
-          and not brackets and cited == bib_keys,
-          f"entries = {len(ref_pars)}; sorted = "
-          f"{keys_sorted == sorted(keys_sorted)}; numeric brackets in "
+          len(ref_pars) == 21 and matched and in_order
+          and not brackets and cited == bib_keys
+          and len(set(doc_keys)) == 21,
+          f"entries = {len(ref_pars)}; all matched to bib = {matched}; "
+          f"order (APA 9.47) = {in_order}; key order = "
+          f"{' '.join(k or '?' for k in doc_keys)}; numeric brackets in "
           f"text = {brackets}; cited keys = {len(cited)}, bib keys = "
           f"{len(bib_keys)}, cited-not-in-bib = {sorted(cited - bib_keys)}, "
           f"bib-not-cited = {sorted(bib_keys - cited)}")
@@ -1954,8 +2067,24 @@ def write_report(info, checks, rendered, latex) -> None:
         if miss:
             add(f"- {key}: {', '.join(miss)}")
     add("")
+    add(title_table(info))
     add(MANUAL_NOTES)
     REPORT.write_text("\n".join(L) + "\n", encoding="utf-8")
+
+
+def title_table(info) -> str:
+    """Before and after of every reference title, for review."""
+    rows = ["## Reference titles, before and after (APA sentence case)\n",
+            "| key | refs.bib title | DOCX title | changed | note |",
+            "|---|---|---|---|---|"]
+    for key in sorted(info["bib"]):
+        raw = unbrace(info["bib"][key]["title"])
+        new = ref_title(key, info["bib"][key]["title"])
+        note = "? kept, dataset name" if key in UNSURE_TITLE else ""
+        rows.append(f"| {key} | {raw} | {new} | "
+                    f"{'yes' if raw != new else 'no'} | {note} |")
+    rows.append("")
+    return "\n".join(rows)
 
 
 MANUAL_NOTES = """## Open items and deviations (need the author)
@@ -1984,19 +2113,19 @@ MANUAL_NOTES = """## Open items and deviations (need the author)
   theme; headings, captions and references were Arial. All of them, and
   the document defaults, are set to Times New Roman. Source code stays
   Courier New 10 pt (template style "Programovy kod").
-- APA titles keep the capitalisation of refs.bib. APA 7 asks for sentence
-  case in article titles; several entries are in title case (for example
-  Efron 1997, Xie 2019, Zhang 2025). Not changed, to avoid altering
-  acronyms automatically.
+- Article titles are in sentence case in the DOCX (APA 7). Seven titles
+  changed case; the table below lists all 21 before and after. refs.bib is
+  not touched. Words in PROTECTED keep their form. UCI2017 is marked "?":
+  its dataset name is kept as written.
 - Hébert-Johnson et al.: the bib key is HebertJohnson2017 but the entry year
   is 2018 (ICML 2018); the citation prints 2018.
 - The UCI data set has no author; APA puts the title in the author
   position, so it is cited as (*CDC Diabetes Health Indicators*, 2017) and
   sorted under C.
-- Acknowledgments: omitted as instructed. The guidelines say use of
-  AI-generated text "must also be mentioned" under Acknowledgments; the
-  build states it under "Statement on the Use of Artificial Intelligence
-  Tools" only.
+- Acknowledgments: one sentence that names the AI-use statement, as the
+  guidelines ask ("must also be mentioned" under Acknowledgments). The full
+  statement stays under "Statement on the Use of Artificial Intelligence
+  Tools".
 - Author Contributions: the guidelines offer "The author confirms being the
   sole contributor of this work." for one author; the CRediT list supplied
   by the author is used instead.
