@@ -1,3 +1,5 @@
+Declarations are provided in this letter; they can be moved into the manuscript if the editorial system requires it.
+
 Dear Editor,
 
 I submit the manuscript "Duplicate and calibration artifacts exceed model differences in a BRFSS diabetes risk benchmark" for consideration in the Journal of Medical Systems.

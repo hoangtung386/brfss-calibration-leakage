@@ -13,7 +13,6 @@ Shachar Kaufman, Saharon Rosset, Claudia Perlich, and Ori Stitelman.
   (4):\penalty0 1–21, December 2012.
 \newblock ISSN 1556-472X.
 \newblock \doi{10.1145/2382577.2382579}.
-\newblock URL \url{http://dx.doi.org/10.1145/2382577.2382579}.
 
 \bibitem[Kapoor and Narayanan(2022)]{Kapoor2022}
 Sayash Kapoor and Arvind Narayanan.
@@ -28,7 +27,6 @@ Christophe Ambroise and Geoffrey~J. McLachlan.
   (10):\penalty0 6562–6566, April 2002.
 \newblock ISSN 1091-6490.
 \newblock \doi{10.1073/pnas.102102699}.
-\newblock URL \url{http://dx.doi.org/10.1073/pnas.102102699}.
 
 \bibitem[Varma and Simon(2006)]{Varma2006}
 Sudhir Varma and Richard Simon.
@@ -37,7 +35,6 @@ Sudhir Varma and Richard Simon.
 \newblock \emph{BMC Bioinformatics}, 7\penalty0 (1), February 2006.
 \newblock ISSN 1471-2105.
 \newblock \doi{10.1186/1471-2105-7-91}.
-\newblock URL \url{http://dx.doi.org/10.1186/1471-2105-7-91}.
 
 \bibitem[Steyerberg et~al.(2001)Steyerberg, Harrell, Borsboom, Eijkemans,
   Vergouwe, and Habbema]{Steyerberg2001}
@@ -48,7 +45,6 @@ Ewout~W Steyerberg, Frank~E Harrell, Gerard~J.J.M Borsboom, M.J.C Eijkemans,
   774–781, August 2001.
 \newblock ISSN 0895-4356.
 \newblock \doi{10.1016/s0895-4356(01)00341-9}.
-\newblock URL \url{http://dx.doi.org/10.1016/S0895-4356(01)00341-9}.
 
 \bibitem[Efron and Tibshirani(1997)]{Efron1997}
 Bradley Efron and Robert Tibshirani.
@@ -57,7 +53,6 @@ Bradley Efron and Robert Tibshirani.
   (438):\penalty0 548–560, 1997.
 \newblock ISSN 1537-274X.
 \newblock \doi{10.1080/01621459.1997.10474007}.
-\newblock URL \url{http://dx.doi.org/10.1080/01621459.1997.10474007}.
 
 \bibitem[Hand(2006)]{Hand2006}
 David~J. Hand.
@@ -66,7 +61,6 @@ David~J. Hand.
   February 2006.
 \newblock ISSN 2168-8745.
 \newblock \doi{10.1214/088342306000000060}.
-\newblock URL \url{http://dx.doi.org/10.1214/088342306000000060}.
 
 \bibitem[Zadrozny and Elkan(2002)]{Zadrozny2002}
 Bianca Zadrozny and Charles Elkan.
@@ -76,7 +70,6 @@ Bianca Zadrozny and Charles Elkan.
   conference on Knowledge discovery and data mining}, KDD02, page 694–699.
   ACM, 2002.
 \newblock \doi{10.1145/775047.775151}.
-\newblock URL \url{http://dx.doi.org/10.1145/775047.775151}.
 
 \bibitem[Niculescu-Mizil and Caruana(2005)]{NiculescuMizil2005}
 Alexandru Niculescu-Mizil and Rich Caruana.
@@ -84,7 +77,6 @@ Alexandru Niculescu-Mizil and Rich Caruana.
 \newblock In \emph{Proceedings of the 22nd international conference on Machine
   learning - ICML ’05}, ICML ’05, page 625–632. ACM Press, 2005.
 \newblock \doi{10.1145/1102351.1102430}.
-\newblock URL \url{http://dx.doi.org/10.1145/1102351.1102430}.
 
 \bibitem[Kumar et~al.(2019)Kumar, Liang, and Ma]{Kumar2019}
 Ananya Kumar, Percy Liang, and Tengyu Ma.
@@ -101,7 +93,6 @@ Ben Van~Calster, Daan Nieboer, Yvonne Vergouwe, Bavo De~Cock, Michael~J.
   2016.
 \newblock ISSN 0895-4356.
 \newblock \doi{10.1016/j.jclinepi.2015.12.005}.
-\newblock URL \url{http://dx.doi.org/10.1016/j.jclinepi.2015.12.005}.
 
 \bibitem[Van~Calster et~al.(2019)Van~Calster, McLernon, van Smeden, Wynants,
   and Steyerberg]{VanCalster2019}
@@ -111,7 +102,6 @@ Ben Van~Calster, David~J. McLernon, Maarten van Smeden, Laure Wynants, and
 \newblock \emph{BMC Medicine}, 17\penalty0 (1), December 2019.
 \newblock ISSN 1741-7015.
 \newblock \doi{10.1186/s12916-019-1466-7}.
-\newblock URL \url{http://dx.doi.org/10.1186/s12916-019-1466-7}.
 
 \bibitem[Zia et~al.(2026)Zia, Muzaffar, Jbara, Elzaghmouri, Abu-Zanona, and
   Khan]{Zia2026}
@@ -122,7 +112,6 @@ Muhammad~Ahmad Zia, Muhammad Muzaffar, Yosef~Hasan Jbara, Bassam Elzaghmouri,
 \newblock \emph{Artificial Intelligence in Health}, October 2026.
 \newblock ISSN 3029-2387.
 \newblock \doi{10.36922/aih026320111}.
-\newblock URL \url{http://dx.doi.org/10.36922/AIH026320111}.
 \newblock Online first.
 
 \bibitem[Roelofs et~al.(2020)Roelofs, Cain, Shlens, and Mozer]{Roelofs2020}
@@ -156,7 +145,6 @@ Stephen~R. Pfohl, Agata Foryciarz, and Nigam~H. Shah.
   January 2021.
 \newblock ISSN 1532-0464.
 \newblock \doi{10.1016/j.jbi.2020.103621}.
-\newblock URL \url{http://dx.doi.org/10.1016/j.jbi.2020.103621}.
 
 \bibitem[Xie et~al.(2019)Xie, Nikolayeva, Luo, and Li]{Xie2019}
 Zidian Xie, Olga Nikolayeva, Jiebo Luo, and Dongmei Li.
@@ -165,7 +153,6 @@ Zidian Xie, Olga Nikolayeva, Jiebo Luo, and Dongmei Li.
 \newblock \emph{Preventing Chronic Disease}, 16, 2019.
 \newblock ISSN 1545-1151.
 \newblock \doi{10.5888/pcd16.190109}.
-\newblock URL \url{http://dx.doi.org/10.5888/pcd16.190109}.
 
 \bibitem[Brown and Lu(2025)]{Brown2025}
 Eric Brown and Wei Lu.
@@ -174,7 +161,6 @@ Eric Brown and Wei Lu.
 \newblock Springer Nature Switzerland, 2025.
 \newblock ISBN 9783031808173.
 \newblock \doi{10.1007/978-3-031-80817-3_7}.
-\newblock URL \url{http://dx.doi.org/10.1007/978-3-031-80817-3_7}.
 
 \bibitem[Majcherek et~al.(2025)Majcherek, Ciesielski, and
   Sobczak]{Majcherek2025}
@@ -184,7 +170,6 @@ Dawid Majcherek, Antoni Ciesielski, and Paweł Sobczak.
 \newblock \emph{PLOS One}, 20\penalty0 (9):\penalty0 e0328655, 2025.
 \newblock ISSN 1932-6203.
 \newblock \doi{10.1371/journal.pone.0328655}.
-\newblock URL \url{http://dx.doi.org/10.1371/journal.pone.0328655}.
 
 \bibitem[Zhang(2025)]{Zhang2025}
 Yuchen Zhang.
@@ -194,10 +179,8 @@ Yuchen Zhang.
   (1):\penalty0 179–187, October 2025.
 \newblock ISSN 2755-273X.
 \newblock \doi{10.54254/2755-2721/2025.ld28522}.
-\newblock URL \url{http://dx.doi.org/10.54254/2755-2721/2025.ld28522}.
 
 \bibitem[UCI(2017)]{UCI2017}
 {CDC} diabetes health indicators, 2017.
-\newblock URL \url{https://archive.ics.uci.edu/dataset/891}.
 
 \end{thebibliography}

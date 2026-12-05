@@ -8,3 +8,4 @@ main.log
 main.blg
 main.synctex.gz
 *.bbl
+!main.bbl

@@ -63,8 +63,8 @@ def leakage_figure(tables: Path, path: Path) -> Path:
     t["key"] = t["dedup"] + "-" + t["split"]
     t = t.set_index("key").loc[order].reset_index()
     labels = [
-        f"{d} dedup\n{s} split\n(n_test={n:,})"
-        for d, s, n in zip(t["dedup"], t["split"], t["n_test"], strict=True)
+        f"{'dedup' if d == 'exact' else 'no dedup'} / {s}"
+        for d, s in zip(t["dedup"], t["split"], strict=True)
     ]
     colors = ["#c44e52" if d == "none" else "#4c72b0" for d in t["dedup"]]
     fig, ax = plt.subplots(figsize=(5.4, 3.8))
@@ -72,7 +72,7 @@ def leakage_figure(tables: Path, path: Path) -> Path:
     for i, v in enumerate(t["auroc"]):
         ax.text(i, v + 0.0003, f"{v:.4f}", ha="center", fontsize=7)
     ax.set_xticks(range(len(t)))
-    ax.set_xticklabels(labels, fontsize=6)
+    ax.set_xticklabels(labels, fontsize=7)
     ax.tick_params(axis="y", labelsize=7)
     ax.set_ylim(0.81, 0.8315)
     ax.set_ylabel("AUROC", fontsize=8)
