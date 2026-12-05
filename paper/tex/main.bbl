@@ -36,21 +36,20 @@ Sudhir Varma and Richard Simon.
 \newblock ISSN 1471-2105.
 \newblock \doi{10.1186/1471-2105-7-91}.
 
-\bibitem[Steyerberg et~al.(2001)Steyerberg, Harrell, Borsboom, Eijkemans,
+\bibitem[Steyerberg et~al.(2001)Steyerberg, Harrell~Jr, Borsboom, Eijkemans,
   Vergouwe, and Habbema]{Steyerberg2001}
-Ewout~W Steyerberg, Frank~E Harrell, Gerard~J.J.M Borsboom, M.J.C Eijkemans,
-  Yvonne Vergouwe, and J.Dik~F Habbema.
-\newblock Internal validation of predictive models.
+Ewout~W Steyerberg, Frank~E Harrell~Jr, Gerard~JJM Borsboom, MJC Eijkemans,
+  Yvonne Vergouwe, and J~Dik~F Habbema.
+\newblock Internal validation of predictive models: efficiency of some
+  procedures for logistic regression analysis.
 \newblock \emph{Journal of Clinical Epidemiology}, 54\penalty0 (8):\penalty0
-  774–781, August 2001.
-\newblock ISSN 0895-4356.
-\newblock \doi{10.1016/s0895-4356(01)00341-9}.
+  774--781, 2001.
 
 \bibitem[Efron and Tibshirani(1997)]{Efron1997}
 Bradley Efron and Robert Tibshirani.
 \newblock Improvements on cross-validation: The 632+ bootstrap method.
 \newblock \emph{Journal of the American Statistical Association}, 92\penalty0
-  (438):\penalty0 548–560, 1997.
+  (438):\penalty0 548–560, June 1997.
 \newblock ISSN 1537-274X.
 \newblock \doi{10.1080/01621459.1997.10474007}.
 
@@ -68,7 +67,7 @@ Bianca Zadrozny and Charles Elkan.
   estimates.
 \newblock In \emph{Proceedings of the eighth ACM SIGKDD international
   conference on Knowledge discovery and data mining}, KDD02, page 694–699.
-  ACM, 2002.
+  ACM, July 2002.
 \newblock \doi{10.1145/775047.775151}.
 
 \bibitem[Niculescu-Mizil and Caruana(2005)]{NiculescuMizil2005}
@@ -79,9 +78,9 @@ Alexandru Niculescu-Mizil and Rich Caruana.
 \newblock \doi{10.1145/1102351.1102430}.
 
 \bibitem[Kumar et~al.(2019)Kumar, Liang, and Ma]{Kumar2019}
-Ananya Kumar, Percy Liang, and Tengyu Ma.
-\newblock Verified uncertainty calibration, 2019.
-\newblock URL \url{https://arxiv.org/abs/1909.10155}.
+Ananya Kumar, Percy~S Liang, and Tengyu Ma.
+\newblock Verified uncertainty calibration.
+\newblock \emph{Advances in neural information processing systems}, 32, 2019.
 
 \bibitem[Van~Calster et~al.(2016)Van~Calster, Nieboer, Vergouwe, De~Cock,
   Pencina, and Steyerberg]{VanCalster2016}
@@ -89,7 +88,7 @@ Ben Van~Calster, Daan Nieboer, Yvonne Vergouwe, Bavo De~Cock, Michael~J.
   Pencina, and Ewout~W. Steyerberg.
 \newblock A calibration hierarchy for risk models was defined: from utopia to
   empirical data.
-\newblock \emph{Journal of Clinical Epidemiology}, 74:\penalty0 167–176,
+\newblock \emph{Journal of Clinical Epidemiology}, 74:\penalty0 167–176, June
   2016.
 \newblock ISSN 0895-4356.
 \newblock \doi{10.1016/j.jclinepi.2015.12.005}.
@@ -114,15 +113,17 @@ Muhammad~Ahmad Zia, Muhammad Muzaffar, Yosef~Hasan Jbara, Bassam Elzaghmouri,
 \newblock \doi{10.36922/aih026320111}.
 \newblock Online first.
 
-\bibitem[Roelofs et~al.(2020)Roelofs, Cain, Shlens, and Mozer]{Roelofs2020}
-Rebecca Roelofs, Nicholas Cain, Jonathon Shlens, and Michael~C. Mozer.
-\newblock Mitigating bias in calibration error estimation, 2020.
-\newblock URL \url{https://arxiv.org/abs/2012.08668}.
+\bibitem[Roelofs et~al.(2022)Roelofs, Cain, Shlens, and Mozer]{Roelofs2022}
+Rebecca Roelofs, Nicholas Cain, Jonathon Shlens, and Michael~C Mozer.
+\newblock Mitigating bias in calibration error estimation.
+\newblock In \emph{International Conference on Artificial Intelligence and
+  Statistics}, pages 4036--4054. PMLR, 2022.
 
 \bibitem[Guo et~al.(2017)Guo, Pleiss, Sun, and Weinberger]{Guo2017}
-Chuan Guo, Geoff Pleiss, Yu~Sun, and Kilian~Q. Weinberger.
-\newblock On calibration of modern neural networks, 2017.
-\newblock URL \url{https://arxiv.org/abs/1706.04599}.
+Chuan Guo, Geoff Pleiss, Yu~Sun, and Kilian~Q Weinberger.
+\newblock On calibration of modern neural networks.
+\newblock In \emph{International conference on machine learning}, pages
+  1321--1330. PMLR, 2017.
 
 \bibitem[Nixon et~al.(2019)Nixon, Dusenberry, Jerfel, Nguyen, Liu, Zhang, and
   Tran]{Nixon2019}
@@ -150,7 +151,7 @@ Stephen~R. Pfohl, Agata Foryciarz, and Nigam~H. Shah.
 Zidian Xie, Olga Nikolayeva, Jiebo Luo, and Dongmei Li.
 \newblock Building risk prediction models for type 2 diabetes using machine
   learning techniques.
-\newblock \emph{Preventing Chronic Disease}, 16, 2019.
+\newblock \emph{Preventing Chronic Disease}, 16:\penalty0 E130, September 2019.
 \newblock ISSN 1545-1151.
 \newblock \doi{10.5888/pcd16.190109}.
 
@@ -167,7 +168,7 @@ Eric Brown and Wei Lu.
 Dawid Majcherek, Antoni Ciesielski, and Paweł Sobczak.
 \newblock Ai-driven analysis of diabetes risk determinants in u.s. adults:
   Exploring disease prevalence and health factors.
-\newblock \emph{PLOS One}, 20\penalty0 (9):\penalty0 e0328655, 2025.
+\newblock \emph{PLOS One}, 20\penalty0 (9):\penalty0 e0328655, September 2025.
 \newblock ISSN 1932-6203.
 \newblock \doi{10.1371/journal.pone.0328655}.
 
