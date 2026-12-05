@@ -115,7 +115,7 @@ def calibration_states_figure(tables: Path, path: Path) -> Path:
         ax.set_xticklabels(BASELINES, fontsize=9)
         ax.set_title(state)
         ax.set_ylim(0.78, 0.84)
-    axes[0].set_ylabel("Mean AUROC over 15 folds")
+    axes[0].set_ylabel("Mean AUROC over 15 outer fits")
     axes[-1].legend(title="scored on", fontsize=8)
     fig.suptitle(
         "In-sample scores rise when the calibrator sees the rows it scores "
@@ -145,7 +145,9 @@ def reliability_age_figure(
                 p=("p", "mean"), y=("y", "mean"), n=("y", "size")
             )
             agg = agg[agg["n"] >= min_rows]
-            ax.plot(agg["p"], agg["y"], marker="o", markersize=2.5, label=model)
+            ax.plot(
+                agg["p"], agg["y"], marker="o", markersize=2.5, label=model
+            )
         ax.set_title(
             f"age {age} (~{int(n_pos)} positives per seed)", fontsize=7
         )

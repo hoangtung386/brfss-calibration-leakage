@@ -5,6 +5,14 @@
   \providecommand{\doi}[1]{doi: #1}\else
   \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
 
+\bibitem[Hand(2006)]{Hand2006}
+David~J. Hand.
+\newblock Classifier technology and the illusion of progress.
+\newblock \emph{Statistical Science}, 21\penalty0 (1):\penalty0 1–14,
+  February 2006.
+\newblock ISSN 2168-8745.
+\newblock \doi{10.1214/088342306000000060}.
+
 \bibitem[Kaufman et~al.(2012)Kaufman, Rosset, Perlich, and
   Stitelman]{Kaufman2012}
 Shachar Kaufman, Saharon Rosset, Claudia Perlich, and Ori Stitelman.
@@ -44,14 +52,6 @@ Bradley Efron and Robert Tibshirani.
   (438):\penalty0 548–560, June 1997.
 \newblock ISSN 1537-274X.
 \newblock \doi{10.1080/01621459.1997.10474007}.
-
-\bibitem[Hand(2006)]{Hand2006}
-David~J. Hand.
-\newblock Classifier technology and the illusion of progress.
-\newblock \emph{Statistical Science}, 21\penalty0 (1):\penalty0 1–14,
-  February 2006.
-\newblock ISSN 2168-8745.
-\newblock \doi{10.1214/088342306000000060}.
 
 \bibitem[Zadrozny and Elkan(2002)]{Zadrozny2002}
 Bianca Zadrozny and Charles Elkan.

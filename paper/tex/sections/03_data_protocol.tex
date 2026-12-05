@@ -4,19 +4,19 @@
 
 The CDC Diabetes Health Indicators file (UCI dataset 891) has 253,680 rows \citep{UCI2017}. We drop the row identifier and keep 21 features and the binary label \texttt{Diabetes\_binary}. The label is 1 for diabetes or prediabetes and 0 for no diabetes, as stated in the codebook distributed with the dataset. The file has no missing values. The UCI record's data link points to the BRFSS annual file; we cite the DOI and do not claim a specific survey year.
 
-We remove exact duplicates over all 21 features and the label before any split. This leaves 229,474 rows with 35,097 positives (15.3\%), and removes 24,206 rows. 1,566 feature signatures carry conflicting labels across 5,218 rows. These rows are kept and stay in the same fold.
+We remove exact duplicates over all 21 features and the label before any split. This leaves 229,474 rows with 35,097 positives (15.3\%), and removes 24,206 rows. 1,566 feature signatures carry conflicting labels across 5,218 rows. Within these signatures duplicate copies are removed as elsewhere, but the rows carrying each label are kept, and a signature never spans two folds.
 
 Subgroups are defined from the coded survey columns: age (five bands, 18--34 to 70 and over), income (low, middle, high), education (no college, some college, college graduate), and sex.
 
 \subsection{Splits}
 
-The outer split is \texttt{StratifiedGroupKFold} with five shuffled folds. The group is the 21-feature signature. Three seeds (3, 4, 5) give 15 outer fits. Inside each outer training set, a group-aware 20\% validation set is used for tuning, calibrator fitting and early stopping. Seed 0 was read by an earlier smoke run and is not used.
+The outer split is \texttt{StratifiedGroupKFold} with five shuffled folds. The group is the 21-feature signature. Three seeds (3, 4, 5) give 15 outer fits. Inside each outer training set, a group-aware 20\% validation set is used for tuning, calibrator fitting and early stopping. Seed 0 was used only to check the pipeline before the protocol was fixed, and no result from it is reported.
 
 \subsection{Models}
 
 \begin{itemize}
   \item Logistic regression: $C$ chosen from $\{0.01, 0.1, 1, 10\}$ by validation log-loss.
-  \item LightGBM, XGBoost and CatBoost: random search over 30 configurations per fold and seed, with the search spaces given in the archived protocol.
+  \item LightGBM, XGBoost and CatBoost: random search over 30 configurations per fold and seed, within ranges fixed before the run.
   \item ORDCAL: an additive network. Ordinal variables (GenHlth, Age, Education, Income) use thermometer encoding. Each feature has a small MLP. Four pairwise interaction terms are fixed in advance: (Age, GenHlth), (Age, Income), (Education, Income), (BMI, Age). Training minimizes binary cross-entropy plus $\lambda$ times a bias-corrected smooth ECE over income $\times$ education $\times$ age cells. $\lambda$ is chosen from $\{0, 0.1, 1\}$. Early stopping uses validation log-loss with patience 10, up to 200 epochs.
 \end{itemize}
 
@@ -42,17 +42,17 @@ The selection rule uses validation metrics only. Step 1 keeps configurations who
 
 Algorithm~\ref{alg:select} turns these rules into code-like steps. Lines 1 and 2 keep candidates whose AUROC is within 0.005 of the best. Lines 3 and 4 keep, among those, the candidates whose GECE is within 0.001 of the lowest. Line 5 picks the one with the lowest validation log-loss from that set.
 
-\subsection{Frozen refit and test access}
+\subsection{Pre-registered refit and test access}
 
-Configurations were selected in a validation-only sweep and recorded in the frozen configuration records (75 records, with protocol and code hashes). The official run did not search again. It refitted each frozen configuration, checked the hashes against the protocol and code, and then read the test fold once. Test rows were not used for any choice. The protocol, the frozen configuration records with their content hashes, and all result tables are archived in the public repository cited in the Abstract.
+Configurations were selected in a validation-only sweep and recorded in the configuration records fixed before the run (75 records, with protocol and code hashes). The reported run did not search again. It refitted each configuration, checked the hashes against the protocol and code, and then read the test fold once. Test rows were not used for any choice. The protocol, those records with their content hashes, and all result tables are archived in the public repository cited in the Abstract.
 
 \subsection{Metrics and endpoints}
 
 \begin{itemize}
-  \item ECE uses 10 equal-width bins. GECE is the worst ECE over the income, education and age groups that have at least 200 positives and 200 negatives (the 200/200 minimum is the one suggested by \citet{VanCalster2016} and cited in \citet{VanCalster2019}). Equal-width bins carry more bias than equal-mass bins \citep{Roelofs2022}. All 13 subgroup levels meet this rule on the pooled out-of-fold rows. Group ECE is not reported within a single test fold.
+  \item ECE uses 10 equal-width bins. GECE is the worst ECE over the income, education and age groups that have at least 200 positives and 200 negatives (the 200/200 minimum is the one suggested by \citet{VanCalster2016} and cited in \citet{VanCalster2019}). Equal-width bins carry more bias than equal-mass bins \citep{Roelofs2022}. All 11 GECE levels meet this rule on the pooled out-of-fold rows; the two sex levels are reported with the subgroup results (Section~\ref{sec:subgroup}) but do not enter GECE. Group ECE is not reported within a single test fold.
   \item Also reported: AUROC, Brier score, calibration slope and intercept, and observed/expected ratio.
-  \item Sensitivity at 80\% and 90\% uses thresholds set on inner-validation predictions. These results are secondary.
-  \item Endpoints. E2 (primary): GECE of ORDCAL minus GECE of the best baseline, with a 95\% person-level bootstrap (2,000 resamples). E1 (non-inferiority on AUROC against LightGBM, margin $-$0.005). E3 (net benefit at thresholds of 10\% to 20\%, reported only). B1 is the leakage audit. B2 compares the three states of each baseline on held-out GECE with ORDCAL raw. B3 lists which subgroups are estimable.
+  \item Sensitivity at 80\% and 90\% use thresholds set on inner-validation predictions. These results are secondary.
+  \item Endpoints. E2 (primary): GECE of ORDCAL minus GECE of the comparator (defined below), with a 95\% person-level bootstrap (2,000 resamples). E1 (non-inferiority on AUROC against LightGBM, margin $-$0.005). E3 (net benefit at thresholds of 10\% to 20\%, reported only). B1 is the leakage audit. B2 compares the three states of each baseline on held-out GECE with ORDCAL raw. B3 lists which subgroups are estimable.
   \item The E2 comparator is the baseline with the lowest mean validation GECE over the folds, chosen separately for each seed.
 \end{itemize}
 
@@ -64,7 +64,10 @@ The metrics are defined as follows. Let $n$ be the number of rows, $y_i \in \{0,
 \mathrm{GECE} &= \max_{g \in \mathcal{G}} \mathrm{ECE}_g,
   \qquad
   \mathcal{G} = \bigl\{g : n^{+}_g \ge 200 \text{ and } n^{-}_g \ge 200\bigr\}.
-  \label{eq:gece}\\
+  \label{eq:gece}
+\end{align}
+
+\begin{align}
 \operatorname{logit}\, \Pr(y = 1 \mid p) &= a + b\,\operatorname{logit}(p),
   \label{eq:slope}\\
 \mathrm{O/E} &= \frac{\sum_i y_i}{\sum_i p_i}.
@@ -112,9 +115,7 @@ The bootstrap that gives $[\ell, u]$ is described in Algorithm~\ref{alg:boot}. E
 \end{algorithmic}
 \end{algorithm}
 
-All tables and figures are produced directly from the analysis outputs by the build script archived with the repository.
-
 \subsection{Leakage audit and calibration controls}
 
-The leakage audit fits one LightGBM model (300 trees, default parameters, seed 0) on the first outer fold, for each of four settings: dedup none or exact, and split random or by signature. The calibration inflation analysis refits each frozen configuration once and scores each calibration state three ways: in-sample on all validation rows; two-way cross-fit, fitting on half of validation and scoring the other half; and on the held-out fold. A half-sample control fits on half of validation and scores that same half.
+The leakage audit fits one LightGBM model (300 trees, default parameters, seed 0) on the first outer fold, for each of four settings: dedup none or exact, and split random or by signature. The calibration inflation analysis refits each configuration once and scores each calibration state three ways: in-sample on all validation rows; two-way cross-fit, fitting on half of validation and scoring the other half; and on the held-out fold. A half-sample control fits on half of validation and scores that same half.
 

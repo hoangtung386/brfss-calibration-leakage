@@ -6,14 +6,16 @@ build-backend = "setuptools.build_meta"
 name = "diabetes"
 version = "0.2.0"
 description = "ORDCAL: ordinal additive network with a cell-wise calibration penalty for diabetes risk on BRFSS 2015"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 dependencies = [
-  "numpy", "pandas", "scikit-learn", "lightgbm", "xgboost",
-  "catboost", "torch", "pyarrow", "pyyaml", "matplotlib",
+  "numpy==2.5.5", "pandas==3.1.2", "scikit-learn==1.9.1",
+  "lightgbm==4.7.0", "xgboost==3.4.1", "catboost==1.2.10",
+  "torch==2.15.0", "pyarrow==26.0.1", "pyyaml==6.0.4",
+  "matplotlib==3.11.2",
 ]
 
 [project.optional-dependencies]
-dev = ["pytest", "ruff"]
+dev = ["pytest==9.2.0", "ruff==0.17.6"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

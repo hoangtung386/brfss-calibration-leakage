@@ -87,7 +87,9 @@ def wrap(
     if fit_width:
         tabular = "\\resizebox{\\linewidth}{!}{%\n" + tabular + "}\n"
     footer = (
-        f"\\par\\smallskip{{\\footnotesize\\centering {note}\\par}}\n" if note else ""
+        f"\\par\\smallskip{{\\footnotesize\\centering {note}\\par}}\n"
+        if note
+        else ""
     )
     return (
         "\\begin{table}[htbp]\n"
@@ -172,7 +174,7 @@ def table_calibration() -> str:
         "calibrator is scored on the rows it was fitted to (in), on "
         "validation rows after two-way cross-fitting (cf), and on "
         "the held-out "
-        "fold (test). Means over 15 outer folds.",
+        "fold (test). Means over 15 outer fits.",
         "llrrrrrr",
         lines,
         "",
@@ -220,10 +222,10 @@ def table_half(summary: dict[str, dict[str, float]]) -> str:
         "Half-sample control. A calibrator (isotonic per cell) fitted "
         "on half of "
         "the validation rows and scored on that same half. Means "
-        "over 15 outer folds.",
+        "over 15 outer fits.",
         "lrrr",
         lines,
-        "Means over 15 outer folds, four baselines.",
+        "Means over 15 outer fits, four baselines.",
     )
 
 
@@ -239,7 +241,9 @@ def mean_auprc() -> dict[str, float]:
 def table_ranking() -> str:
     rows = read_csv("paper_ranking.csv")
     by_model = {r["model"]: r for r in rows}
-    brier_sd = {r["model"]: r["brier_std"] for r in read_csv("fold_summary.csv")}
+    brier_sd = {
+        r["model"]: r["brier_std"] for r in read_csv("fold_summary.csv")
+    }
     auprc = mean_auprc()
     order = sorted(
         MODEL_ORDER,
@@ -268,7 +272,7 @@ def table_ranking() -> str:
         "AUROC is in-sample for the calibrator. Sorted by validation AUROC.",
         "llrrrrr",
         lines,
-        "AUROC, Brier and Sens@80 on test are means over 15 outer folds; "
+        "AUROC, Brier and Sens@80 on test are means over 15 outer fits; "
         "the Brier SD is across folds. AUPRC is computed on pooled "
         "out-of-fold predictions and averaged over three seeds.",
         fit_width=True,
@@ -285,44 +289,53 @@ def table_endpoints() -> str:
         "logreg": "Logistic reg.",
     }
 
-    def ci(r: dict[str, str], name: str, passed: str) -> str:
-        # Estimate, interval and result on separate lines inside one cell.
+    def cell(r: dict[str, str], name: str) -> str:
         diff = fmt(r[f"{name}_diff"], 5, sign=True)
         lo = fmt(r[f"{name}_low"], 5, sign=True)
         hi = fmt(r[f"{name}_high"], 5, sign=True)
-        return f"{diff} \\newline [{lo}, {hi}] \\newline {passed}"
+        return f"{diff} [{lo}, {hi}]"
 
-    lines = [
-        "Seed & E2 comparator & GECE ORDCAL & GECE comparator "
-        "& E2 diff [95\\% CI], result & E1 diff [95\\% CI], result "
-        "& E3 diff [95\\% CI], result \\\\",
+    panel_a = [
+        "Seed & E2 comparator & GECE ORDCAL & GECE comparator \\\\",
         "\\midrule",
     ]
     for s in seeds:
         r = rows[s]
-        e2 = ci(r, "E2", "pass" if r["E2_pass"] == "True" else "fail")
-        e1 = ci(r, "E1", "pass" if r["E1_pass"] == "True" else "fail")
-        e3 = ci(
-            r,
-            "E3",
-            "pass" if r["E3_pass"] == "True" else "fail (report only)",
-        )
-        lines.append(
+        panel_a.append(
             f"{s} & {label[r['comparator']]} & "
-            f"{fmt(r['gece_ordcal'], 5)} & {fmt(r['gece_comparator'], 5)} & "
-            f"{e2} & {e1} & {e3} \\\\"
+            f"{fmt(r['gece_ordcal'], 5)} & {fmt(r['gece_comparator'], 5)} \\\\"
         )
-    return wrap(
-        "tab:endpoints",
-        "Endpoints by seed. Differences are ORDCAL minus the comparator "
-        "(E2) or "
-        "minus LightGBM (E1, E3). Intervals are 95\\% person-level bootstrap "
-        "intervals with 2,000 resamples.",
-        "llrrp{2.4cm}p{2.4cm}p{2.4cm}",
-        lines,
-        "",
-        size="\\footnotesize",
-        tabcolsep="3pt",
+    panel_b = [
+        "Endpoint & " + " & ".join(f"Seed {s}" for s in seeds) + " \\\\",
+        "\\midrule",
+    ]
+    for name in ("E1", "E2", "E3"):
+        cells = " & ".join(cell(rows[s], name) for s in seeds)
+        panel_b.append(f"{name} diff [95\\% CI] & {cells} \\\\")
+
+    def tabular(colspec: str, lines: list[str]) -> str:
+        return (
+            f"\\begin{{tabular}}{{{colspec}}}\n\\toprule\n"
+            + "\n".join(lines)
+            + "\n\\bottomrule\n\\end{tabular}\n"
+        )
+
+    return (
+        "\\begin{table}[htbp]\n"
+        "\\centering\n"
+        "\\small\n"
+        "\\caption{Endpoints by seed. Differences are ORDCAL minus the "
+        "comparator (E2) or minus LightGBM (E1, E3). Intervals are 95\\% "
+        "person-level bootstrap intervals with 2,000 resamples.}\n"
+        "\\label{tab:endpoints}\n"
+        "\\textbf{(a)}\\par\\smallskip\n"
+        + tabular("llrr", panel_a)
+        + "\\par\\smallskip\n"
+        "\\textbf{(b)}\\par\\smallskip\n"
+        "{\\scriptsize\\setlength{\\tabcolsep}{4pt}\n"
+        + tabular("lrrr", panel_b)
+        + "}\n"
+        "\\end{table}\n"
     )
 
 def table_b2(selected: dict[str, set[str]]) -> str:
