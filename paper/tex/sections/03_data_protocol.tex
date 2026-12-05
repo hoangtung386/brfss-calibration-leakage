@@ -49,7 +49,7 @@ Configurations were selected in a validation-only sweep and recorded in the froz
 \subsection{Metrics and endpoints}
 
 \begin{itemize}
-  \item ECE uses 10 equal-width bins. GECE is the worst ECE over the income, education and age groups that have at least 200 positives and 200 negatives (the 200/200 minimum is the one suggested by \citet{VanCalster2016} and cited in \citet{VanCalster2019}). Equal-width bins carry more bias than equal-mass bins \citep{Roelofs2020}. All 13 subgroup levels meet this rule on the pooled out-of-fold rows. Group ECE is not reported within a single test fold.
+  \item ECE uses 10 equal-width bins. GECE is the worst ECE over the income, education and age groups that have at least 200 positives and 200 negatives (the 200/200 minimum is the one suggested by \citet{VanCalster2016} and cited in \citet{VanCalster2019}). Equal-width bins carry more bias than equal-mass bins \citep{Roelofs2022}. All 13 subgroup levels meet this rule on the pooled out-of-fold rows. Group ECE is not reported within a single test fold.
   \item Also reported: AUROC, Brier score, calibration slope and intercept, and observed/expected ratio.
   \item Sensitivity at 80\% and 90\% uses thresholds set on inner-validation predictions. These results are secondary.
   \item Endpoints. E2 (primary): GECE of ORDCAL minus GECE of the best baseline, with a 95\% person-level bootstrap (2,000 resamples). E1 (non-inferiority on AUROC against LightGBM, margin $-$0.005). E3 (net benefit at thresholds of 10\% to 20\%, reported only). B1 is the leakage audit. B2 compares the three states of each baseline on held-out GECE with ORDCAL raw. B3 lists which subgroups are estimable.
