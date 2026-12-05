@@ -1724,6 +1724,20 @@ def add_equation_stix(doc, e, man) -> None:
     run = p.add_run()
     run.add_picture(str(png), width=Inches(width_px / mathtext_equations.DPI))
     num_run._r.addprevious(run._r)
+    _, height_px = png_size(png)
+    height_cm = height_px / mathtext_equations.DPI * 2.54
+    if height_cm > 0.6:
+        # The number sits on the image bottom by default. Raise it by half
+        # the image height (w:position is in half-points; 1 cm = 28.35 pt).
+        rpr = num_run._r.get_or_add_rPr()
+        pos = OxmlElement("w:position")
+        pos.set(qn("w:val"), str(round(height_cm * 28.35)))
+        rpr.insert_element_before(pos, "w:sz", "w:szCs", "w:highlight",
+                                  "w:u", "w:effect", "w:bdr", "w:shd",
+                                  "w:fitText", "w:vertAlign", "w:rtl",
+                                  "w:cs", "w:em", "w:lang",
+                                  "w:eastAsianLayout", "w:specVanish",
+                                  "w:oMath")
 
 
 def add_equation(doc, e, man) -> None:
