@@ -37,12 +37,15 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 import docx
+import latex2mathml.converter
+import mathml2omml
 from docx.enum.table import WD_TABLE_ALIGNMENT
-from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_BREAK
+from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.opc.constants import RELATIONSHIP_TYPE as RT
-from docx.oxml import OxmlElement
+from docx.oxml import OxmlElement, parse_xml
 from docx.oxml.ns import qn
 from docx.shared import Cm, Inches, Pt
+from lxml import etree
 
 import docx_tables
 
@@ -71,7 +74,8 @@ AUTHOR = "Tung H. V. Le"
 EMAIL = "Tung.LVH251239E@sis.hust.edu.vn"
 AFFILIATION = (
     "Faculty of Information Technology, Hanoi University of Science and "
-    "Technology, Hanoi, Vietnam; " + EMAIL
+    "Technology, No. 1 Dai Co Viet, Hai Ba Trung, Hanoi 100000, Vietnam; "
+    + EMAIL
 )
 
 # Build-made differences from the LaTeX paper. Listed in REPORT.md.
@@ -1446,10 +1450,9 @@ def build(refresh_crossref: bool) -> dict:
     kws = [k[0].upper() + k[1:] for k in keywords_from_tex()]
     kw_text = "; ".join(kws) + "."
     p = doc.add_paragraph()
+    p.alignment = WD_ALIGN_PARAGRAPH.LEFT
     write_runs(p, [Run("Keywords:", frozenset({"b"})), Run(" " + kw_text)])
     man.add("Keywords: " + kw_text, "00_abstract.tex keywords (mapped)")
-    p = doc.add_paragraph()
-    p.add_run().add_break(WD_BREAK.PAGE)
 
     # Declarations --------------------------------------------------------
     h = doc.add_paragraph("Additional Information and Declarations",
@@ -1554,7 +1557,7 @@ def add_algorithm(doc, man, ctx, d) -> None:
     n = 0
     depth = 0
     lines = d["lines"]
-    for k, src in enumerate(lines):
+    for src in lines:
         bold = frozenset({"b"})
         m = re.match(r"\\(Require|Ensure)\s+(.*)$", src)
         if m:
@@ -1593,11 +1596,67 @@ def add_algorithm(doc, man, ctx, d) -> None:
                     plain += " \u25b7 " + tex_plain(m_st.group(3), ctx)
         p = doc.add_paragraph(style="Programovy kod")
         p.paragraph_format.space_after = Pt(0)
-        p.paragraph_format.keep_with_next = k < len(lines) - 1
+        p.paragraph_format.keep_with_next = False
         p.alignment = WD_ALIGN_PARAGRAPH.LEFT
         write_runs(p, runs)
         man.add(plain, "algorithm line")
     doc.add_paragraph()
+
+
+MATH_NS = "http://www.w3.org/1998/Math/MathML"
+W_NS = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
+M_NS = "http://schemas.openxmlformats.org/officeDocument/2006/math"
+LIMIT_OPS = {"\u2211", "\u220f", "max", "min"}
+
+
+def equation_latex(tex: str) -> str:
+    """One align row as a single display formula: no label, no alignment
+    marks, "&&" becomes a quad space."""
+    tex = re.sub(r"\\label\{[^}]*\}", "", tex)
+    tex = tex.replace("\\\\", "").strip().rstrip(",").strip()
+    tex = tex.replace("&&", "\\quad").replace("&", "")
+    return tex.strip()
+
+
+def limits_mathml(mml: str) -> str:
+    """Display-style limits: sum and max/min take their bounds above and
+    below (munder, munderover), not as side scripts."""
+    root = etree.fromstring(mml.encode("utf-8"))
+    ns = "{" + MATH_NS + "}"
+    for el in list(root.iter(ns + "msub", ns + "msubsup")):
+        base = el[0]
+        if base.tag != ns + "mo" or (base.text or "").strip() not in LIMIT_OPS:
+            continue
+        el.tag = ns + ("munder" if el.tag == ns + "msub" else "munderover")
+    return etree.tostring(root, encoding="unicode")
+
+
+def omml_equation(tex: str) -> str:
+    """Equation as an m:oMath element string, Times New Roman 10 pt."""
+    mml = latex2mathml.converter.convert(equation_latex(tex))
+    omml = mathml2omml.convert(limits_mathml(mml))
+    # mathml2omml 0.0.2 closes m:groupChrPr with </m:groupChr> (accent, as
+    # in \bar y). That is not well-formed XML; the closing tag is repaired.
+    omml = re.sub(r"(<m:groupChrPr>(?:(?!</m:groupChr>).)*?)</m:groupChr>"
+                  r"(?=<m:e>)", r"\1</m:groupChrPr>", omml)
+    root = etree.fromstring(
+        f'<w:wrap xmlns:m="{M_NS}" xmlns:w="{W_NS}">{omml}</w:wrap>')
+    rpr = (f'<w:rPr xmlns:w="{W_NS}"><w:rFonts w:ascii="{SERIF}" '
+           f'w:hAnsi="{SERIF}" w:cs="{SERIF}"/><w:sz w:val="20"/>'
+           '<w:szCs w:val="20"/></w:rPr>')
+    for r in root.iter("{" + M_NS + "}r"):
+        new = etree.fromstring(rpr)
+        mpr = r.find("{" + M_NS + "}rPr")
+        if mpr is not None:
+            mpr.addnext(new)
+        else:
+            r.insert(0, new)
+    return etree.tostring(root[0], encoding="unicode")
+
+
+# "omml": editable Word equations (Times New Roman 10 pt). "png": the LaTeX
+# render as an image. One value applies to all nine equations.
+EQUATION_FORMAT = "png"
 
 
 def add_equation(doc, e) -> None:
@@ -1616,11 +1675,15 @@ def add_equation(doc, e) -> None:
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p.paragraph_format.space_before = Pt(3)
     p.paragraph_format.space_after = Pt(3)
-    p.add_run().add_picture(str(png), width=Inches(w / 600))
+    if EQUATION_FORMAT == "omml":
+        p._p.append(parse_xml(omml_equation(e["tex"])))
+    else:
+        p.add_run().add_picture(str(png), width=Inches(w / 600))
     p = right.paragraphs[0]
     p.alignment = WD_ALIGN_PARAGRAPH.RIGHT
     p.paragraph_format.space_after = Pt(0)
-    p.add_run(f"({e['num']})")
+    num = p.add_run(f"({e['num']})")
+    num.font.size = Pt(10)
     set_widths(table, [8476, 596])
     e["png"] = png
 

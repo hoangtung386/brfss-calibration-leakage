@@ -17,7 +17,7 @@ The outer split is \texttt{StratifiedGroupKFold} with five shuffled folds. The g
 \begin{itemize}
   \item Logistic regression: $C$ chosen from $\{0.01, 0.1, 1, 10\}$ by validation log-loss.
   \item LightGBM, XGBoost and CatBoost: random search over 30 configurations per fold and seed, within ranges fixed before the run.
-  \item ORDCAL: an additive network. Ordinal variables (GenHlth, Age, Education, Income) use thermometer encoding. Each feature has a small MLP. Four pairwise interaction terms are fixed in advance: (Age, GenHlth), (Age, Income), (Education, Income), (BMI, Age). Training minimizes binary cross-entropy plus $\lambda$ times a bias-corrected smooth ECE over income $\times$ education $\times$ age cells. $\lambda$ is chosen from $\{0, 0.1, 1\}$. Early stopping uses validation log-loss with patience 10, up to 200 epochs.
+  \item ORDCAL: an additive network. Ordinal variables (GenHlth, Age, Education, Income) use thermometer encoding. Each feature has a small multilayer perceptron (MLP). Four pairwise interaction terms are fixed in advance: (Age, GenHlth), (Age, Income), (Education, Income), (BMI, Age). Training minimizes binary cross-entropy plus $\lambda$ times a bias-corrected smooth ECE over income $\times$ education $\times$ age cells. $\lambda$ is chosen from $\{0, 0.1, 1\}$. Early stopping uses validation log-loss with patience 10, up to 200 epochs.
 \end{itemize}
 
 \subsection{Calibration states and selection}
