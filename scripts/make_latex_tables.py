@@ -412,7 +412,10 @@ def table_subgroups_socio() -> str:
             )
         lines.append(
             f"{label} & {int(first['n']):,} & {int(first['n_pos']):,} & "
-            + " & ".join(f"\\shortstack[l]{{{c}}}" for c in cells)
+            + " & ".join(
+                f"\\begin{{tabular}}[t]{{@{{}}l@{{}}}}{c}\\end{{tabular}}"
+                for c in cells
+            )
             + " \\\\"
         )
     return wrap(
