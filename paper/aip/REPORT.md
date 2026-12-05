@@ -10,13 +10,13 @@ Build: `.venv/bin/python scripts/make_docx.py --render`
 |---|---|---|---|
 | 1 | page/margins/font | PASS | pgSz w x h = 11906 x 16838 twips; pgMar = {'top': '1417', 'bottom': '1417', 'left': '1417', 'right': '1417'}; Normal font.name = 'Times New Roman', size = 11.0 pt, rFonts = {'ascii': 'Times New Roman', 'hAnsi': 'Times New Roman', 'cs': 'Times New Roman', 'eastAsia': 'Times New Roman'}; other styles: {'Heading 1': 'Times New Roman', 'Heading 2': 'Times New Roman', 'Heading 3': 'Times New Roman', 'Fig + Tab': 'Times New Roman', 'References': 'Times New Roman'}; Heading 1 bold = True |
 | 2 | structured abstract | PASS | labels = ['Background', 'Objective', 'Methods', 'Results', 'Conclusion']; words = 288 with labels (283 without); sentences per label = {'Background': 1, 'Objective': 1, 'Methods': 2, 'Results': 3, 'Conclusion': 3}; '(19xx)/(20xx)' found: [] |
-| 3 | tables | PASS | data tables = 8 (numbers [1, 2, 3, 4, 5, 6, 7, 8]); equation layout tables = 9; total w:tbl = 17; pictures inside data tables = 0; smallest font in data tables = 8.0 pt; captions without 'Source:' = [] |
+| 3 | tables | PASS | data tables = 8 (numbers [1, 2, 3, 4, 5, 6, 7, 8]); equation layout tables = 0; m:oMath objects = 0; total w:tbl = 8; pictures inside data tables = 0; smallest font in data tables = 8.0 pt; captions without 'Source:' = [] |
 | 4 | table numbers == .tex | PASS | T1 leakage: 8 tokens == .tex; T2 calibration: 78 tokens == .tex; T3 half: 12 tokens == .tex; T4 ranking: 31 tokens == .tex; T5 endpoints: 46 tokens == .tex; T6 b2: 27 tokens == .tex; T7 subgroups: 34 tokens == .tex; T8 subgroups_socio: 72 tokens == .tex |
 | 5 | figures | PASS | inline pictures outside tables = 6; paragraph after each = ['Figure 1: AU', 'Figure 2: Me', 'Figure 3: Ne', 'Figure 4: Re', 'Figure 5: Ca', 'Figure 6: Re'] |
 | 6 | references | PASS | entries = 21; all matched to bib = True; order (APA 9.47) = True; key order = Ambroise2002 UCI2017 Efron1997 Guo2017 Hand2006 HebertJohnson2017 Kapoor2022 Kaufman2012 Kumar2019 Majcherek2025 NiculescuMizil2005 Nixon2019 Pfohl2021 Roelofs2022 Steyerberg2001 VanCalster2019 VanCalster2016 Xie2019 Zadrozny2002 Zhang2025 Zia2026; numeric brackets in text = []; cited keys = 21, bib keys = 21, cited-not-in-bib = [], bib-not-cited = [] |
 | 7 | no LaTeX residue | PASS | counts in document.xml: {'\\cite': 0, '\\ref': 0, '\\emph': 0}; backslashes in text = 0; braces in text = 14, all from set notation in inline math (sources have 14 \{ or \}); contexts: ['egression: C chosen from {0.01, 0.1, 1, 10} by val', 'en from {0.01, 0.1, 1, 10} by validation log-loss.', ' cells. λ is chosen from {0, 0.1, 1}. Early stoppi', 'is chosen from {0, 0.1, 1}. Early stopping uses va', 'c*.1: A* ← maxc Ac2: E ← {c : Ac ≥ A* − δA}3: G* ←', 'c2: E ← {c : Ac ≥ A* − δA}3: G* ← minc∈E Gc4: T ← ', '}3: G* ← minc∈E Gc4: T ← {c ∈ E : Gc ≤ G* + δG}5: ', 'T ← {c ∈ E : Gc ≤ G* + δG}5: return c* ← arg minc∈', 'the number of rows, yi ∈ {0, 1} the outcome and pi', 'umber of rows, yi ∈ {0, 1} the outcome and pi the ', 'nterval [ℓ, u].1: d̂ ← D({1, …, n})2: for b = 1 to', '[ℓ, u].1: d̂ ← D({1, …, n})2: for b = 1 to B do3: ', '% and 97.5% quantiles of {db}b=1B7: return (d̂, ℓ,', 'nd 97.5% quantiles of {db}b=1B7: return (d̂, ℓ, u)'] |
-| 10 | paragraph text == .tex text | PASS | 165 DOCX paragraphs, 165 expected; differences: [] |
-| 8 | LibreOffice PDF | PASS | `soffice --headless --convert-to pdf` -> paper/aip/main.pdf, 15 pages; pages rendered at 110 dpi in paper/aip/pages/; located: {'title + abstract': 1, 'Table 5': 9, 'Figure 2': 8, 'References': 14}; headings whose printed number differs from the reference number: [] |
+| 10 | paragraph text == .tex text | PASS | 174 DOCX paragraphs, 174 expected; differences: [] |
+| 8 | LibreOffice PDF | PASS | `soffice --headless --convert-to pdf` -> paper/aip/main.pdf, 15 pages; pages rendered at 110 dpi in paper/aip/pages/; located: {'title + abstract': 1, 'Table 5': 9, 'Figure 2': 7, 'References': 14}; headings whose printed number differs from the reference number: [] |
 | 9 | LaTeX build unchanged | PASS | clean build of a copy of paper/tex: 17 pages, 0 Overfull, 0 undefined |
 
 Check 10 compares the plain text of every non-empty DOCX paragraph, read back with python-docx, with the plain text of its LaTeX source, stripped by a separate regex function (`tex_plain`). The only substitutions allowed on the LaTeX side are those in the mapping table below: citations, section/table/figure/equation numbers, caption prefixes, heading renames, and inline math (both sides use the same `math_runs`).
@@ -38,7 +38,7 @@ Check 10 compares the plain text of every non-empty DOCX paragraph, read back wi
 | 03_data_protocol.tex | `algorithm \caption{...}` | "Algorithm N: <caption>" above the code |
 | 04_results.tex | `\begin{figure} leakage_audit.png (Figure 1)` | DOCX only: placed above Table 1, not below it; at 12.5 cm it did not fit on page 6 below the table |
 | 04_results.tex | `\includegraphics[width=f\linewidth]` | Width f x 16 cm; DOCX only: Figure 2 (calibration_states.png) at 13 cm, Figure 5 (subgroup_slopes.png) at 16 cm (see FIGURE_WIDTH_CM) |
-| 03_data_protocol.tex | `equation PNG` | DOCX: equations stay PNG (Latin Modern) until LibreOffice Math is installed and the OMML test passes |
+| 03_data_protocol.tex | `equations (9 rows)` | DOCX: mathtext STIX PNGs at 10 pt in tab-based paragraphs; OMML rejected (see Equations in this file) |
 | 04_results.tex | `decision_curve.png (Figure 3)` | DOCX and LaTeX: replotted by scripts/replot_decision_curve.py, y axis -0.05 to 0.15 (the -0.05 to 0.03 range of the request would hide the model curves) |
 | 03_data_protocol.tex | `align environments` | One PNG (600 dpi, Latin Modern) per numbered equation in a 2x1 table |
 
@@ -185,13 +185,23 @@ Fields still empty (not found, left blank):
   uses "Table 1." and "Figure 1." (full stop). The build follows the
   guidelines (colon). Both table and figure captions end with
   "Source: Authors." (full stop after Authors in both, for consistency).
-- Equations: the guidelines prefer equations made with the Word equation
-  editor (Times New Roman 10). As requested, the build uses PNG images
-  (600 dpi, Latin Modern) in 2x1 tables. The paper has nine numbered
-  equations in four align blocks, so there are nine equation tables, numbered
-  (1) to (9) as in the LaTeX paper, not four. An editor may ask for editable
-  equations.
-- Tables: total Word tables = 8 data tables + 9 equation layout tables.
+- Equations: the guidelines prefer Word equations. The build tried Word
+  OMML (scripts/latex_to_omml.py, pandoc 3.1.3, Times New Roman 10 pt) and
+  checked it against the LaTeX render with LibreOffice 24.2.7 at 200 dpi.
+  The OMML was rejected under the all-or-nothing rule, so no OMML is in the
+  DOCX (m:oMath = 0). What the render showed: the absolute-value bars of
+  equation (1) came out as the glyph "v", the script G of equation (2)
+  came out as a missing-glyph box, and multi-letter names such as ECE, GECE,
+  TP and NB were spaced out as single italic letters. These are LibreOffice
+  results. Word may differ, but Word was not available to test.
+  The nine equations are therefore PNG images rendered with matplotlib
+  mathtext, fontset "stix" (a Times-compatible font), at 10 pt, 600 dpi
+  (scripts/mathtext_equations.py). Each image sits in a paragraph with a
+  centre tab, then a right tab and the number (n) as text. Images wider
+  than 13.6 cm are left-aligned so that the number still fits. The mathtext
+  translation keeps the symbols; it maps \text, \bigl/\bigr, \frac,
+  \ge and \le to mathtext names. Equation (2) also uses \mathcal G.
+- Tables: total Word tables = 8 data tables; the equations are not tables.
   Check 3 counts the 8 data tables (those preceded by a "Table N:" caption).
   Table 5 keeps panels (a) and (b) in one Word table.
 - Fonts: Normal in the template was Palatino Linotype (serif) over a Calibri

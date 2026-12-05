@@ -40,7 +40,7 @@ import docx
 import latex2mathml.converter
 import mathml2omml
 from docx.enum.table import WD_TABLE_ALIGNMENT
-from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_TAB_ALIGNMENT
 from docx.opc.constants import RELATIONSHIP_TYPE as RT
 from docx.oxml import OxmlElement, parse_xml
 from docx.oxml.ns import qn
@@ -48,6 +48,8 @@ from docx.shared import Cm, Inches, Pt
 from lxml import etree
 
 import docx_tables
+import latex_to_omml
+import mathtext_equations
 
 # Headings keep their numbers ("1 Introduction", "3.2 ..."), as in the
 # LaTeX paper, because the text has 24 \ref to sections. Set to False to
@@ -109,9 +111,9 @@ STRUCTURE_MAP = [
     ("04_results.tex", "\\includegraphics[width=f\\linewidth]",
      "Width f x 16 cm; DOCX only: Figure 2 (calibration_states.png) at "
      "13 cm, Figure 5 (subgroup_slopes.png) at 16 cm (see FIGURE_WIDTH_CM)"),
-    ("03_data_protocol.tex", "equation PNG",
-     "DOCX: equations stay PNG (Latin Modern) until LibreOffice Math is "
-     "installed and the OMML test passes"),
+    ("03_data_protocol.tex", "equations (9 rows)",
+     "DOCX: mathtext STIX PNGs at 10 pt in tab-based paragraphs; OMML "
+     "rejected (see Equations in this file)"),
     ("04_results.tex", "decision_curve.png (Figure 3)",
      "DOCX and LaTeX: replotted by scripts/replot_decision_curve.py, y axis "
      "-0.05 to 0.15 (the -0.05 to 0.03 range of the request would hide "
@@ -123,8 +125,9 @@ STRUCTURE_MAP = [
 
 # Figure widths follow the LaTeX \linewidth fractions (of 16 cm), except
 # the wide three-panel Figure 2, whose labels are too small at 0.65.
-FIGURE_WIDTH_CM = {"calibration_states.png": 13.0,
+FIGURE_WIDTH_CM = {"calibration_states.png": 11.0,
                    "leakage_audit.png": 12.5,
+                   "reliability.png": 7.5,
                    "subgroup_slopes.png": 16.0}
 
 TITLE_MAP = {"Related work": "Literature review", "Data and protocol":
@@ -1532,7 +1535,7 @@ def build(refresh_crossref: bool) -> dict:
             add_algorithm(doc, man, ctx, d)
         elif b.kind == "equations":
             for e in d["eqs"]:
-                add_equation(doc, e)
+                add_equation(doc, e, man)
 
     # References ---------------------------------------------------------
     h = doc.add_paragraph("References", style="Heading 1")
@@ -1668,36 +1671,66 @@ def omml_equation(tex: str) -> str:
 
 # "omml": editable Word equations (Times New Roman 10 pt). "png": the LaTeX
 # render as an image. One value applies to all nine equations.
-EQUATION_FORMAT = "png"
+EQUATION_FORMAT = "stix"
+_OMML: list[str] | None = None
 
 
-def add_equation(doc, e) -> None:
-    png = render_equation(e["tex"], e["num"])
-    w, _ = png_size(png)
-    table = doc.add_table(rows=1, cols=2)
-    table.style = doc.styles["Table Grid"]
-    set_table_borders(table, top=0, bottom=0)
-    left, right = table.rows[0].cells
-    for cell in (left, right):
-        tcpr = cell._tc.get_or_add_tcPr()
-        va = OxmlElement("w:vAlign")
-        va.set(qn("w:val"), "center")
-        tcpr.append(va)
-    p = left.paragraphs[0]
-    p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    p.paragraph_format.space_before = Pt(3)
-    p.paragraph_format.space_after = Pt(3)
+def omml_for(e) -> str:
+    """OMML of equation e (1-based number), checked against the .tex row."""
+    global _OMML
+    if _OMML is None:
+        _OMML = latex_to_omml.omml_equations()
+    rows = latex_to_omml.equation_rows()
+
+    def key(x: str) -> str:
+        return re.sub(r"\\qquad|\\quad|\\,|&|,$|\s+", "", x)
+
+    if key(rows[e["num"] - 1]) != key(equation_latex(e["tex"])):
+        raise ConvertError(f"equation {e['num']} differs from its .tex row")
+    return _OMML[e["num"] - 1]
+
+
+def equation_paragraph(doc, man, num: int, centred: bool):
+    """Paragraph for one equation: [centre tab] equation, right tab, "(n)".
+    The number is text; the equation object is put before it."""
+    p = doc.add_paragraph()
+    pf = p.paragraph_format
+    pf.space_before = Pt(3)
+    pf.space_after = Pt(3)
+    pf.tab_stops.add_tab_stop(Cm(8), WD_TAB_ALIGNMENT.CENTER)
+    pf.tab_stops.add_tab_stop(Cm(16), WD_TAB_ALIGNMENT.RIGHT)
+    if centred:
+        p.add_run("\t")
+    num_run = p.add_run(f"\t({num})")
+    num_run.font.size = Pt(10)
+    man.add(f"({num})", f"equation ({num}) number")
+    return p, num_run
+
+
+def add_equation_omml(doc, e, man) -> None:
+    """Word equation (OMML) in the paragraph, before the number."""
+    _, num_run = equation_paragraph(doc, man, e["num"], centred=True)
+    num_run._r.addprevious(parse_xml(omml_for(e)))
+
+
+def add_equation_stix(doc, e, man) -> None:
+    """Mathtext STIX image at 10 pt, before the number. Images wider than
+    13.6 cm are left-aligned, so the number still fits on the right tab."""
+    png = mathtext_equations.equation_pngs()[e["num"] - 1]
+    width_px, _ = png_size(png)
+    width_cm = width_px / mathtext_equations.DPI * 2.54
+    p, num_run = equation_paragraph(doc, man, e["num"],
+                                    centred=width_cm <= 13.6)
+    run = p.add_run()
+    run.add_picture(str(png), width=Inches(width_px / mathtext_equations.DPI))
+    num_run._r.addprevious(run._r)
+
+
+def add_equation(doc, e, man) -> None:
     if EQUATION_FORMAT == "omml":
-        p._p.append(parse_xml(omml_equation(e["tex"])))
+        add_equation_omml(doc, e, man)
     else:
-        p.add_run().add_picture(str(png), width=Inches(w / 600))
-    p = right.paragraphs[0]
-    p.alignment = WD_ALIGN_PARAGRAPH.RIGHT
-    p.paragraph_format.space_after = Pt(0)
-    num = p.add_run(f"({e['num']})")
-    num.font.size = Pt(10)
-    set_widths(table, [8476, 596])
-    e["png"] = png
+        add_equation_stix(doc, e, man)
 
 
 # ---------------------------------------------------------------------------
@@ -1823,13 +1856,21 @@ def run_checks(info: dict, docx_path: Path = OUT_DOCX
         (int(s.get(qn("w:val"))) / 2 for _, t, _, _ in data_tables
          for s in t._tbl.iter(qn("w:sz"))), default=11)
     no_source = [n for n, _, cap, _ in data_tables if "Source:" not in cap]
+    omml_count = len(doc.element.body.findall(".//" + qn("m:oMath")))
+    if EQUATION_FORMAT == "omml":
+        eq_ok = eq_tables == 0 and omml_count == 9
+    else:
+        # equations are pictures in paragraphs (counted in check 5)
+        eq_ok = eq_tables == 0 and omml_count == 0
     check("3 tables",
           len(data_tables) == 8 and pictures_in_tables == 0 and not small
+          and eq_ok
           and not no_source
           and [n for n, *_ in data_tables] == list(range(1, 9)),
           f"data tables = {len(data_tables)} (numbers "
           f"{[n for n, *_ in data_tables]}); equation layout tables = "
-          f"{eq_tables}; total w:tbl = {len(doc.tables)}; pictures inside "
+          f"{eq_tables}; m:oMath objects = {omml_count}; total w:tbl = "
+          f"{len(doc.tables)}; pictures inside "
           f"data tables = {pictures_in_tables}; smallest font in data "
           f"tables = {min_size} pt; captions without 'Source:' = "
           f"{no_source}")
@@ -1862,13 +1903,18 @@ def run_checks(info: dict, docx_path: Path = OUT_DOCX
 
     # 5. Figures
     figs = []
+    eq_pics = 0
     for k, it in enumerate(items):
         if isinstance(it, Table):
             continue
         if it._p.findall(".//" + qn("w:drawing")):
-            nxt = items[k + 1]
-            figs.append(getattr(nxt, "text", "")[:12])
-    fig_ok = (len(figs) == 6
+            nxt_text = getattr(items[k + 1], "text", "")
+            if nxt_text.startswith("Figure "):
+                figs.append(nxt_text[:12])
+            else:
+                eq_pics += 1
+    fig_ok = (len(figs) == 6 and eq_pics == (9 if EQUATION_FORMAT == "stix"
+                                             else 0)
               and all(f.startswith(f"Figure {n}:")
                       for n, f in enumerate(figs, 1)))
     check("5 figures", fig_ok,
@@ -2193,13 +2239,23 @@ MANUAL_NOTES = """## Open items and deviations (need the author)
   uses "Table 1." and "Figure 1." (full stop). The build follows the
   guidelines (colon). Both table and figure captions end with
   "Source: Authors." (full stop after Authors in both, for consistency).
-- Equations: the guidelines prefer equations made with the Word equation
-  editor (Times New Roman 10). As requested, the build uses PNG images
-  (600 dpi, Latin Modern) in 2x1 tables. The paper has nine numbered
-  equations in four align blocks, so there are nine equation tables, numbered
-  (1) to (9) as in the LaTeX paper, not four. An editor may ask for editable
-  equations.
-- Tables: total Word tables = 8 data tables + 9 equation layout tables.
+- Equations: the guidelines prefer Word equations. The build tried Word
+  OMML (scripts/latex_to_omml.py, pandoc 3.1.3, Times New Roman 10 pt) and
+  checked it against the LaTeX render with LibreOffice 24.2.7 at 200 dpi.
+  The OMML was rejected under the all-or-nothing rule, so no OMML is in the
+  DOCX (m:oMath = 0). What the render showed: the absolute-value bars of
+  equation (1) came out as the glyph "v", the script G of equation (2)
+  came out as a missing-glyph box, and multi-letter names such as ECE, GECE,
+  TP and NB were spaced out as single italic letters. These are LibreOffice
+  results. Word may differ, but Word was not available to test.
+  The nine equations are therefore PNG images rendered with matplotlib
+  mathtext, fontset "stix" (a Times-compatible font), at 10 pt, 600 dpi
+  (scripts/mathtext_equations.py). Each image sits in a paragraph with a
+  centre tab, then a right tab and the number (n) as text. Images wider
+  than 13.6 cm are left-aligned so that the number still fits. The mathtext
+  translation keeps the symbols; it maps \\text, \\bigl/\\bigr, \\frac,
+  \\ge and \\le to mathtext names. Equation (2) also uses \\mathcal G.
+- Tables: total Word tables = 8 data tables; the equations are not tables.
   Check 3 counts the 8 data tables (those preceded by a "Table N:" caption).
   Table 5 keeps panels (a) and (b) in one Word table.
 - Fonts: Normal in the template was Palatino Linotype (serif) over a Calibri

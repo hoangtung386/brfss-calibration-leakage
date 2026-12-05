@@ -24,7 +24,7 @@ The document class is `article` (11 pt), for review. The Springer Nature templat
 
 ## Figures
 
-`figures/decision_curve.png` is 900 x 600 px at 150 dpi. It is placed at 0.5 of the line width, about 280 dpi in print. A 300 dpi redraw was attempted through `src/diabetes/reporting/figures.py` but the process was killed before it finished (likely memory on the prediction files), so the 150 dpi file is kept.
+`figures/decision_curve.png` (Figure 3) is 1800 x 1020 px at 300 dpi, placed at 0.72 of the line width. It is redrawn by `scripts/replot_decision_curve.py`, not by the main pipeline: the y axis runs from -0.05 to 0.15, because the selected states reach 0.145. `build_figures` in `src/diabetes/reporting/figures.py` writes the same file again with the old, wider y axis, so run the replot script after it. The replot reads the same predictions and does not change any number.
 
 ## Status
 
