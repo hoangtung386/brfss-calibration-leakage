@@ -31,3 +31,8 @@ src = ["src", "tests", "scripts"]
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "N", "UP", "B"]
 ignore = ["N803", "N806"]
+
+[dependency-groups]
+dev = [
+    "python-docx==1.2.0",
+]

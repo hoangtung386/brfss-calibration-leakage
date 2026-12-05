@@ -1,0 +1,5617 @@
+{
+ "Ambroise2002": {
+  "error": null,
+  "how": "doi",
+  "record": {
+   "DOI": "10.1073/pnas.102102699",
+   "author": [
+    {
+     "affiliation": [
+      {
+       "name": "Laboratoire Heudiasyc, Unité Mixte de Recherche/Centre National de la Recherche Scientifique 6599, 60200 Compiègne, France; and Department of Mathematics, University of Queensland, Brisbane 4072, Australia"
+      }
+     ],
+     "family": "Ambroise",
+     "given": "Christophe",
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ],
+     "sequence": "first"
+    },
+    {
+     "affiliation": [
+      {
+       "name": "Laboratoire Heudiasyc, Unité Mixte de Recherche/Centre National de la Recherche Scientifique 6599, 60200 Compiègne, France; and Department of Mathematics, University of Queensland, Brisbane 4072, Australia"
+      }
+     ],
+     "family": "McLachlan",
+     "given": "Geoffrey J.",
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ],
+     "sequence": "additional"
+    }
+   ],
+   "container-title": [
+    "Proceedings of the National Academy of Sciences"
+   ],
+   "issue": "10",
+   "issued": {
+    "date-parts": [
+     [
+      2002,
+      4,
+      30
+     ]
+    ]
+   },
+   "page": "6562-6566",
+   "subtitle": [],
+   "title": [
+    "Selection bias in gene extraction on the basis of microarray gene-expression data"
+   ],
+   "type": "journal-article",
+   "volume": "99"
+  }
+ },
+ "Efron1997": {
+  "error": null,
+  "how": "doi",
+  "record": {
+   "DOI": "10.1080/01621459.1997.10474007",
+   "author": [
+    {
+     "affiliation": [
+      {
+       "name": "Stanford University",
+       "place": [
+        "USA"
+       ]
+      }
+     ],
+     "family": "Efron",
+     "given": "Bradley",
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ],
+     "sequence": "first"
+    },
+    {
+     "affiliation": [
+      {
+       "name": "University of Toronto",
+       "place": [
+        "Canada"
+       ]
+      }
+     ],
+     "family": "Tibshirani",
+     "given": "Robert",
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ],
+     "sequence": "additional"
+    }
+   ],
+   "container-title": [
+    "Journal of the American Statistical Association"
+   ],
+   "issue": "438",
+   "issued": {
+    "date-parts": [
+     [
+      1997,
+      6
+     ]
+    ]
+   },
+   "page": "548-560",
+   "subtitle": [],
+   "title": [
+    "Improvements on Cross-Validation: The 632+ Bootstrap Method"
+   ],
+   "type": "journal-article",
+   "volume": "92"
+  }
+ },
+ "Guo2017": {
+  "candidates": [],
+  "error": "HTTP Error 429: Too Many Requests",
+  "how": "search"
+ },
+ "Hand2006": {
+  "error": null,
+  "how": "doi",
+  "record": {
+   "DOI": "10.1214/088342306000000060",
+   "author": [
+    {
+     "affiliation": [],
+     "family": "Hand",
+     "given": "David J.",
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ],
+     "sequence": "first"
+    }
+   ],
+   "container-title": [
+    "Statistical Science"
+   ],
+   "issue": "1",
+   "issued": {
+    "date-parts": [
+     [
+      2006,
+      2,
+      1
+     ]
+    ]
+   },
+   "page": "1-14",
+   "subtitle": [],
+   "title": [
+    "Classifier Technology and the Illusion of Progress"
+   ],
+   "type": "journal-article",
+   "volume": "21"
+  }
+ },
+ "HebertJohnson2017": {
+  "candidates": [
+   {
+    "DOI": "10.1117/12.2322095",
+    "author": [
+     {
+      "affiliation": [],
+      "family": "Johnson",
+      "given": "William R.",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "first"
+     }
+    ],
+    "container-title": [
+     "Earth Observing Systems XXIII"
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2018,
+       9,
+       18
+      ]
+     ]
+    },
+    "page": "6",
+    "title": [
+     "ECOSTRESS end-to-end radiometric pre-flight calibration and validation (Conference Presentation)"
+    ],
+    "type": "proceedings-article"
+   },
+   {
+    "DOI": "10.1061/(asce)em.1943-7889.0001397",
+    "article-number": "04018022",
+    "author": [
+     {
+      "affiliation": [
+       {
+        "name": "Graduate Research Assistant, Sonny Astani Dept. of Civil and Environmental Engineering, Univ. of Southern California, 3620 S. Vermont Ave., KAP210, Los Angeles, CA 90089."
+       }
+      ],
+      "family": "De",
+      "given": "Subhayan",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "first"
+     },
+     {
+      "affiliation": [
+       {
+        "name": "Professor, Sonny Astani Dept. of Civil and Environmental Engineering, Univ. of Southern California, 3620 S. Vermont Ave., KAP210, Los Angeles, CA 90089 (corresponding author)."
+       }
+      ],
+      "family": "Johnson",
+      "given": "Erik A.",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "affiliation": [
+       {
+        "name": "Associate Professor, Dept. of Civil and Environmental Engineering, Clarkson Univ., 8 Clarkson Ave., P.O. Box 5710, Potsdam, NY 13699."
+       }
+      ],
+      "family": "Wojtkiewicz",
+      "given": "Steven F.",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "affiliation": [
+       {
+        "name": "Formerly, Postdoctoral Fellow, Sonny Astani Dept. of Civil and Environmental Engineering, Univ. of Southern California, 3620 S. Vermont Ave., KAP210, Los Angeles, CA 90089; presently, Research Scientist, Materials Science and Technology Division, United States Naval Research Laboratory, 4555 Overlook Ave. SW, Washington, DC 20375."
+       }
+      ],
+      "family": "Brewick",
+      "given": "Patrick T.",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     }
+    ],
+    "container-title": [
+     "Journal of Engineering Mechanics"
+    ],
+    "issue": "5",
+    "issued": {
+     "date-parts": [
+      [
+       2018,
+       5
+      ]
+     ]
+    },
+    "title": [
+     "Computationally Efficient Bayesian Model Selection for Locally Nonlinear Structural Dynamic Systems"
+    ],
+    "type": "journal-article",
+    "volume": "144"
+   },
+   {
+    "DOI": "10.2174/1871520617666171113152225",
+    "author": [
+     {
+      "affiliation": [
+       {
+        "name": "The James Buchanan Brady Urological Institute and Department of Urology, Johns Hopkins Hospital, Baltimore, 21287 MD, United States"
+       }
+      ],
+      "family": "Johnson",
+      "given": "Michael H.",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "first"
+     },
+     {
+      "affiliation": [
+       {
+        "name": "The James Buchanan Brady Urological Institute and Department of Urology, Johns Hopkins Hospital, Baltimore, 21287 MD, United States"
+       }
+      ],
+      "family": "Allaf",
+      "given": "Mohamad E.",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "affiliation": [
+       {
+        "name": "The James Buchanan Brady Urological Institute and Department of Urology, Johns Hopkins Hospital, Baltimore, 21287 MD, United States"
+       }
+      ],
+      "family": "Pierorazio",
+      "given": "Phillip M.",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     }
+    ],
+    "container-title": [
+     "Anti-Cancer Agents in Medicinal Chemistry"
+    ],
+    "issue": "7",
+    "issued": {
+     "date-parts": [
+      [
+       2018,
+       11,
+       30
+      ]
+     ]
+    },
+    "page": "931-939",
+    "title": [
+     "Selecting Patients with Small Renal Masses for Active Surveillance"
+    ],
+    "type": "journal-article",
+    "volume": "18"
+   }
+  ],
+  "error": null,
+  "how": "search"
+ },
+ "Kapoor2022": {
+  "error": "HTTP Error 404: Not Found",
+  "how": "doi",
+  "record": {}
+ },
+ "Kaufman2012": {
+  "error": null,
+  "how": "doi",
+  "record": {
+   "DOI": "10.1145/2382577.2382579",
+   "author": [
+    {
+     "affiliation": [
+      {
+       "name": "Tel Aviv University, Israel"
+      }
+     ],
+     "family": "Kaufman",
+     "given": "Shachar",
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ],
+     "sequence": "first"
+    },
+    {
+     "affiliation": [
+      {
+       "name": "Tel Aviv University, Israel"
+      }
+     ],
+     "family": "Rosset",
+     "given": "Saharon",
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ],
+     "sequence": "additional"
+    },
+    {
+     "affiliation": [
+      {
+       "name": "m6d"
+      }
+     ],
+     "family": "Perlich",
+     "given": "Claudia",
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ],
+     "sequence": "additional"
+    },
+    {
+     "affiliation": [
+      {
+       "name": "m6d"
+      }
+     ],
+     "family": "Stitelman",
+     "given": "Ori",
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ],
+     "sequence": "additional"
+    }
+   ],
+   "container-title": [
+    "ACM Transactions on Knowledge Discovery from Data"
+   ],
+   "issue": "4",
+   "issued": {
+    "date-parts": [
+     [
+      2012,
+      12
+     ]
+    ]
+   },
+   "page": "1-21",
+   "subtitle": [
+    "Formulation, detection, and avoidance"
+   ],
+   "title": [
+    "Leakage in data mining"
+   ],
+   "type": "journal-article",
+   "volume": "6"
+  }
+ },
+ "Kumar2019": {
+  "candidates": [
+   {
+    "DOI": "10.1007/s12647-019-00327-7",
+    "author": [
+     {
+      "affiliation": [],
+      "family": "Moona",
+      "given": "Girija",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "first"
+     },
+     {
+      "affiliation": [],
+      "family": "Kumar",
+      "given": "Vinod",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "affiliation": [],
+      "family": "Jewariya",
+      "given": "Mukesh",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "affiliation": [],
+      "family": "Sharma",
+      "given": "Rina",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "affiliation": [],
+      "family": "Kumar",
+      "given": "Harish",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     }
+    ],
+    "container-title": [
+     "MAPAN"
+    ],
+    "issue": "3",
+    "issued": {
+     "date-parts": [
+      [
+       2019,
+       6,
+       10
+      ]
+     ]
+    },
+    "page": "325-331",
+    "title": [
+     "Measurement Uncertainty Evaluation Using Monte Carlo Simulation for Newly Established Line Scale Calibration Facility at CSIR-NPLI"
+    ],
+    "type": "journal-article",
+    "volume": "34"
+   },
+   {
+    "DOI": "10.1145/3314221.3314622",
+    "author": [
+     {
+      "affiliation": [
+       {
+        "name": "Chalmers University of Technology, Sweden"
+       }
+      ],
+      "family": "Lööw",
+      "given": "Andreas",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "first"
+     },
+     {
+      "affiliation": [
+       {
+        "name": "DeepMind, UK"
+       }
+      ],
+      "family": "Kumar",
+      "given": "Ramana",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "affiliation": [
+       {
+        "name": "Carnegie Mellon University, USA"
+       }
+      ],
+      "family": "Tan",
+      "given": "Yong Kiam",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "affiliation": [
+       {
+        "name": "Chalmers University of Technology, Sweden"
+       }
+      ],
+      "family": "Myreen",
+      "given": "Magnus O.",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "affiliation": [
+       {
+        "name": "Data61 at CSIRO, Australia / Australian National University, Australia"
+       }
+      ],
+      "family": "Norrish",
+      "given": "Michael",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "affiliation": [
+       {
+        "name": "Chalmers University of Technology, Sweden"
+       }
+      ],
+      "family": "Abrahamsson",
+      "given": "Oskar",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "affiliation": [
+       {
+        "name": "ARM, UK"
+       }
+      ],
+      "family": "Fox",
+      "given": "Anthony",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     }
+    ],
+    "container-title": [
+     "Proceedings of the 40th ACM SIGPLAN Conference on Programming Language Design and Implementation"
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2019,
+       6,
+       8
+      ]
+     ]
+    },
+    "page": "1041-1053",
+    "title": [
+     "Verified compilation on a verified processor"
+    ],
+    "type": "proceedings-article"
+   },
+   {
+    "DOI": "10.1007/s12647-019-00333-9",
+    "author": [
+     {
+      "affiliation": [],
+      "family": "Rab",
+      "given": "Shanay",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "first"
+     },
+     {
+      "affiliation": [],
+      "family": "Yadav",
+      "given": "Sanjay",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "affiliation": [],
+      "family": "Zafer",
+      "given": "Afaqul",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "affiliation": [],
+      "family": "Haleem",
+      "given": "Abid",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "affiliation": [],
+      "family": "Dubey",
+      "given": "P. K.",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "affiliation": [],
+      "family": "Singh",
+      "given": "Jasveer",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "affiliation": [],
+      "family": "Kumar",
+      "given": "Rahul",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "affiliation": [],
+      "family": "Sharma",
+      "given": "Raman",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "affiliation": [],
+      "family": "Kumar",
+      "given": "Lalit",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     }
+    ],
+    "container-title": [
+     "MAPAN"
+    ],
+    "issue": "3",
+    "issued": {
+     "date-parts": [
+      [
+       2019,
+       7,
+       31
+      ]
+     ]
+    },
+    "page": "305-315",
+    "title": [
+     "Comparison of Monte Carlo Simulation, Least Square Fitting and Calibration Factor Methods for the Evaluation of Measurement Uncertainty Using Direct Pressure Indicating Devices"
+    ],
+    "type": "journal-article",
+    "volume": "34"
+   }
+  ],
+  "error": null,
+  "how": "search"
+ },
+ "Majcherek2025": {
+  "error": null,
+  "how": "doi",
+  "record": {
+   "DOI": "10.1371/journal.pone.0328655",
+   "author": [
+    {
+     "ORCID": "https://orcid.org/0000-0003-4352-5643",
+     "affiliation": [],
+     "authenticated-orcid": true,
+     "family": "Majcherek",
+     "given": "Dawid",
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ],
+     "sequence": "first"
+    },
+    {
+     "affiliation": [],
+     "family": "Ciesielski",
+     "given": "Antoni",
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ],
+     "sequence": "additional"
+    },
+    {
+     "affiliation": [],
+     "family": "Sobczak",
+     "given": "Paweł",
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ],
+     "sequence": "additional"
+    }
+   ],
+   "container-title": [
+    "PLOS One"
+   ],
+   "issue": "9",
+   "issued": {
+    "date-parts": [
+     [
+      2025,
+      9,
+      3
+     ]
+    ]
+   },
+   "page": "e0328655",
+   "subtitle": [],
+   "title": [
+    "AI-driven analysis of diabetes risk determinants in U.S. adults: Exploring disease prevalence and health factors"
+   ],
+   "type": "journal-article",
+   "volume": "20"
+  }
+ },
+ "NiculescuMizil2005": {
+  "error": null,
+  "how": "doi",
+  "record": {
+   "DOI": "10.1145/1102351.1102430",
+   "author": [
+    {
+     "affiliation": [],
+     "family": "Niculescu-Mizil",
+     "given": "Alexandru",
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ],
+     "sequence": "first"
+    },
+    {
+     "affiliation": [],
+     "family": "Caruana",
+     "given": "Rich",
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ],
+     "sequence": "additional"
+    }
+   ],
+   "container-title": [
+    "Proceedings of the 22nd international conference on Machine learning  - ICML '05"
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      2005
+     ]
+    ]
+   },
+   "page": "625-632",
+   "subtitle": [],
+   "title": [
+    "Predicting good probabilities with supervised learning"
+   ],
+   "type": "proceedings-article"
+  }
+ },
+ "Nixon2019": {
+  "error": "HTTP Error 404: Not Found",
+  "how": "doi",
+  "record": {}
+ },
+ "Pfohl2021": {
+  "error": null,
+  "how": "doi",
+  "record": {
+   "DOI": "10.1016/j.jbi.2020.103621",
+   "article-number": "103621",
+   "author": [
+    {
+     "affiliation": [],
+     "family": "Pfohl",
+     "given": "Stephen R.",
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ],
+     "sequence": "first"
+    },
+    {
+     "affiliation": [],
+     "family": "Foryciarz",
+     "given": "Agata",
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ],
+     "sequence": "additional"
+    },
+    {
+     "affiliation": [],
+     "family": "Shah",
+     "given": "Nigam H.",
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ],
+     "sequence": "additional"
+    }
+   ],
+   "container-title": [
+    "Journal of Biomedical Informatics"
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      2021,
+      1
+     ]
+    ]
+   },
+   "page": "103621",
+   "subtitle": [],
+   "title": [
+    "An empirical characterization of fair machine learning for clinical risk prediction"
+   ],
+   "type": "journal-article",
+   "volume": "113"
+  }
+ },
+ "Roelofs2022": {
+  "candidates": [
+   {
+    "DOI": "10.1007/978-3-319-55065-7_1046",
+    "author": [
+     {
+      "affiliation": [],
+      "family": "Roelofs",
+      "given": "Sanne",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "first"
+     },
+     {
+      "affiliation": [],
+      "family": "van der Staay",
+      "given": "Franz Josef",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     }
+    ],
+    "container-title": [
+     "Encyclopedia of Animal Cognition and Behavior"
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2022
+      ]
+     ]
+    },
+    "page": "3760-3766",
+    "title": [
+     "Judgment Bias"
+    ],
+    "type": "book-chapter"
+   },
+   {
+    "DOI": "10.52202/068431-0535",
+    "author": [
+     {
+      "affiliation": [],
+      "family": "Fridovich-Keil",
+      "given": "Sara",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "first"
+     },
+     {
+      "affiliation": [],
+      "family": "Lopes",
+      "given": "Raphael Gontijo",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "affiliation": [],
+      "family": "Roelofs",
+      "given": "Rebecca",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     }
+    ],
+    "container-title": [
+     "Advances in Neural Information Processing Systems 35"
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2022
+      ]
+     ]
+    },
+    "page": "7368-7382",
+    "title": [
+     "Spectral Bias in Practice: The Role of Function Frequency in Generalization"
+    ],
+    "type": "proceedings-article"
+   },
+   {
+    "DOI": "10.3847/2041-8213/ac6584",
+    "author": [
+     {
+      "ORCID": "https://orcid.org/0000-0002-3351-760X",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Broderick",
+      "given": "Avery E.",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "first"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0003-2492-1966",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Gold",
+      "given": "Roman",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-3586-6424",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Georgiev",
+      "given": "Boris",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-5278-9221",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Pesce",
+      "given": "Dominic W.",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0003-3826-5648",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Tiede",
+      "given": "Paul",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0003-1361-5699",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Ni",
+      "given": "Chunchong",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0003-1364-3761",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Moriyama",
+      "given": "Kotaro",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-9475-4254",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Akiyama",
+      "given": "Kazunori",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-9371-1033",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Alberdi",
+      "given": "Antxon",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "affiliation": [],
+      "family": "Alef",
+      "given": "Walter",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0001-6993-1696",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Algaba",
+      "given": "Juan Carlos",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0003-3457-7660",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Anantua",
+      "given": "Richard",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0001-6988-8763",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Asada",
+      "given": "Keiichi",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-2200-5393",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Azulay",
+      "given": "Rebecca",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-7722-8412",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Bach",
+      "given": "Uwe",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0003-3090-3975",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Baczko",
+      "given": "Anne-Kathrin",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "affiliation": [],
+      "family": "Ball",
+      "given": "David",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0003-0476-6647",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Baloković",
+      "given": "Mislav",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-9290-0764",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Barrett",
+      "given": "John",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-5518-2812",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Bauböck",
+      "given": "Michi",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-5108-6823",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Benson",
+      "given": "Bradford A.",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "affiliation": [],
+      "family": "Bintley",
+      "given": "Dan",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-9030-642X",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Blackburn",
+      "given": "Lindy",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-5929-5857",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Blundell",
+      "given": "Raymond",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0003-0077-4367",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Bouman",
+      "given": "Katherine L.",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0003-4056-9982",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Bower",
+      "given": "Geoffrey C.",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-6530-5783",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Boyce",
+      "given": "Hope",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "affiliation": [],
+      "family": "Bremer",
+      "given": "Michael",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-2322-0749",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Brinkerink",
+      "given": "Christiaan D.",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-2556-0894",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Brissenden",
+      "given": "Roger",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0001-9240-6734",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Britzen",
+      "given": "Silke",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0001-9151-6683",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Broguiere",
+      "given": "Dominique",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0003-1151-3971",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Bronzwaer",
+      "given": "Thomas",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0001-6169-1894",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Bustamante",
+      "given": "Sandra",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0003-1157-4109",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Byun",
+      "given": "Do-Young",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-2044-7665",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Carlstrom",
+      "given": "John E.",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-4767-9925",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Ceccobello",
+      "given": "Chiara",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0003-2966-6220",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Chael",
+      "given": "Andrew",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0001-6337-6126",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Chan",
+      "given": "Chi-kwan",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-2825-3590",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Chatterjee",
+      "given": "Koushik",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-2878-1502",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Chatterjee",
+      "given": "Shami",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0001-6573-3318",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Chen",
+      "given": "Ming-Tang",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0001-5650-6770",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Chen 陈",
+      "given": "Yongjun 永军",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0003-4407-9868",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Cheng",
+      "given": "Xiaopeng",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0001-6083-7521",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Cho",
+      "given": "Ilje",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0001-6820-9941",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Christian",
+      "given": "Pierre",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0003-2886-2377",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Conroy",
+      "given": "Nicholas S.",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0003-2448-9181",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Conway",
+      "given": "John E.",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-4049-1882",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Cordes",
+      "given": "James M.",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0001-9000-5013",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Crawford",
+      "given": "Thomas M.",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-2079-3189",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Crew",
+      "given": "Geoffrey B.",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-3945-6342",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Cruz-Osorio",
+      "given": "Alejandro",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0001-6311-4345",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Cui 崔",
+      "given": "Yuzhu 玉竹",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-2685-2434",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Davelaar",
+      "given": "Jordy",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-9945-682X",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "De Laurentis",
+      "given": "Mariafelicia",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0003-1027-5043",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Deane",
+      "given": "Roger",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0003-1269-9667",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Dempsey",
+      "given": "Jessica",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0003-3922-4055",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Desvignes",
+      "given": "Gregory",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0003-3903-0373",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Dexter",
+      "given": "Jason",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0001-6765-877X",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Dhruv",
+      "given": "Vedant",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-9031-0904",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Doeleman",
+      "given": "Sheperd S.",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-3769-1314",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Dougal",
+      "given": "Sean",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0001-6010-6200",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Dzib",
+      "given": "Sergio A.",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0001-6196-4135",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Eatough",
+      "given": "Ralph P.",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-2791-5011",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Emami",
+      "given": "Razieh",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-2526-6724",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Falcke",
+      "given": "Heino",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0003-4914-5625",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Farah",
+      "given": "Joseph",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-7128-9345",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Fish",
+      "given": "Vincent L.",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-9036-2747",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Fomalont",
+      "given": "Ed",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-9797-0972",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Ford",
+      "given": "H. Alyson",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-5222-1361",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Fraga-Encinas",
+      "given": "Raquel",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "affiliation": [],
+      "family": "Freeman",
+      "given": "William T.",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-8010-8454",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Friberg",
+      "given": "Per",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-1827-1656",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Fromm",
+      "given": "Christian M.",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-8773-4933",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Fuentes",
+      "given": "Antonio",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-6429-3872",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Galison",
+      "given": "Peter",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0001-7451-8935",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Gammie",
+      "given": "Charles F.",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-6584-7443",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "García",
+      "given": "Roberto",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-0115-4605",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Gentaz",
+      "given": "Olivier",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-2542-7743",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Goddi",
+      "given": "Ciriaco",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0001-9395-1670",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Gómez-Ruiz",
+      "given": "Arturo I.",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0003-4190-7613",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Gómez",
+      "given": "José L.",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-4455-6946",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Gu 顾",
+      "given": "Minfeng 敏峰",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0003-0685-3621",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Gurwell",
+      "given": "Mark",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0001-6906-772X",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Hada",
+      "given": "Kazuhiro",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0001-6803-2138",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Haggard",
+      "given": "Daryl",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "affiliation": [],
+      "family": "Haworth",
+      "given": "Kari",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-4114-4583",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Hecht",
+      "given": "Michael H.",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0003-1918-6098",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Hesper",
+      "given": "Ronald",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-7671-0047",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Heumann",
+      "given": "Dirk",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0001-6947-5846",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Ho 何",
+      "given": "Luis C. 子山",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-3412-4306",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Ho",
+      "given": "Paul",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0003-4058-9000",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Honma",
+      "given": "Mareki",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0001-5641-3953",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Huang 黄",
+      "given": "Chih-Wei L. 磊",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-1923-227X",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Huang",
+      "given": "Lei",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "affiliation": [],
+      "family": "Hughes",
+      "given": "David H.",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-2462-1448",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Ikeda",
+      "given": "Shiro",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-3443-2472",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Impellizzeri",
+      "given": "C. M. Violette",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "affiliation": [],
+      "family": "Inoue",
+      "given": "Makoto",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-5297-921X",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Issaoun",
+      "given": "Sara",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0001-5160-4486",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "James",
+      "given": "David J.",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-1578-6582",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Jannuzi",
+      "given": "Buell T.",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0001-8685-6544",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Janssen",
+      "given": "Michael",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0003-2847-1712",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Jeter",
+      "given": "Britton",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0001-7369-3539",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Jiang 江",
+      "given": "Wu 悟",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-2662-3754",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Jiménez-Rosales",
+      "given": "Alejandra",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-4120-3029",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Johnson",
+      "given": "Michael D.",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0001-6158-1708",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Jorstad",
+      "given": "Svetlana",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-2514-5965",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Joshi",
+      "given": "Abhishek V.",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0001-7003-8643",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Jung",
+      "given": "Taehyun",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0001-7387-9333",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Karami",
+      "given": "Mansour",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-5307-2919",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Karuppusamy",
+      "given": "Ramesh",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0001-8527-0496",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Kawashima",
+      "given": "Tomohisa",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-3490-146X",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Keating",
+      "given": "Garrett K.",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-6156-5617",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Kettenis",
+      "given": "Mark",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-7038-2118",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Kim",
+      "given": "Dong-Jin",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0001-8229-7183",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Kim",
+      "given": "Jae-Young",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-1229-0426",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Kim",
+      "given": "Jongsoo",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-4274-9373",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Kim",
+      "given": "Junhan",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-2709-7338",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Kino",
+      "given": "Motoki",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-7029-6658",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Koay",
+      "given": "Jun Yi",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0001-7386-7439",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Kocherlakota",
+      "given": "Prashant",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "affiliation": [],
+      "family": "Kofuji",
+      "given": "Yutaro",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0003-2777-5861",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Koch",
+      "given": "Patrick M.",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-3723-3372",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Koyama",
+      "given": "Shoko",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-4908-4925",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Kramer",
+      "given": "Carsten",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-4175-2271",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Kramer",
+      "given": "Michael",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-4892-9586",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Krichbaum",
+      "given": "Thomas P.",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0001-6211-5581",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Kuo",
+      "given": "Cheng-Yu",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-8116-9427",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Bella",
+      "given": "Noemi La",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0003-3234-7247",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Lauer",
+      "given": "Tod R.",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-3350-5588",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Lee",
+      "given": "Daeyoung",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-6269-594X",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Lee",
+      "given": "Sang-Sung",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-8802-8256",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Leung",
+      "given": "Po Kin",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0001-7307-632X",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Levis",
+      "given": "Aviad",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0003-0355-6437",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Li 李",
+      "given": "Zhiyuan 志远",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0001-7361-2460",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Lico",
+      "given": "Rocco",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-6100-4772",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Lindahl",
+      "given": "Greg",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-3669-0715",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Lindqvist",
+      "given": "Michael",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0001-6088-3819",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Lisakov",
+      "given": "Mikhail",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-7615-7499",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Liu 刘",
+      "given": "Jun 俊",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-2953-7376",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Liu",
+      "given": "Kuo",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0003-0995-5201",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Liuzzo",
+      "given": "Elisabetta",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0003-1869-2503",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Lo",
+      "given": "Wen-Ping",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0003-1622-1484",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Lobanov",
+      "given": "Andrei P.",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-5635-3345",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Loinard",
+      "given": "Laurent",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0003-4062-4654",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Lonsdale",
+      "given": "Colin J.",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-7692-7967",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Lu 路",
+      "given": "Ru-Sen 如森",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-7077-7195",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Mao 毛",
+      "given": "Jirong 基荣",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-5523-7588",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Marchili",
+      "given": "Nicola",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0001-9564-0876",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Markoff",
+      "given": "Sera",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-2367-1080",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Marrone",
+      "given": "Daniel P.",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0001-7396-3332",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Marscher",
+      "given": "Alan P.",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0003-3708-9611",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Martí-Vidal",
+      "given": "Iván",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-2127-7880",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Matsushita",
+      "given": "Satoki",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-3728-8082",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Matthews",
+      "given": "Lynn D.",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0001-6459-0669",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Menten",
+      "given": "Karl M.",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-7618-6556",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Michalik",
+      "given": "Daniel",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-7210-6264",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Mizuno",
+      "given": "Izumi",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-8131-6730",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Mizuno",
+      "given": "Yosuke",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-3882-4414",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Moran",
+      "given": "James M.",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-4661-6332",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Moscibrodzka",
+      "given": "Monika",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-2739-2994",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Müller",
+      "given": "Cornelia",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0003-0329-6874",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Mus",
+      "given": "Alejandro",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0003-1984-189X",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Musoke",
+      "given": "Gibwa",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0003-3025-9497",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Myserlis",
+      "given": "Ioannis",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0001-9479-9957",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Nadolski",
+      "given": "Andrew",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0003-0292-3645",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Nagai",
+      "given": "Hiroshi",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0001-6920-662X",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Nagar",
+      "given": "Neil M.",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0001-6081-2420",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Nakamura",
+      "given": "Masanori",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-1919-2730",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Narayan",
+      "given": "Ramesh",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-4723-6569",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Narayanan",
+      "given": "Gopal",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0001-8242-4373",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Natarajan",
+      "given": "Iniyan",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "affiliation": [],
+      "family": "Nathanail",
+      "given": "Antonios",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "affiliation": [],
+      "family": "Fuentes",
+      "given": "Santiago Navarro",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-8247-786X",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Neilsen",
+      "given": "Joey",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-7176-4046",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Neri",
+      "given": "Roberto",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-4151-3860",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Noutsos",
+      "given": "Aristeidis",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0001-6923-1315",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Nowak",
+      "given": "Michael A.",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-4991-9638",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Oh",
+      "given": "Junghwan",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0003-3779-2016",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Okino",
+      "given": "Hiroki",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0001-6833-7580",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Olivares",
+      "given": "Héctor",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-2863-676X",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Ortiz-León",
+      "given": "Gisela N.",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0003-4046-2923",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Oyama",
+      "given": "Tomoaki",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-7179-3816",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Palumbo",
+      "given": "Daniel C. M.",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0001-6757-3098",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Paraschos",
+      "given": "Georgios Filippos",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0001-6558-9053",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Park",
+      "given": "Jongho",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-6327-3423",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Parsons",
+      "given": "Harriet",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-6021-9421",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Patel",
+      "given": "Nimesh",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0003-2155-9578",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Pen",
+      "given": "Ue-Li",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "affiliation": [],
+      "family": "Piétu",
+      "given": "Vincent",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0001-6765-9609",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Plambeck",
+      "given": "Richard",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "affiliation": [],
+      "family": "PopStefanija",
+      "given": "Aleksandar",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-4584-2557",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Porth",
+      "given": "Oliver",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-6579-8311",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Pötzl",
+      "given": "Felix M.",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-0393-7734",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Prather",
+      "given": "Ben",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-4146-0113",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Preciado-López",
+      "given": "Jorge A.",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0001-9270-8812",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Pu",
+      "given": "Hung-Yi",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-9248-086X",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Ramakrishnan",
+      "given": "Venkatessh",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-1407-7944",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Rao",
+      "given": "Ramprasad",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-6529-202X",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Rawlings",
+      "given": "Mark G.",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-5779-4767",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Raymond",
+      "given": "Alexander W.",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-1330-7103",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Rezzolla",
+      "given": "Luciano",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0001-5287-0452",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Ricarte",
+      "given": "Angelo",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-7301-3908",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Ripperda",
+      "given": "Bart",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0001-5461-3687",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Roelofs",
+      "given": "Freek",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0003-1941-7458",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Rogers",
+      "given": "Alan",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0001-9503-4892",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Ros",
+      "given": "Eduardo",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0001-6301-9073",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Romero-Cañizales",
+      "given": "Cristina",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-8280-9238",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Roshanineshat",
+      "given": "Arash",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "affiliation": [],
+      "family": "Rottmann",
+      "given": "Helge",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-1931-0135",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Roy",
+      "given": "Alan L.",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-0965-5463",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Ruiz",
+      "given": "Ignacio",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0001-7278-9707",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Ruszczyk",
+      "given": "Chet",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0003-4146-9043",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Rygl",
+      "given": "Kazi L. J.",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-8042-5951",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Sánchez",
+      "given": "Salvador",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-7344-9920",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Sánchez-Argüelles",
+      "given": "David",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0003-0981-9664",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Sánchez-Portal",
+      "given": "Miguel",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0001-5946-9960",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Sasada",
+      "given": "Mahito",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0003-0433-3585",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Satapathy",
+      "given": "Kaushik",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0001-6214-1085",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Savolainen",
+      "given": "Tuomas",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "affiliation": [],
+      "family": "Schloerb",
+      "given": "F. Peter",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-8909-2401",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Schonfeld",
+      "given": "Jonathan",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0003-2890-9454",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Schuster",
+      "given": "Karl-Friedrich",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-1334-8853",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Shao",
+      "given": "Lijing",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0003-3540-8746",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Shen 沈",
+      "given": "Zhiqiang 志强",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0003-3723-5404",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Small",
+      "given": "Des",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-4148-8378",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Sohn",
+      "given": "Bong Won",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0003-1938-0720",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "SooHoo",
+      "given": "Jason",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0001-7915-5272",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Souccar",
+      "given": "Kamal",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0003-1526-6787",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Sun 孙",
+      "given": "He 赫",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0003-0236-0600",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Tazaki",
+      "given": "Fumie",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0003-3906-4354",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Tetarenko",
+      "given": "Alexandra J.",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-6514-553X",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Tilanus",
+      "given": "Remo P. J.",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0001-9001-3275",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Titus",
+      "given": "Michael",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0001-8700-6058",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Torne",
+      "given": "Pablo",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-1209-6500",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Traianou",
+      "given": "Efthalia",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "affiliation": [],
+      "family": "Trent",
+      "given": "Tyler",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0003-0465-1559",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Trippe",
+      "given": "Sascha",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-5294-0198",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Turk",
+      "given": "Matthew",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0001-5473-2950",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "van Bemmel",
+      "given": "Ilse",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-0230-5946",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "van Langevelde",
+      "given": "Huib Jan",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0001-7772-6131",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "van Rossum",
+      "given": "Daniel R.",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0003-3349-7394",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Vos",
+      "given": "Jesse",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0003-1105-6109",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Wagner",
+      "given": "Jan",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0003-1140-2761",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Ward-Thompson",
+      "given": "Derek",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-8960-2942",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Wardle",
+      "given": "John",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-4603-5204",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Weintroub",
+      "given": "Jonathan",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0003-4058-2837",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Wex",
+      "given": "Norbert",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-7416-5209",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Wharton",
+      "given": "Robert",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-8635-4242",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Wielgus",
+      "given": "Maciek",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-0862-3398",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Wiik",
+      "given": "Kaj",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0003-2618-797X",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Witzel",
+      "given": "Gunther",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-6894-1072",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Wondrak",
+      "given": "Michael F.",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0001-6952-2147",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Wong",
+      "given": "George N.",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0003-4773-4987",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Wu 吴",
+      "given": "Qingwen 庆文",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-6017-8199",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Yamaguchi",
+      "given": "Paul",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0001-8694-8166",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Yoon",
+      "given": "Doosoo",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0003-0000-2682",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Young",
+      "given": "André",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-3666-4920",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Young",
+      "given": "Ken",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0001-9283-1191",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Younsi",
+      "given": "Ziri",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0003-3564-6437",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Yuan 袁",
+      "given": "Feng 峰",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-7330-4756",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Yuan 袁",
+      "given": "Ye-Fei 业飞",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0001-7470-3321",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Zensus",
+      "given": "J. Anton",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-4417-1659",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Zhao",
+      "given": "Guang-Yao",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-2967-790X",
+      "affiliation": [],
+      "authenticated-orcid": true,
+      "family": "Zhang",
+      "given": "Shuo",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-9774-3606",
+      "affiliation": [],
+      "authenticated-orcid": false,
+      "family": "Zhao 赵",
+      "given": "Shan-Shan 杉杉",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     }
+    ],
+    "container-title": [
+     "The Astrophysical Journal Letters"
+    ],
+    "issue": "2",
+    "issued": {
+     "date-parts": [
+      [
+       2022,
+       5,
+       1
+      ]
+     ]
+    },
+    "page": "L21",
+    "title": [
+     "Characterizing and Mitigating Intraday Variability: Reconstructing Source Structure in Accreting Black Holes with mm-VLBI"
+    ],
+    "type": "journal-article",
+    "volume": "930"
+   }
+  ],
+  "error": null,
+  "how": "search"
+ },
+ "Steyerberg2001": {
+  "candidates": [
+   {
+    "DOI": "10.1016/s0895-4356(01)00341-9",
+    "author": [
+     {
+      "affiliation": [],
+      "family": "Steyerberg",
+      "given": "Ewout W",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "first"
+     },
+     {
+      "affiliation": [],
+      "family": "Harrell",
+      "given": "Frank E",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional",
+      "suffix": "Jr"
+     },
+     {
+      "affiliation": [],
+      "family": "Borsboom",
+      "given": "Gerard J.J.M",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "affiliation": [],
+      "family": "Eijkemans",
+      "given": "M.J.C",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "affiliation": [],
+      "family": "Vergouwe",
+      "given": "Yvonne",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "affiliation": [],
+      "family": "Habbema",
+      "given": "J.Dik F",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     }
+    ],
+    "container-title": [
+     "Journal of Clinical Epidemiology"
+    ],
+    "issue": "8",
+    "issued": {
+     "date-parts": [
+      [
+       2001,
+       8
+      ]
+     ]
+    },
+    "page": "774-781",
+    "title": [
+     "Internal validation of predictive models"
+    ],
+    "type": "journal-article",
+    "volume": "54"
+   },
+   {
+    "DOI": "10.1111/1467-9574.00157",
+    "author": [
+     {
+      "affiliation": [],
+      "family": "Steyerberg",
+      "given": "E. W.",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "first"
+     },
+     {
+      "affiliation": [],
+      "family": "Eijkemans",
+      "given": "M. J. C.",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "affiliation": [],
+      "family": "Habbema",
+      "given": "J. D. F.",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     }
+    ],
+    "container-title": [
+     "Statistica Neerlandica"
+    ],
+    "issue": "1",
+    "issued": {
+     "date-parts": [
+      [
+       2001,
+       3
+      ]
+     ]
+    },
+    "page": "76-88",
+    "title": [
+     "Application of Shrinkage Techniques in Logistic Regression Analysis: A Case Study"
+    ],
+    "type": "journal-article",
+    "volume": "55"
+   },
+   {
+    "DOI": "10.1177/0272989x0102100106",
+    "author": [
+     {
+      "affiliation": [
+       {
+        "name": "Center for Clinical Decision Sciences, Department of Public Health, Erasmus University, Rotterdam, the Netherlands"
+       }
+      ],
+      "family": "Steyerberg",
+      "given": "Ewout W.",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "first"
+     },
+     {
+      "affiliation": [
+       {
+        "name": "Center for Clinical Decision Sciences, Department of Public Health, Erasmus University, Rotterdam, the Netherlands"
+       }
+      ],
+      "family": "Eijkemans",
+      "given": "Marinus J. C.",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     },
+     {
+      "affiliation": [
+       {
+        "name": "Division of Biostatistics and Epidemiology, Department of Health Evaluation Sciences, University of Virginia, Charlottesville, Virginia"
+       }
+      ],
+      "family": "Harrell",
+      "given": "Frank E.",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional",
+      "suffix": "Jr"
+     },
+     {
+      "affiliation": [
+       {
+        "name": "Center for Clinical Decision Sciences, Department of Public Health, Erasmus University, Rotterdam, the Netherlands"
+       }
+      ],
+      "family": "Habbema",
+      "given": "J. Dik F.",
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ],
+      "sequence": "additional"
+     }
+    ],
+    "container-title": [
+     "Medical Decision Making"
+    ],
+    "issue": "1",
+    "issued": {
+     "date-parts": [
+      [
+       2001,
+       2
+      ]
+     ]
+    },
+    "page": "45-56",
+    "subtitle": [
+     "In Search of a Sensible Strategy in Small Data Sets"
+    ],
+    "title": [
+     "Prognostic Modeling with Logistic Regression Analysis"
+    ],
+    "type": "journal-article",
+    "volume": "21"
+   }
+  ],
+  "error": null,
+  "how": "search"
+ },
+ "UCI2017": {
+  "error": "HTTP Error 404: Not Found",
+  "how": "doi",
+  "record": {}
+ },
+ "VanCalster2016": {
+  "error": null,
+  "how": "doi",
+  "record": {
+   "DOI": "10.1016/j.jclinepi.2015.12.005",
+   "author": [
+    {
+     "ORCID": "https://orcid.org/0000-0003-1613-7450",
+     "affiliation": [],
+     "authenticated-orcid": false,
+     "family": "Van Calster",
+     "given": "Ben",
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ],
+     "sequence": "first"
+    },
+    {
+     "affiliation": [],
+     "family": "Nieboer",
+     "given": "Daan",
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ],
+     "sequence": "additional"
+    },
+    {
+     "affiliation": [],
+     "family": "Vergouwe",
+     "given": "Yvonne",
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ],
+     "sequence": "additional"
+    },
+    {
+     "ORCID": "https://orcid.org/0000-0002-1310-6336",
+     "affiliation": [],
+     "authenticated-orcid": false,
+     "family": "De Cock",
+     "given": "Bavo",
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ],
+     "sequence": "additional"
+    },
+    {
+     "affiliation": [],
+     "family": "Pencina",
+     "given": "Michael J.",
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ],
+     "sequence": "additional"
+    },
+    {
+     "affiliation": [],
+     "family": "Steyerberg",
+     "given": "Ewout W.",
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ],
+     "sequence": "additional"
+    }
+   ],
+   "container-title": [
+    "Journal of Clinical Epidemiology"
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      2016,
+      6
+     ]
+    ]
+   },
+   "page": "167-176",
+   "subtitle": [],
+   "title": [
+    "A calibration hierarchy for risk models was defined: from utopia to empirical data"
+   ],
+   "type": "journal-article",
+   "volume": "74"
+  }
+ },
+ "VanCalster2019": {
+  "error": null,
+  "how": "doi",
+  "record": {
+   "DOI": "10.1186/s12916-019-1466-7",
+   "article-number": "230",
+   "author": [
+    {
+     "affiliation": [],
+     "name": "On behalf of Topic Group ‘Evaluating diagnostic tests and prediction models’ of the STRATOS initiative",
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ],
+     "sequence": "first"
+    },
+    {
+     "ORCID": "https://orcid.org/0000-0003-1613-7450",
+     "affiliation": [],
+     "authenticated-orcid": false,
+     "family": "Van Calster",
+     "given": "Ben",
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ],
+     "sequence": "first"
+    },
+    {
+     "ORCID": "https://orcid.org/0000-0001-8905-2429",
+     "affiliation": [],
+     "authenticated-orcid": false,
+     "family": "McLernon",
+     "given": "David J.",
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ],
+     "sequence": "additional"
+    },
+    {
+     "ORCID": "https://orcid.org/0000-0002-5529-1541",
+     "affiliation": [],
+     "authenticated-orcid": false,
+     "family": "van Smeden",
+     "given": "Maarten",
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ],
+     "sequence": "additional"
+    },
+    {
+     "affiliation": [],
+     "family": "Wynants",
+     "given": "Laure",
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ],
+     "sequence": "additional"
+    },
+    {
+     "ORCID": "https://orcid.org/0000-0002-7787-0122",
+     "affiliation": [],
+     "authenticated-orcid": false,
+     "family": "Steyerberg",
+     "given": "Ewout W.",
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ],
+     "sequence": "additional"
+    }
+   ],
+   "container-title": [
+    "BMC Medicine"
+   ],
+   "issue": "1",
+   "issued": {
+    "date-parts": [
+     [
+      2019,
+      12
+     ]
+    ]
+   },
+   "subtitle": [],
+   "title": [
+    "Calibration: the Achilles heel of predictive analytics"
+   ],
+   "type": "journal-article",
+   "volume": "17"
+  }
+ },
+ "Xie2019": {
+  "error": null,
+  "how": "doi",
+  "record": {
+   "DOI": "10.5888/pcd16.190109",
+   "article-number": "190109",
+   "author": [
+    {
+     "affiliation": [
+      {
+       "name": "Clinical and Translational Science Institute, University of Rochester School of Medicine and Dentistry, Rochester, New York"
+      },
+      {
+       "name": "Goergen Institute of Data Sciences, University of Rochester, Rochester, New York"
+      }
+     ],
+     "family": "Xie",
+     "given": "Zidian",
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ],
+     "sequence": "first"
+    },
+    {
+     "affiliation": [
+      {
+       "name": "Goergen Institute of Data Sciences, University of Rochester, Rochester, New York"
+      }
+     ],
+     "family": "Nikolayeva",
+     "given": "Olga",
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ],
+     "sequence": "additional"
+    },
+    {
+     "affiliation": [
+      {
+       "name": "Department of Computer Science, University of Rochester, Rochester, New York"
+      }
+     ],
+     "family": "Luo",
+     "given": "Jiebo",
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ],
+     "sequence": "additional"
+    },
+    {
+     "affiliation": [
+      {
+       "name": "Clinical and Translational Science Institute, University of Rochester School of Medicine and Dentistry, Rochester, New York"
+      }
+     ],
+     "family": "Li",
+     "given": "Dongmei",
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ],
+     "sequence": "additional"
+    }
+   ],
+   "container-title": [
+    "Preventing Chronic Disease"
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      2019,
+      9,
+      19
+     ]
+    ]
+   },
+   "subtitle": [],
+   "title": [
+    "Building Risk Prediction Models for Type 2 Diabetes Using Machine Learning Techniques"
+   ],
+   "type": "journal-article",
+   "volume": "16"
+  }
+ },
+ "Zadrozny2002": {
+  "error": null,
+  "how": "doi",
+  "record": {
+   "DOI": "10.1145/775047.775151",
+   "author": [
+    {
+     "affiliation": [
+      {
+       "name": "University of California, San Diego, La Jolla, California"
+      }
+     ],
+     "family": "Zadrozny",
+     "given": "Bianca",
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ],
+     "sequence": "first"
+    },
+    {
+     "affiliation": [
+      {
+       "name": "University of California, San Diego, La Jolla, California"
+      }
+     ],
+     "family": "Elkan",
+     "given": "Charles",
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ],
+     "sequence": "additional"
+    }
+   ],
+   "container-title": [
+    "Proceedings of the eighth ACM SIGKDD international conference on Knowledge discovery and data mining"
+   ],
+   "issued": {
+    "date-parts": [
+     [
+      2002,
+      7,
+      23
+     ]
+    ]
+   },
+   "page": "694-699",
+   "subtitle": [],
+   "title": [
+    "Transforming classifier scores into accurate multiclass probability estimates"
+   ],
+   "type": "proceedings-article"
+  }
+ },
+ "Zhang2025": {
+  "error": null,
+  "how": "doi",
+  "record": {
+   "DOI": "10.54254/2755-2721/2025.ld28522",
+   "author": [
+    {
+     "affiliation": [
+      {
+       "name": "ZJUI Institute, Zhejiang University, Hangzhou, Zhejiang, China, 310058"
+      }
+     ],
+     "family": "Zhang",
+     "given": "Yuchen",
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ],
+     "sequence": "first"
+    }
+   ],
+   "container-title": [
+    "Applied and Computational Engineering"
+   ],
+   "issue": "1",
+   "issued": {
+    "date-parts": [
+     [
+      2025,
+      10,
+      28
+     ]
+    ]
+   },
+   "page": "179-187",
+   "subtitle": [],
+   "title": [
+    "A Comparative Study of Logistic Regression and Machine Learning Models for Diabetes Prediction Using the BRFSS Dataset"
+   ],
+   "type": "journal-article",
+   "volume": "196"
+  }
+ },
+ "Zia2026": {
+  "error": null,
+  "how": "doi",
+  "record": {
+   "DOI": "10.36922/aih026320111",
+   "author": [
+    {
+     "affiliation": [],
+     "family": "Zia",
+     "given": "Muhammad Ahmad",
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ],
+     "sequence": "first"
+    },
+    {
+     "affiliation": [],
+     "family": "Muzaffar",
+     "given": "Muhammad",
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ],
+     "sequence": "additional"
+    },
+    {
+     "affiliation": [],
+     "family": "Jbara",
+     "given": "Yosef Hasan",
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ],
+     "sequence": "additional"
+    },
+    {
+     "affiliation": [],
+     "family": "Elzaghmouri",
+     "given": "Bassam",
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ],
+     "sequence": "additional"
+    },
+    {
+     "affiliation": [],
+     "family": "Abu-Zanona",
+     "given": "Marwan",
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ],
+     "sequence": "additional"
+    },
+    {
+     "affiliation": [],
+     "family": "Khan",
+     "given": "Danish Mahmood",
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ],
+     "sequence": "additional"
+    }
+   ],
+   "container-title": [
+    "Artificial Intelligence in Health"
+   ],
+   "issue": "0",
+   "issued": {
+    "date-parts": [
+     [
+      2026,
+      10,
+      30
+     ]
+    ]
+   },
+   "page": "026320111",
+   "subtitle": [],
+   "title": [
+    "The calibration and energy cost of tabular foundation models in clinical prediction"
+   ],
+   "type": "journal-article",
+   "volume": "0"
+  }
+ }
+}

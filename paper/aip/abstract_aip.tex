@@ -1,0 +1,15 @@
+% Structured abstract for the Acta Informatica Pragensia submission.
+% Source for scripts/make_docx.py only; paper/tex/main.tex does not read it.
+% It redistributes the sentences of paper/tex/sections/00_abstract.tex under
+% the five labels the journal requires. No figure in it is new.
+% One paragraph per label, separated by a blank line.
+
+\textbf{Background:} Two evaluation choices, duplicate handling and the calibration step, can change the area under the receiver operating characteristic curve (AUROC) of a diabetes risk benchmark.
+
+\textbf{Objective:} We asked whether these choices changed AUROC more than the models differed.
+
+\textbf{Methods:} We benchmarked five diabetes risk models on the CDC Diabetes Health Indicators file (229,474 rows after exact deduplication; 15 outer fits). We scored rows with an isotonic calibrator fitted on them and on held-out folds, ran a half-sample control, and pre-registered endpoints E1 (non-inferiority against LightGBM) and E2 (worst-group expected calibration error, GECE). Code and the pre-registered configuration records are available at \url{https://github.com/hoangtung386/brfss-calibration-leakage}.
+
+\textbf{Results:} Exact deduplication before splitting raised AUROC by 0.014 (0.0137 to 0.0152), while splitting by feature signature changed it by less than 0.001; the in-sample calibrator raised AUROC by 0.013 to 0.014 over the raw score and made the in-sample expected calibration error (ECE) about 0.001 against about 0.008 on held-out folds, and the half-sample control gave the same inflation. On held-out data, ORDCAL, an additive network without a calibration penalty, ranked first on AUROC (0.8135, by 0.0014, about half a fold SD), Brier score and sensitivity at 80\% against the calibrated baselines, after ranking last on validation. It passed E1 in all three seeds, its GECE was lower than the registered E2 comparator's in all three seeds (differences $-$0.004 to $-$0.007), and for ages 18 to 34 the baseline calibration slopes were 0.34 to 0.40 and ORDCAL's was 1.01.
+
+\textbf{Conclusion:} Both evaluation choices changed AUROC more than the models differed. The E2 comparator's calibration state was chosen on in-sample GECE, and it has the highest held-out GECE of its model's three states in seeds 3 and 4. Against the lowest-GECE held-out baseline state in the same seed, ORDCAL would not pass in any seed.

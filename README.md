@@ -68,4 +68,4 @@ See `CITATION.cff`. Paper citation will be added after publication.
 
 ## Contact
 
-Tung H. V. Le, Hanoi University of Science and Technology, Vietnam. Tung.LVH239E@sis.hust.edu.vn
+Tung H. V. Le, Hanoi University of Science and Technology, Vietnam. Tung.LVH251239E@sis.hust.edu.vn

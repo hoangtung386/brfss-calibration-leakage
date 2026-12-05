@@ -28,4 +28,4 @@ The document class is `article` (11 pt), for review. The Springer Nature templat
 
 ## Status
 
-Not yet submitted. Corresponding author: Tung.LVH239E@sis.hust.edu.vn.
+Not yet submitted. Corresponding author: Tung.LVH251239E@sis.hust.edu.vn.
